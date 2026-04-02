@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ROI Framework | Should You Invest in AI?</title>
+<style>
+  :root {
+    --navy: #0f1729;
+    --navy-light: #1a2744;
+    --navy-mid: #243352;
+    --slate: #8892a8;
+    --ice: #c8d6e5;
+    --white: #f0f4f8;
+    --accent: #4ecdc4;
+    --accent-dim: #3ba99f;
+    --warn: #ff6b6b;
+    --gold: #feca57;
+    --green: #26de81;
+    --purple: #a29bfe;
+    --orange: #fd9644;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--navy);
+    color: var(--ice);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 23, 41, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(78, 205, 196, 0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  nav .logo {
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 0.25rem; }
+  nav ul li a {
+    color: var(--slate); text-decoration: none; font-size: 0.85rem;
+    padding: 0.5rem 0.85rem; border-radius: 6px;
+    transition: var(--transition);
+  }
+  nav ul li a:hover, nav ul li a.active {
+    color: var(--white); background: var(--navy-mid);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 6rem 2rem 4rem;
+    background: radial-gradient(ellipse at 50% 30%, rgba(78,205,196,0.08) 0%, transparent 60%);
+    position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(78,205,196,0.03) 60px, rgba(78,205,196,0.03) 61px
+    );
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block; padding: 0.4rem 1rem; border-radius: 20px;
+    background: rgba(78,205,196,0.12); color: var(--accent);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800;
+    color: var(--white); line-height: 1.15; max-width: 800px;
+    letter-spacing: -0.03em; margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--slate);
+    max-width: 600px; margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 3rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-size: 2.4rem; font-weight: 800; color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 0.75rem; color: var(--slate); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-top: 0.3rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    background: var(--accent); color: var(--navy); font-weight: 700;
+    font-size: 0.95rem; text-decoration: none;
+    transition: var(--transition);
+  }
+  .hero-cta:hover { background: var(--accent-dim); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; padding: 0.3rem 0.8rem; border-radius: 4px;
+    background: rgba(78,205,196,0.12); color: var(--accent);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800;
+    color: var(--white); line-height: 1.2; margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  section h2 em { font-style: normal; color: var(--accent); }
+  section > p.desc {
+    color: var(--slate); max-width: 640px; font-size: 1.05rem;
+    margin-bottom: 3rem;
+  }
+
+  /* FRAMEWORK LAYERS */
+  .layers-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem; margin-top: 2rem;
+  }
+  .layer-card {
+    background: var(--navy-light); border: 1px solid var(--navy-mid);
+    border-radius: var(--radius); padding: 1.75rem;
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .layer-card:hover {
+    border-color: var(--accent); transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(78,205,196,0.1);
+  }
+  .layer-num {
+    font-size: 3rem; font-weight: 900; color: rgba(78,205,196,0.12);
+    position: absolute; top: 0.5rem; right: 1rem; line-height: 1;
+  }
+  .layer-card h3 {
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .layer-card .question {
+    font-size: 0.88rem; color: var(--accent); font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+  .layer-card p { font-size: 0.88rem; color: var(--slate); }
+
+  /* RISK TABLE */
+  .risk-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .risk-item {
+    background: var(--navy-light); border: 1px solid var(--navy-mid);
+    border-radius: var(--radius-sm); padding: 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: var(--transition);
+  }
+  .risk-item:hover { border-color: rgba(78,205,196,0.3); }
+  .risk-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(78,205,196,0.12); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+  }
+  .risk-item h4 { font-size: 0.92rem; color: var(--white); margin-bottom: 0.25rem; }
+  .risk-item p { font-size: 0.8rem; color: var(--slate); }
+
+  /* AXES NAV */
+  .axes-nav {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2rem; position: sticky; top: 64px;
+    background: var(--navy); padding: 1rem 0; z-index: 50;
+  }
+  .axis-btn {
+    padding: 0.6rem 1.25rem; border-radius: 8px;
+    background: var(--navy-light); border: 1px solid var(--navy-mid);
+    color: var(--slate); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+  }
+  .axis-btn:hover { border-color: var(--accent); color: var(--white); }
+  .axis-btn.active {
+    background: rgba(78,205,196,0.15); border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* COMPANY CARDS */
+  .axis-section { display: none; }
+  .axis-section.active { display: block; }
+  .axis-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--navy-mid);
+  }
+  .axis-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .axis-header h3 { font-size: 1.4rem; font-weight: 700; color: var(--white); }
+  .axis-header p { font-size: 0.9rem; color: var(--slate); margin-top: 0.2rem; }
+
+  .companies-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
+    gap: 1.5rem;
+  }
+  @media (max-width: 600px) {
+    .companies-grid { grid-template-columns: 1fr; }
+  }
+
+  .company-card {
+    background: var(--navy-light); border: 1px solid var(--navy-mid);
+    border-radius: var(--radius); overflow: hidden;
+    transition: var(--transition);
+  }
+  .company-card:hover {
+    border-color: rgba(78,205,196,0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .company-top {
+    padding: 1.5rem 1.75rem; display: flex; justify-content: space-between;
+    align-items: flex-start;
+  }
+  .company-name { font-size: 1.3rem; font-weight: 700; color: var(--white); }
+  .company-product { font-size: 0.82rem; color: var(--slate); margin-top: 0.2rem; }
+  .company-badge {
+    padding: 0.3rem 0.65rem; border-radius: 4px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-build { background: rgba(78,205,196,0.15); color: var(--accent); }
+  .badge-validate { background: rgba(162,155,254,0.15); color: var(--purple); }
+
+  .company-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--navy-mid);
+    border-bottom: 1px solid var(--navy-mid);
+  }
+  .metric {
+    padding: 1rem 1.25rem; text-align: center;
+    border-right: 1px solid var(--navy-mid);
+  }
+  .metric:last-child { border-right: none; }
+  .metric .val {
+    font-size: 1.5rem; font-weight: 800; line-height: 1;
+  }
+  .metric .lbl {
+    font-size: 0.68rem; color: var(--slate); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-top: 0.3rem;
+  }
+
+  .grade-a { color: var(--green); }
+  .grade-b-plus { color: var(--accent); }
+  .grade-b { color: var(--gold); }
+  .grade-b-minus { color: var(--orange); }
+  .grade-c-plus { color: var(--warn); }
+
+  .company-body { padding: 1.5rem 1.75rem; }
+
+  .verdict-bar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.85rem 1rem; border-radius: var(--radius-sm);
+    margin-bottom: 1.25rem;
+  }
+  .verdict-yes { background: rgba(38,222,129,0.1); border: 1px solid rgba(38,222,129,0.2); }
+  .verdict-caution { background: rgba(254,202,87,0.1); border: 1px solid rgba(254,202,87,0.2); }
+  .verdict-concern { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.2); }
+  .verdict-icon { font-size: 1.2rem; }
+  .verdict-text { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+
+  .insight-block {
+    background: rgba(78,205,196,0.06); border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 1.25rem;
+  }
+  .insight-block .insight-label {
+    font-size: 0.7rem; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem;
+  }
+  .insight-block p { font-size: 0.85rem; color: var(--ice); }
+
+  /* SCALE MINI */
+  .scale-row {
+    display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap;
+  }
+  .scale-chip {
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .chip-tailwind { background: rgba(38,222,129,0.12); color: var(--green); }
+  .chip-headwind { background: rgba(255,107,107,0.12); color: var(--warn); }
+  .chip-qualified { background: rgba(254,202,87,0.12); color: var(--gold); }
+
+  /* EXEC REQS */
+  .exec-reqs { margin-top: 1rem; }
+  .exec-reqs h5 {
+    font-size: 0.75rem; font-weight: 700; color: var(--slate);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;
+  }
+  .exec-req {
+    display: flex; gap: 0.75rem; margin-bottom: 0.75rem; align-items: flex-start;
+  }
+  .req-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy-mid); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .exec-req p { font-size: 0.82rem; color: var(--slate); }
+
+  /* RISK MINI TABLE */
+  .risk-mini {
+    display: none; margin-top: 1.25rem;
+    border: 1px solid var(--navy-mid); border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .risk-mini.show { display: block; }
+  .risk-mini table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .risk-mini th {
+    background: var(--navy-mid); color: var(--slate); padding: 0.5rem 0.75rem;
+    text-align: left; font-weight: 600; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .risk-mini td { padding: 0.4rem 0.75rem; border-top: 1px solid rgba(36,51,82,0.6); }
+  .risk-mini td:first-child { color: var(--ice); }
+  .risk-low { color: var(--green); }
+  .risk-med { color: var(--gold); }
+  .risk-high { color: var(--warn); }
+  .risk-toggle {
+    background: none; border: 1px solid var(--navy-mid); color: var(--slate);
+    padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.78rem;
+    cursor: pointer; transition: var(--transition); margin-top: 0.75rem;
+  }
+  .risk-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SUMMARY TABLE */
+  .summary-table-wrap {
+    overflow-x: auto; margin-top: 2rem;
+    border: 1px solid var(--navy-mid); border-radius: var(--radius);
+  }
+  .summary-table {
+    width: 100%; border-collapse: collapse; font-size: 0.85rem;
+    min-width: 800px;
+  }
+  .summary-table th {
+    background: var(--navy-mid); color: var(--slate); padding: 0.85rem 1rem;
+    text-align: left; font-weight: 600; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    position: sticky; top: 0;
+  }
+  .summary-table td {
+    padding: 0.75rem 1rem; border-top: 1px solid rgba(36,51,82,0.5);
+    color: var(--ice);
+  }
+  .summary-table tr:hover td { background: rgba(78,205,196,0.04); }
+  .summary-table .co { font-weight: 700; color: var(--white); }
+
+  /* GRADING RUBRIC */
+  .rubric-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .rubric-card {
+    background: var(--navy-light); border: 1px solid var(--navy-mid);
+    border-radius: var(--radius-sm); padding: 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .rubric-grade {
+    font-size: 1.8rem; font-weight: 900; line-height: 1; flex-shrink: 0;
+    width: 56px; text-align: center;
+  }
+  .rubric-card h4 { font-size: 0.9rem; color: var(--white); margin-bottom: 0.3rem; }
+  .rubric-card p { font-size: 0.8rem; color: var(--slate); }
+
+  /* CTA */
+  .cta-section {
+    text-align: center; padding: 6rem 2rem;
+    background: radial-gradient(ellipse at 50% 50%, rgba(78,205,196,0.08) 0%, transparent 60%);
+  }
+  .cta-section h2 { margin-bottom: 1rem; }
+  .cta-section p { color: var(--slate); max-width: 500px; margin: 0 auto 2rem; font-size: 1.05rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2.5rem 2rem;
+    border-top: 1px solid var(--navy-mid);
+    font-size: 0.8rem; color: var(--slate);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* COLLAPSIBLE DETAILS */
+  .toggle-details {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: none; border: none; color: var(--accent);
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    padding: 0.3rem 0; transition: var(--transition);
+  }
+  .toggle-details:hover { color: var(--white); }
+  .toggle-details .arrow { transition: transform 0.2s; display: inline-block; }
+  .toggle-details.open .arrow { transform: rotate(90deg); }
+  .detail-content { display: none; margin-top: 0.75rem; }
+  .detail-content.show { display: block; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--slate); }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .companies-grid { grid-template-columns: 1fr; }
+    .company-metrics { grid-template-columns: repeat(3, 1fr); }
+    .layers-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">AI <span>ROI</span> Framework</div>
+  <ul>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#risk">Risk Model</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Wharton Research &mdash; WEMBA 50</div>
+  <h1>Should you invest in AI?<br>And if so, <em>how?</em></h1>
+  <p class="subtitle">A four-layer framework integrating strategic readiness, ROIC decomposition, stage-gate investment, and risk-adjusted scoring. Validated against 8 real-world deployments.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">80%</div><div class="label">AI projects fail</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="label">Analytical layers</div></div>
+    <div class="hero-stat"><div class="num">8</div><div class="label">Company cases</div></div>
+    <div class="hero-stat"><div class="num">8</div><div class="label">Risk categories</div></div>
+  </div>
+  <a href="#framework" class="hero-cta">Explore the Framework &#8595;</a>
+</div>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <h2>$1.8 trillion in AI spending by 2030.<br><em>Most of it won't work.</em></h2>
+  <p class="desc">McKinsey found 80%+ of organizations see no EBIT impact from generative AI. MIT reports 95% of pilots deliver no measurable P&amp;L impact. The tools executives use to evaluate AI investments were built for factories and ERP systems, not for projects where costs are uncertain, benefits are indirect, and organizational readiness is the binding constraint.</p>
+</section>
+
+<!-- FRAMEWORK LAYERS -->
+<section id="framework">
+  <div class="section-label">The Solution</div>
+  <h2>Four layers. <em>One decision.</em></h2>
+  <p class="desc">Each layer answers a different question. Together, they force decision-makers to systematically confront every factor that determines whether an AI project creates or destroys value.</p>
+  <div class="layers-grid">
+    <div class="layer-card">
+      <div class="layer-num">0</div>
+      <h3>SCALE Assessment</h3>
+      <div class="question">"Should we invest in AI at all?"</div>
+      <p>Strategic readiness filter across five dimensions: <strong>S</strong>calability, <strong>C</strong>onstraints, <strong>A</strong>lignment, <strong>L</strong>eadership, <strong>E</strong>fficiency. Runs before any financial analysis. Produces Go / No-Go / Not Yet.</p>
+    </div>
+    <div class="layer-card">
+      <div class="layer-num">1</div>
+      <h3>ROIC Decomposition</h3>
+      <div class="question">"Where does AI create or destroy value?"</div>
+      <p>Breaks NOPAT and Invested Capital into granular drivers. Identifies which levers AI affects and applies the growth constraint: g = ROIC &times; RR. A 50% growth claim on 15% ROIC is an inconsistent promise.</p>
+    </div>
+    <div class="layer-card">
+      <div class="layer-num">2</div>
+      <h3>Stage-Gate Investment</h3>
+      <div class="question">"How do we phase spending?"</div>
+      <p>Converts a single large bet into information-revealing smaller bets. Three gates: POC &rarr; Pilot &rarr; Scale. At each gate, the option to stop preserves capital and captures learning.</p>
+    </div>
+    <div class="layer-card">
+      <div class="layer-num">3</div>
+      <h3>Decision Scorecard</h3>
+      <div class="question">"What's the integrated recommendation?"</div>
+      <p>Synthesizes SCALE profile, ROIC sustainability, and risk-adjusted discount rate into a single grade (A through C) with specific execution requirements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE DEEP DIVE -->
+<section id="scale">
+  <div class="section-label">Layer 0</div>
+  <h2>The SCALE <em>Assessment</em></h2>
+  <p class="desc">Developed by Professor Gad Allon (Wharton). Three dimensions are tailwinds; two are headwinds. If Leadership or Constraints score poorly, fix those before committing capital.</p>
+  <div class="layers-grid">
+    <div class="layer-card" style="border-left: 3px solid var(--green);">
+      <h3>S &mdash; Scalability</h3>
+      <p>Do revenues grow faster than costs? Is there urgency to grow, and are strategy, market, and business model configured to support scale? Scaling builds a cushion; costs don't shrink as fast as revenues in a downturn.</p>
+    </div>
+    <div class="layer-card" style="border-left: 3px solid var(--warn);">
+      <h3>C &mdash; Constraints</h3>
+      <p>What resources do you need versus what you have? Is the mitigation path clear for each gap? Data quality, compliance burden, legacy infrastructure, talent gaps all live here.</p>
+    </div>
+    <div class="layer-card" style="border-left: 3px solid var(--green);">
+      <h3>A &mdash; Alignment</h3>
+      <p>Is the value proposition differentiated? Are revenue model, resources, and activities aligned with it? The sharpest question: what are we not good at, and can we use that to do something else?</p>
+    </div>
+    <div class="layer-card" style="border-left: 3px solid var(--warn);">
+      <h3>L &mdash; Leadership</h3>
+      <p>Right people, right structure, right culture? In B2B, assess both vendor-side and buyer-side readiness. CEO governance of AI is the attribute most correlated with financial returns.</p>
+    </div>
+    <div class="layer-card" style="border-left: 3px solid var(--green);">
+      <h3>E &mdash; Efficiency</h3>
+      <p>Is there a predictable path to profitability? The Rule of 40 (growth rate + margin &ge; 40%) provides the guardrail. Growth for the sake of growth will kill the firm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RISK MODEL -->
+<section id="risk">
+  <div class="section-label">Risk Adjustment</div>
+  <h2>Eight categories. <em>One discount rate.</em></h2>
+  <p class="desc">Builds the discount rate from the risk-free rate upward. Each category contributes basis points anchored to empirically observable risk premiums. Range: 12% (all Low) to 36% (all High).</p>
+  <div class="risk-grid">
+    <div class="risk-item">
+      <div class="risk-num">1</div>
+      <div><h4>Data Risk</h4><p>Quality, availability, legal status of required data. ML is acutely sensitive; dirty data produces confidently wrong outputs.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">2</div>
+      <div><h4>Model &amp; Technical Risk</h4><p>Will the AI achieve the accuracy threshold needed? The binary "does it work?" question. Anchored to pharma R&amp;D discount rates.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">3</div>
+      <div><h4>Inference Cost Scaling</h4><p>Per-unit AI costs vs. per-unit revenue at scale. A feature viable at 10M users can be margin-destructive at 700M.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">4</div>
+      <div><h4>Organizational Readiness</h4><p>Change management, process alignment, internal friction. Expanded to 8 sub-factors after Apple analysis exposed gaps in simpler models.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">5</div>
+      <div><h4>Regulatory &amp; Compliance</h4><p>Requirements that increase costs, delay deployment, or restrict functionality. Anchored to Basel III compliance premiums.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">6</div>
+      <div><h4>Competitive &amp; Obsolescence</h4><p>Risk of being outpaced by competitors, open-source, or foundation model shifts. Easy to launch, hard to scale.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">7</div>
+      <div><h4>Vendor Dependency</h4><p>Lock-in to model providers, cloud vendors, or APIs you don't control. The build-vs-buy tradeoff with Category 2 is the central strategic tension.</p></div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-num">8</div>
+      <div><h4>Talent &amp; Capability</h4><p>Ability to hire, retain, and develop AI-specific talent. Knowledge concentration in key individuals creates fragility.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies">
+  <div class="section-label">Validation</div>
+  <h2>8 companies. 4 deployment axes. <em>Real verdicts.</em></h2>
+  <p class="desc">Each axis has a "build" case (full framework application from first principles) and a "validate" case (tests whether the framework generalizes).</p>
+
+  <div class="axes-nav">
+    <button class="axis-btn active" onclick="showAxis('b2b', this)">B2B</button>
+    <button class="axis-btn" onclick="showAxis('b2c', this)">B2C</button>
+    <button class="axis-btn" onclick="showAxis('platform', this)">Platform</button>
+    <button class="axis-btn" onclick="showAxis('internal', this)">Internal</button>
+  </div>
+
+  <!-- B2B -->
+  <div class="axis-section active" id="axis-b2b">
+    <div class="axis-header">
+      <div class="axis-icon" style="background: rgba(253,150,68,0.15);">&#x1F4BC;</div>
+      <div>
+        <h3>B2B &mdash; Enterprise AI Products</h3>
+        <p>AI sold to business buyers. Dominant risks: buyer organizational readiness and regulatory compliance.</p>
+      </div>
+    </div>
+    <div class="companies-grid">
+
+      <!-- Salesforce -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Salesforce</div>
+            <div class="company-product">Agentforce &mdash; AI agents in CRM</div>
+          </div>
+          <span class="company-badge badge-build">Build</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-b-minus">B&minus;</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--orange)">23.5%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">~8%</div><div class="lbl">Base ROI</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-caution">
+            <span class="verdict-icon">&#9888;&#65039;</span>
+            <span class="verdict-text">Pursue cautiously</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+            <span class="scale-chip chip-headwind">L Leadership*</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Success-driven cannibalization: Agentforce makes reps 3x more efficient, undermining seat-license revenue. The shift to per-action pricing creates its own forecasting uncertainty.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Prove unit economics at deal level within 18 months (fully loaded cost including inference must produce positive NOPAT)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Accelerate pricing transition from per-seat to consumption-based Flex Credits before Rule-of-40 deteriorates</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Gate investment on buyer cohort retention: if pilot-to-paid conversion falls below 60%, growth is unsustainable</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Palantir -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Palantir</div>
+            <div class="company-product">AIP &mdash; Forward-deployed AI platform</div>
+          </div>
+          <span class="company-badge badge-validate">Validate</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-b-minus">B&minus;</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--warn)">25.5%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">>115%</div><div class="lbl">Net $ Retention</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-caution">
+            <span class="verdict-icon">&#9888;&#65039;</span>
+            <span class="verdict-text">Pursue selectively &mdash; expansion over acquisition</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-qualified">S Scalability*</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+            <span class="scale-chip chip-headwind">L Leadership*</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>High-touch delivery (forward-deployed engineers) creates durable moat but structural scalability ceiling. Success depends on whether the deployment trough depth is shrinking over time.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Prioritize expansion revenue over new acquisition (existing-account growth has fundamentally better unit economics)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Reduce deployment trough: per-customer deployment cost decline of 10-15% annually required, or scalability ceiling binds in 3-5 years</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Accelerate commercial diversification: government (55% revenue) provides stability but limits velocity</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2C -->
+  <div class="axis-section" id="axis-b2c">
+    <div class="axis-header">
+      <div class="axis-icon" style="background: rgba(38,222,129,0.15);">&#x1F464;</div>
+      <div>
+        <h3>B2C &mdash; Consumer AI Products</h3>
+        <p>AI embedded in consumer experiences. Dominant risks: inference cost scaling and competitive obsolescence.</p>
+      </div>
+    </div>
+    <div class="companies-grid">
+
+      <!-- Spotify -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Spotify</div>
+            <div class="company-product">Recommendation Engine &mdash; AI DJ, Discover Weekly</div>
+          </div>
+          <span class="company-badge badge-build">Build</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-a">A&minus;</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--green)">19.25%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">600B</div><div class="lbl">Events/Month</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-yes">
+            <span class="verdict-icon">&#x2705;</span>
+            <span class="verdict-text">Invest aggressively &mdash; unambiguously yes</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-tailwind">L Leadership</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>In B2C, cost management architecture (model efficiency, edge caching, feature gating) is arguably more important than user experience. Solving cost structure is harder than solving the product.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Validate AI DJ and prompted playlists produce positive unit economics at full MAU scale; gate compute-intensive features to Premium if free-tier unsustainable</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Protect proprietary data moat: decade of behavioral data (600B monthly events) is the competitive advantage</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Monitor content royalty dynamics: if label renegotiations shift rates upward by 3-5pp, margin structure changes materially</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duolingo -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Duolingo</div>
+            <div class="company-product">Birdbrain + Max Tier &mdash; Adaptive AI learning</div>
+          </div>
+          <span class="company-badge badge-validate">Validate</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-b-plus">B+</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--accent)">21.5%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">~80</div><div class="lbl">Rule of 40</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-yes">
+            <span class="verdict-icon">&#x2705;</span>
+            <span class="verdict-text">Yes, with vendor dependency mitigation</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">L Leadership</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Hybrid build-buy model: Birdbrain (proprietary, low dependency) + GPT-4 (frontier but vendor-dependent). Competitive threat from general-purpose AI as free tutor requires monitoring.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Expand Max tier to all major language pairs within 12 months (highest-ARPU product)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Develop LLM provider optionality within 24 months: serve from 2+ providers to reduce single-vendor dependency</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Manage free-tier inference costs: energy system (2-3 lessons/day limit) is correct; monitor conversion vs. attrition</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform -->
+  <div class="axis-section" id="axis-platform">
+    <div class="axis-header">
+      <div class="axis-icon" style="background: rgba(162,155,254,0.15);">&#x1F310;</div>
+      <div>
+        <h3>Platform &mdash; Marketplace AI</h3>
+        <p>AI serving both sides of a marketplace. Dominant risks: merchant/supply sophistication and inference scaling.</p>
+      </div>
+    </div>
+    <div class="companies-grid">
+
+      <!-- Shopify -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Shopify</div>
+            <div class="company-product">Shopify Magic &mdash; AI tools for merchants</div>
+          </div>
+          <span class="company-badge badge-build">Build</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-b">B</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--gold)">21.25%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">15-20h</div><div class="lbl">Saved/Wk</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-caution">
+            <span class="verdict-icon">&#9888;&#65039;</span>
+            <span class="verdict-text">Conditionally yes &mdash; invest with value-capture validation</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+            <span class="scale-chip chip-headwind">E Efficiency*</span>
+            <span class="scale-chip chip-headwind">L Leadership*</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Platform-specific tension: AI creates genuine merchant value but Shopify monetizes through commissions, not AI tools. The gap between value creation and value capture is the central challenge.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Establish AI-to-GMV attribution: track whether AI tool adoption correlates with merchant GMV growth</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Validate Agentic Storefronts: move from POC to pilot within 12 months; if buyers don't engage with AI chat, deprioritize</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Invest in AI tool simplification for long-tail merchants: adoption among long tail drives aggregate GMV</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uber -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">Uber</div>
+            <div class="company-product">Core AI + AV Transition &mdash; Matching, pricing, autonomy</div>
+          </div>
+          <span class="company-badge badge-validate">Validate</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-b">B</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--gold)">22.75%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">30M</div><div class="lbl">Predictions/Min</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-caution">
+            <span class="verdict-icon">&#9888;&#65039;</span>
+            <span class="verdict-text">Yes for core AI; conditionally yes for AV</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">L Leadership</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Bifurcated recommendation: core AI is the most mature and proven in the Platform analysis; AV transition is an existential bet with enormous upside but timing uncertainty and disintermediation risk.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Continue optimizing matching/pricing algorithms (each 1% in driver utilization compounds across 13.6B annual trips)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Gate AV capital on unit economics proof in 3+ metropolitan markets</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Protect against disintermediation: ensure AV partnerships preserve Uber's demand-side aggregation role</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Internal -->
+  <div class="axis-section" id="axis-internal">
+    <div class="axis-header">
+      <div class="axis-icon" style="background: rgba(78,205,196,0.15);">&#x1F3E2;</div>
+      <div>
+        <h3>Internal &mdash; Enterprise Self-Deployment</h3>
+        <p>AI deployed on your own operations. Dominant risks: model/technical (build) or vendor dependency (buy).</p>
+      </div>
+    </div>
+    <div class="companies-grid">
+
+      <!-- JPMorgan -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">JPMorgan Chase</div>
+            <div class="company-product">COiN + LLM Suite &mdash; 450 use cases, 200K daily users</div>
+          </div>
+          <span class="company-badge badge-build">Build</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-a">A&minus;</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--green)">20.0%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">$2B</div><div class="lbl">Annual Value</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-yes">
+            <span class="verdict-icon">&#x2705;</span>
+            <span class="verdict-text">Invest aggressively &mdash; unambiguously yes</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">S Scalability</span>
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-tailwind">L Leadership</span>
+            <span class="scale-chip chip-tailwind">E Efficiency</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Internal AI carries lower aggregate risk than B2B/B2C/Platform because it eliminates customer adoption uncertainty, competitive displacement, and vendor dependency. Risk concentrates in regulatory compliance.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Maintain human-in-the-loop governance as use cases expand 450 to 1,000 (single governance failure exceeds cumulative savings)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Monitor skill dependency in workforce reallocation: 4% ops-to-client shift requires structured capability development</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Track diminishing marginal returns: next 550 use cases must be prioritized by ROIC contribution, not deployment ease</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NatWest -->
+      <div class="company-card">
+        <div class="company-top">
+          <div>
+            <div class="company-name">NatWest</div>
+            <div class="company-product">Cora+ &amp; AI Suite &mdash; Fraud, dev tools, 275 projects</div>
+          </div>
+          <span class="company-badge badge-validate">Validate</span>
+        </div>
+        <div class="company-metrics">
+          <div class="metric"><div class="val grade-c-plus">C+</div><div class="lbl">Grade</div></div>
+          <div class="metric"><div class="val" style="color:var(--warn)">24.25%</div><div class="lbl">Discount Rate</div></div>
+          <div class="metric"><div class="val" style="color:var(--ice)">135%</div><div class="lbl">Scam Detection</div></div>
+        </div>
+        <div class="company-body">
+          <div class="verdict-bar verdict-concern">
+            <span class="verdict-icon">&#x26A0;</span>
+            <span class="verdict-text">Invest steadily with vendor diversification</span>
+          </div>
+          <div class="scale-row">
+            <span class="scale-chip chip-tailwind">A Alignment</span>
+            <span class="scale-chip chip-qualified">L Leadership*</span>
+            <span class="scale-chip chip-qualified">S Scalability*</span>
+            <span class="scale-chip chip-headwind">C Constraints</span>
+            <span class="scale-chip chip-headwind">E Efficiency*</span>
+          </div>
+          <div class="insight-block">
+            <div class="insight-label">Key Insight</div>
+            <p>Build-vs-buy at highest stakes: the 350bp risk differential between JPMorgan (build) and NatWest (buy) quantifies the architectural tradeoff. NatWest's approach is correct for its scale but creates a dependency premium.</p>
+          </div>
+          <div class="exec-reqs">
+            <h5>Critical Execution Requirements</h5>
+            <div class="exec-req"><div class="req-num">1</div><p>Develop multi-vendor optionality: evaluate alternative LLM providers for 2+ of 275 use cases (leverage, not replacement)</p></div>
+            <div class="exec-req"><div class="req-num">2</div><p>Impose rigorous prioritization on 275-project pipeline: require Gate 1 business case before resources (enthusiasm outpaces discipline)</p></div>
+            <div class="exec-req"><div class="req-num">3</div><p>Accelerate AWS/Accenture cloud migration: legacy infrastructure is the binding bottleneck on every downstream AI project</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORECARD RUBRIC -->
+<section id="scorecard">
+  <div class="section-label">Grading System</div>
+  <h2>The Decision <em>Scorecard</em></h2>
+  <p class="desc">Three inputs determine the grade: SCALE profile, ROIC sustainability, and risk-adjusted discount rate. Bands overlap intentionally to allow judgment.</p>
+  <div class="rubric-grid">
+    <div class="rubric-card">
+      <div class="rubric-grade grade-a">A</div>
+      <div>
+        <h4>Invest Aggressively</h4>
+        <p>4+ tailwinds, proven unit economics, discount rate below 21%. Revenue demonstrably outpaces costs. Monitor gating conditions.</p>
+      </div>
+    </div>
+    <div class="rubric-card">
+      <div class="rubric-grade grade-b-plus">B+</div>
+      <div>
+        <h4>Invest with Mitigation</h4>
+        <p>3-4 tailwinds, 1-2 material headwinds, rate 21-23%. Revenue outpacing costs but unit economics partially unproven.</p>
+      </div>
+    </div>
+    <div class="rubric-card">
+      <div class="rubric-grade grade-b">B</div>
+      <div>
+        <h4>Invest Selectively</h4>
+        <p>3+ tailwinds, significant but understood headwinds, rate 22-24%. ROIC positive but key sensitivity unresolved.</p>
+      </div>
+    </div>
+    <div class="rubric-card">
+      <div class="rubric-grade grade-b-minus">B&minus;</div>
+      <div>
+        <h4>Invest Cautiously</h4>
+        <p>3 tailwinds, material headwinds, rate 23-26%. Revenue growing but cost sustainability unproven. Address structural risks first.</p>
+      </div>
+    </div>
+    <div class="rubric-card">
+      <div class="rubric-grade grade-c-plus">C+</div>
+      <div>
+        <h4>Invest Steadily + Diversify</h4>
+        <p>2 tailwinds, significant headwinds, rate above 24%. Returns positive but constrained. Manage concentration risk.</p>
+      </div>
+    </div>
+    <div class="rubric-card">
+      <div class="rubric-grade" style="color:var(--slate)">C</div>
+      <div>
+        <h4>Delay or Restructure</h4>
+        <p>Fewer than 2 tailwinds or critical headwind unresolved. ROIC negative or deeply uncertain. Fix readiness gaps first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY TABLE -->
+<section id="summary">
+  <div class="section-label">All Results</div>
+  <h2>The full <em>verdict table</em></h2>
+  <p class="desc">All 8 companies scored, graded, and assessed. Sort by what matters to you.</p>
+  <div class="summary-table-wrap">
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Category</th>
+          <th>Grade</th>
+          <th>Discount Rate</th>
+          <th>Verdict</th>
+          <th>Top Execution Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="co">Spotify</td>
+          <td>B2C Build</td>
+          <td class="grade-a">A&minus;</td>
+          <td>19.25%</td>
+          <td>Invest aggressively</td>
+          <td>Manage inference scaling; protect data moat</td>
+        </tr>
+        <tr>
+          <td class="co">JPMorgan</td>
+          <td>Internal Build</td>
+          <td class="grade-a">A&minus;</td>
+          <td>20.0%</td>
+          <td>Invest aggressively</td>
+          <td>Maintain governance at velocity; prioritize by ROIC</td>
+        </tr>
+        <tr>
+          <td class="co">Duolingo</td>
+          <td>B2C Validate</td>
+          <td class="grade-b-plus">B+</td>
+          <td>21.5%</td>
+          <td>Yes, with vendor management</td>
+          <td>Expand Max tier; develop LLM provider optionality</td>
+        </tr>
+        <tr>
+          <td class="co">Shopify</td>
+          <td>Platform Build</td>
+          <td class="grade-b">B</td>
+          <td>21.25%</td>
+          <td>Conditionally yes</td>
+          <td>Establish AI-to-GMV attribution</td>
+        </tr>
+        <tr>
+          <td class="co">Uber</td>
+          <td>Platform Validate</td>
+          <td class="grade-b">B</td>
+          <td>22.75%</td>
+          <td>Yes for core; conditional for AV</td>
+          <td>Optimize core algorithms; gate AV on unit economics</td>
+        </tr>
+        <tr>
+          <td class="co">Salesforce</td>
+          <td>B2B Build</td>
+          <td class="grade-b-minus">B&minus;</td>
+          <td>23.5%</td>
+          <td>Pursue cautiously</td>
+          <td>Prove unit economics; accelerate consumption pricing</td>
+        </tr>
+        <tr>
+          <td class="co">Palantir</td>
+          <td>B2B Validate</td>
+          <td class="grade-b-minus">B&minus;</td>
+          <td>25.5%</td>
+          <td>Pursue selectively</td>
+          <td>Prioritize expansion; reduce deployment trough</td>
+        </tr>
+        <tr>
+          <td class="co">NatWest</td>
+          <td>Internal Validate</td>
+          <td class="grade-c-plus">C+</td>
+          <td>24.25%</td>
+          <td>Invest steadily + diversify</td>
+          <td>Multi-vendor optionality; accelerate cloud migration</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-label">What's Next</div>
+  <h2>Run this analysis on <em>your</em> AI investments.</h2>
+  <p>The framework is open. The methodology is documented. The question is whether you'll use it before or after the money is spent.</p>
+  <a href="#framework" class="hero-cta">Back to Framework &#8593;</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Krishnan, Gandhi &amp; Hepp (2026) &mdash; Wharton WEMBA 50 &mdash; Faculty Sponsor: Professor Gad Allon</p>
+  <p style="margin-top:0.5rem;"><a href="#">Read the full paper on SSRN</a></p>
+</footer>
+
+<script>
+  // Axis tab switching
+  function showAxis(axis, btn) {
+    document.querySelectorAll('.axis-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.axis-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('axis-' + axis).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section, .hero, .cta-section');
+  const navLinks = document.querySelectorAll('nav ul li a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (pageYOffset >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
