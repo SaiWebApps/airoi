@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ROI Navigator: clickable mockup</title>
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#1d2433; --ink2:#4a5263; --mute:#8a8f9c;
+  --line:#e3ddd0; --accent:#0f766e; --accent-soft:#d8eeea; --amber:#b45309; --amber-soft:#fbecd5;
+  --rose:#b42318; --rose-soft:#fde4e1; --fog:#c9c3b6;
+  --r:10px; --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+nav.rail{border-right:1px solid var(--line);padding:22px 16px;background:#efeadf}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px}
+.brand-sub{font-size:12px;color:var(--mute);margin-bottom:22px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:20px}
+.co b{display:block;font-size:13px}.co span{font-size:12px;color:var(--mute)}
+.steps{list-style:none}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 8px;border-radius:8px;cursor:pointer;color:var(--ink2)}
+.steps li:hover{background:#e6e0d3}
+.steps li.on{background:var(--ink);color:#fff}
+.steps .n{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:11px;font-weight:600}
+.steps li.done .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps .t{font-size:13px;font-weight:600;line-height:1.3}
+.steps .d{font-size:11.5px;opacity:.75;line-height:1.3}
+.meter{margin-top:22px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.meter .lbl{font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between}
+.bar{height:7px;background:#ebe5d8;border-radius:5px;margin:6px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .4s ease}
+.bar.amber i{background:var(--amber)}
+main{padding:28px 36px 48px;max-width:1240px}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.2;margin:4px 0 6px}
+h2{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:8px}
+h3{font-size:13px;font-weight:700;margin-bottom:6px}
+.lede{color:var(--ink2);max-width:760px;margin-bottom:22px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
+.split{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{opacity:.9}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#ece6d9;color:var(--ink2);white-space:nowrap}
+.chip.hi{background:var(--accent-soft);color:var(--accent)} .chip.md{background:var(--amber-soft);color:var(--amber)} .chip.lo{background:var(--rose-soft);color:var(--rose)}
+.chip.pat{background:var(--ink);color:#fff}
+.muted{color:var(--mute)} .small{font-size:12px}
+.drop{border:1.5px dashed var(--fog);border-radius:var(--r);padding:16px;text-align:center;color:var(--mute);margin:10px 0}
+.file{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:6px;font-size:12.5px;background:#fff}
+textarea{width:100%;min-height:118px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:12.5px;background:#fff;resize:vertical;color:var(--ink)}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #efe9dd;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:11px;color:var(--accent);text-decoration:underline dotted;cursor:help}
+/* tree */
+.treewrap{overflow:auto}
+svg text{font-family:var(--sans)}
+.node{cursor:pointer}
+.node rect{fill:#fff;stroke:var(--line);stroke-width:1.2}
+.node.fog rect{fill:#f1ede4;stroke:var(--fog);stroke-dasharray:4 3}
+.node.sel rect{stroke:var(--ink);stroke-width:2}
+.node.hot rect{stroke:var(--amber);stroke-width:2}
+.node:hover rect{stroke:var(--ink)}
+.edge{fill:none;stroke:#cfc8b9;stroke-width:1.3}
+.qcard{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--r);background:var(--card);padding:16px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;margin-top:7px;cursor:pointer;font:inherit;font-size:13px}
+.opt:hover{border-color:var(--ink)} .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.why{font-size:12px;color:var(--ink2);background:#f3efe6;border-radius:8px;padding:8px 10px;margin-top:10px}
+.log{font-size:12px;color:var(--ink2);margin-top:14px}
+.log div{padding:5px 0;border-top:1px solid #efe9dd}
+/* value stream */
+.vsm{display:flex;gap:0;align-items:stretch;margin-top:8px;overflow-x:auto}
+.step{flex:1;min-width:120px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;position:relative}
+.step.ai{border-color:var(--accent);background:var(--accent-soft)}
+.step b{font-size:12.5px;display:block;line-height:1.25}
+.step span{font-size:11.5px;color:var(--ink2)}
+.wait{flex:0 0 58px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:10.5px;color:var(--amber);text-align:center}
+.wait:before{content:"";display:block;width:100%;height:0;border-top:1.5px dashed var(--amber);margin-bottom:4px}
+/* opportunities */
+.ost{display:grid;grid-template-columns:200px 1fr;gap:0 18px;align-items:start}
+.outcome{background:var(--ink);color:#fff;border-radius:var(--r);padding:14px;position:sticky;top:10px}
+.outcome .big{font-family:var(--serif);font-size:26px}
+.branch{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}
+.branch>h3{display:flex;gap:8px;align-items:center}
+.opp{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:8px}
+.opp.picked{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.opp .val{text-align:right;font-variant-numeric:tabular-nums}
+.opp .val b{font-size:16px;display:block}
+.chk{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--fog);display:grid;place-items:center;cursor:pointer;margin-top:2px;font-size:13px;color:#fff}
+.opp.picked .chk{background:var(--accent);border-color:var(--accent)}
+.locked{opacity:.55}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+/* tradeoffs */
+.optcol{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:8px}
+.optcol.rec{border:2px solid var(--accent)}
+.optcol dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}
+.optcol dt{color:var(--mute)} .optcol dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pc{font-size:12.5px} .pc li{margin-left:16px}
+.pro{color:var(--accent)} .con{color:var(--rose)}
+.ladder{display:flex;gap:6px;margin-top:6px}
+.rung{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11.5px;background:#fff;text-align:center;color:var(--ink2)}
+.rung.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+/* plan */
+.plan{display:grid;grid-template-columns:190px repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.plan>div{padding:10px;border-right:1px solid #efe9dd;border-bottom:1px solid #efe9dd;min-height:64px}
+.plan .hd{background:#efeadf;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);min-height:auto}
+.plan .lane{font-weight:700;font-size:13px}
+.ph{border-radius:7px;padding:7px 9px;font-size:12px;line-height:1.3}
+.ph.poc{background:#e8e3f6;color:#3b2f7a}.ph.pilot{background:var(--amber-soft);color:#7a3d06}.ph.scale{background:var(--accent-soft);color:#0b4f49}
+.gate{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 5px}
+.kpi{font-family:var(--serif);font-size:24px}
+.brief{max-width:820px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:40px 48px;box-shadow:0 6px 24px rgba(30,30,30,.06)}
+.brief h1{font-size:26px}
+.brief .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.brief ol{margin-left:18px} .brief li{margin-bottom:8px}
+.footer-nav{display:flex;justify-content:space-between;margin-top:26px}
+.tag-ill{position:fixed;right:14px;top:12px;font-size:11px;background:var(--amber-soft);color:var(--amber);padding:4px 10px;border-radius:20px;font-weight:700}
+@media (max-width:900px){.app{grid-template-columns:1fr}nav.rail{display:none}.split,.g3,.g2{grid-template-columns:1fr}main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <div class="brand">AI ROI Navigator</div>
+    <div class="brand-sub">Working title · clickable mockup</div>
+    <div class="co"><b>Halden Supply Co.</b><span>Fictional B2B distributor · $420M revenue</span></div>
+    <ul class="steps" id="steps"></ul>
+    <div class="meter">
+      <div class="lbl"><span>Map clarity</span><span id="clarityTxt">46%</span></div>
+      <div class="bar"><i id="clarityBar" style="width:46%"></i></div>
+      <div class="lbl"><span>Value found (range)</span><span id="valTxt">not yet</span></div>
+      <div class="bar amber"><i id="valBar" style="width:0%"></i></div>
+    </div>
+  </nav>
+  <main id="screen"></main>
+</div>
+<div class="tag-ill">All figures illustrative</div>
+
+<script>
+// ---------- Sample data (fictional company; illustrative numbers) ----------
+const STEPS = [
+  {t:"Tell us about the business", d:"Upload, paste or look up"},
+  {t:"Map the business", d:"ROIC value-driver tree"},
+  {t:"Zoom into a process", d:"Activities, cost, value stream"},
+  {t:"Reveal AI opportunities", d:"Opportunity tree, pick 3"},
+  {t:"Weigh the options", d:"Buy, configure or build"},
+  {t:"Build the game plan", d:"Stage-gated moves"},
+  {t:"Board brief", d:"One page to decide"}
+];
+let cur = 0, clarity = 46;
+const picked = new Set(["ar","cs","ap"]);
+
+const OPPS = [
+ {id:"cs", branch:"Cut cost-to-serve", title:"Order-status replies and emailed-order entry, drafted by AI from live ERP data", proc:"APQC 5.2 Manage customer service contacts", pattern:"RAG + agent assist", lvl:2, cost:"$2.1M/yr", save:[0.6,1.0], conf:"md", effort:"M", note:"These two activities take ~37% of the 86-person team's time. Start as agent-assist (AI drafts, people send), not full automation."},
+ {id:"ap", branch:"Cut cost-to-serve", title:"Invoice capture, 3-way match & exception routing in AP", proc:"APQC 9.6 Process accounts payable", pattern:"Workflow", lvl:3, cost:"$1.5M/yr", save:[0.6,0.9], conf:"hi", effort:"S", note:"14 FTEs + $0.4M missed early-pay discounts. Mature vendor market exists."},
+ {id:"close", branch:"Cut cost-to-serve", title:"Month-end close: reconciliations and variance commentary", proc:"APQC 9.3 Perform general accounting & reporting", pattern:"Skills", lvl:1, cost:"$1.1M/yr", save:[0.2,0.4], conf:"md", effort:"S", note:"9-day close. Benefit is speed as much as cost."},
+ {id:"ar", branch:"Release working capital", title:"Collections: prioritise accounts and draft dunning, DSO 50→44 days", proc:"APQC 9.5 Process accounts receivable", pattern:"Agent", lvl:4, cost:"$0.9M/yr + $58M tied up", save:[0.2,0.4], cash:6.9, conf:"md", effort:"M", note:"6 fewer days of DSO frees ≈ $6.9M of cash once. That shows up in ROIC as lower capital, so it is not counted again in yearly savings."},
+ {id:"inv", branch:"Release working capital", title:"Demand forecasting to trim safety stock", proc:"APQC 4.1 Plan for and align supply chain resources", pattern:"Classic ML (not GenAI)", lvl:0, cost:"$85M inventory", save:[0.3,0.6], cash:4.3, conf:"lo", effort:"L", note:"Honest flag: this is forecasting ML, not an LLM use case. Needs 3+ yrs clean SKU history."},
+ {id:"quote", branch:"Grow revenue", title:"Faster, consistent quotes for inside sales", proc:"APQC 3.5 Develop and manage sales plans", pattern:"Skills + workflow", lvl:3, cost:"35% of 30 reps' time", save:[0.9,2.1], conf:"lo", effort:"M", note:"Value depends on win-rate lift (+1 to +3 pts) we can't verify yet: the riskiest assumption to test first."}
+];
+const PATTERNS = ["Classic ML","Skills","RAG","Workflow","Agent","Redesign"];
+
+// ---------- Rendering helpers ----------
+const $ = s => document.querySelector(s);
+function nav(){
+  if(cur>=2) clarity=Math.max(clarity,64);
+  $("#steps").innerHTML = STEPS.map((s,i)=>`<li class="${i===cur?'on':''} ${i<cur?'done':''}" onclick="go(${i})"><span class="n">${i<cur?'✓':i+1}</span><span><div class="t">${s.t}</div><div class="d">${s.d}</div></span></li>`).join("");
+  $("#clarityTxt").textContent = clarity+"%"; $("#clarityBar").style.width = clarity+"%";
+  const lo = [...picked].reduce((a,id)=>a+OPPS.find(o=>o.id===id).save[0],0), hi=[...picked].reduce((a,id)=>a+OPPS.find(o=>o.id===id).save[1],0);
+  $("#valTxt").textContent = cur>=3 ? `$${lo.toFixed(1)}–${hi.toFixed(1)}M/yr` : "not yet";
+  $("#valBar").style.width = cur>=3 ? Math.min(100,hi*22)+"%" : "0%";
+}
+function go(i){ cur = Math.max(0,Math.min(STEPS.length-1,i)); render(); window.scrollTo(0,0); }
+function footer(back, next, nextLabel){
+  return `<div class="footer-nav">${back?`<button class="btn ghost" onclick="go(${cur-1})">← Back</button>`:'<span></span>'}${next?`<button class="btn" onclick="go(${cur+1})">${nextLabel} →</button>`:''}</div>`;
+}
+
+// ---------- Screen 1: intake ----------
+function s0(){
+  return `<div class="eyebrow">Step 1 of 7</div>
+  <h1>Let's map where your money goes.</h1>
+  <p class="lede">Bring whatever you have. Full statements give the sharpest map, but a paragraph about the business is enough to start. Every number we extract links back to its source.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Upload documents</h3><p class="small muted">10-K, P&amp;L, budget, board deck, product plan (PDF, XLSX, PPTX)</p>
+      <div class="drop">Drop files here</div>
+      <div class="file"><span>📄 FY2025_Annual_Report.pdf</span><span class="chip hi">read · 96 pp</span></div>
+      <div class="file"><span>📊 FY2026_Budget.xlsx</span><span class="chip hi">read · 4 tabs</span></div>
+    </div>
+    <div class="card"><h3>…or describe the business</h3><p class="small muted">Two or three sentences works.</p>
+      <textarea>We're a regional industrial MRO distributor, ~$420M revenue, 1,100 people, 6 warehouses. Margins are getting squeezed by freight and labour. Most orders still come in by email and phone.</textarea>
+    </div>
+    <div class="card"><h3>…or look up a public company</h3><p class="small muted">Pulls audited numbers from SEC filings (XBRL).</p>
+      <input type="text" placeholder="Ticker or company name">
+      <p class="small muted" style="margin-top:10px">Useful for demos and for benchmarking against a named peer.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>What we found</h2>
+    <table><tr><th>Line</th><th class="num">FY2025</th><th>Source</th><th>Confidence</th></tr>
+      <tr><td>Revenue</td><td class="num">$420.0M</td><td><span class="src">Annual report p.41</span></td><td><span class="chip hi">Stated</span></td></tr>
+      <tr><td>Cost of goods sold</td><td class="num">$302.0M</td><td><span class="src">p.41</span></td><td><span class="chip hi">Stated</span></td></tr>
+      <tr><td>SG&amp;A</td><td class="num">$80.0M</td><td><span class="src">p.41</span></td><td><span class="chip hi">Stated</span></td></tr>
+      <tr><td>SG&amp;A by function</td><td class="num">?</td><td class="muted">Not disclosed</td><td><span class="chip lo">We'll ask</span></td></tr>
+      <tr><td>Inventory · Receivables · Payables</td><td class="num">$85M · $58M · $33M</td><td><span class="src">Balance sheet p.43</span></td><td><span class="chip hi">Stated</span></td></tr>
+      <tr><td>Headcount</td><td class="num">~1,100</td><td><span class="src">Your summary</span></td><td><span class="chip md">You said</span></td></tr>
+    </table>
+    <p class="small muted" style="margin-top:10px">Statements give us the trunk of the tree. Your answers grow the branches: functions, processes and the people and hours behind them.</p>
+  </div>
+  ${footer(false,true,"Build my business map")}`;
+}
+
+// ---------- Screen 2: ROIC tree ----------
+const TREE = [
+ {id:"roic", x:0, y:7, l:"ROIC", v:"15.0%", c:"hi"},
+ {id:"nopat", x:1, y:3.5, p:"roic", l:"NOPAT", v:"$28.5M", c:"hi"},
+ {id:"ic", x:1, y:11.5, p:"roic", l:"Invested capital", v:"$190M", c:"hi"},
+ {id:"rev", x:2, y:0, p:"nopat", l:"Revenue", v:"$420M", c:"hi"},
+ {id:"cogs", x:2, y:2.5, p:"nopat", l:"COGS", v:"$302M", c:"hi"},
+ {id:"sga", x:2, y:6.5, p:"nopat", l:"SG&A", v:"$80M", c:"hi"},
+ {id:"wc", x:2, y:11, p:"ic", l:"Working capital", v:"$110M", c:"hi"},
+ {id:"fa", x:2, y:13.5, p:"ic", l:"Fixed assets", v:"$80M", c:"hi"},
+ {id:"prod", x:3, y:1.5, p:"cogs", l:"Product cost", v:"$238M", c:"hi"},
+ {id:"frt", x:3, y:2.5, p:"cogs", l:"Freight", v:"~$38M", c:"md"},
+ {id:"whl", x:3, y:3.5, p:"cogs", l:"Warehouse labour", v:"~$26M", c:"md"},
+ {id:"cops", x:3, y:4.5, p:"sga", l:"Customer operations", v:"$5–9M", c:"lo", hot:true},
+ {id:"sales", x:3, y:5.5, p:"sga", l:"Sales", v:"$14–20M", c:"lo"},
+ {id:"fin", x:3, y:6.5, p:"sga", l:"Finance & accounting", v:"~$9M", c:"md"},
+ {id:"it", x:3, y:7.5, p:"sga", l:"IT", v:"$9–14M", c:"lo"},
+ {id:"oth", x:3, y:8.5, p:"sga", l:"HR, legal & other", v:"$28–40M", c:"lo"},
+ {id:"inv", x:3, y:10, p:"wc", l:"Inventory", v:"$85M", c:"hi"},
+ {id:"ar", x:3, y:11, p:"wc", l:"Receivables (DSO 50)", v:"$58M", c:"hi"},
+ {id:"ap", x:3, y:12, p:"wc", l:"Payables", v:"–$33M", c:"hi"}
+];
+let selNode = "cops";
+function tree(){
+  const W=168,H=40,CX=186,RY=37, pad=8;
+  const pos = n => ({x:pad+n.x*CX, y:pad+n.y*RY});
+  let edges="", nodes="";
+  TREE.forEach(n=>{
+    const p = pos(n);
+    if(n.p){ const q = pos(TREE.find(m=>m.id===n.p)); const x1=q.x+W, y1=q.y+H/2, x2=p.x, y2=p.y+H/2, mx=(x1+x2)/2;
+      edges += `<path class="edge" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`; }
+    const fog = n.c==="lo", col = n.c==="hi"?"#0f766e":n.c==="md"?"#b45309":"#b42318";
+    nodes += `<g class="node ${fog?'fog':''} ${n.id===selNode?'sel':''} ${n.hot&&n.id!==selNode?'hot':''}" transform="translate(${p.x},${p.y})" onclick="selNode='${n.id}';render()">
+      <rect width="${W}" height="${H}" rx="8"/>
+      <circle cx="12" cy="${H/2}" r="4" fill="${col}"/>
+      <text x="22" y="16" font-size="11.5" fill="#4a5263">${n.l}</text>
+      <text x="22" y="31" font-size="13" font-weight="700" fill="#1d2433">${n.v}</text></g>`;
+  });
+  return `<svg width="${pad*2+3*CX+W}" height="${pad*2+14.5*RY+H}" role="img" aria-label="ROIC value driver tree">${edges}${nodes}</svg>`;
+}
+const QUESTIONS = [
+ {q:"Roughly how many people handle customer calls, emails and order entry?", why:"Of every box on the map, Customer operations has the highest mix of uncertainty (±$2M) and likely AI fit for a distributor. Narrowing it is worth more than any other question right now.", opts:["Fewer than 40","40–80","80–120","More than 120","Not sure, estimate it from peers"], ans:2, effect:"Customer operations narrowed to $6.8–7.4M · 86 people confirmed"},
+ {q:"What share of incoming orders arrive by email, phone or PDF rather than EDI or your web store?", why:"Manual order entry drives both cost-to-serve and error rates; it decides whether order intake is a candidate.", opts:["Under 20%","20–50%","50–80%","Over 80%"], ans:2, effect:"Order intake flagged as a likely AI candidate"}
+];
+let qi = 0, answered=[];
+function s1(){
+  const n = TREE.find(t=>t.id===selNode); const Q = QUESTIONS[qi];
+  return `<div class="eyebrow">Step 2 of 7 · ROIC value-driver tree</div>
+  <h1>Here's how Halden makes its return.</h1>
+  <p class="lede">Solid boxes come straight from your statements. Dashed boxes are in the fog: we've estimated them from peers and need your help to sharpen them. Each answer clears the fog where it matters most.</p>
+  <div class="split">
+    <div class="card treewrap">${tree()}
+      <div class="small muted" style="margin-top:8px"><span style="color:#0f766e">●</span> stated &nbsp; <span style="color:#b45309">●</span> estimated &nbsp; <span style="color:#b42318">●</span> unknown (fog) &nbsp;·&nbsp; click any box</div>
+    </div>
+    <div>
+      <div class="qcard">
+        <div class="eyebrow" style="color:var(--amber)">Question ${qi+1} · biggest uncertainty first</div>
+        <h2 style="margin-top:4px">${Q.q}</h2>
+        ${Q.opts.map((o,i)=>`<button class="opt ${answered[qi]===i?'picked':''}" onclick="answer(${i})">${o}</button>`).join("")}
+        <div class="why"><b>Why we're asking:</b> ${Q.why}</div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>${n.l} · ${n.v}</h3>
+        <p class="small muted">${n.c==="hi"?"Taken from your statements.":n.c==="md"?"Estimated from your answers and peer ratios.":"Estimated from industry peers only. Low confidence."}</p>
+        ${n.id==="cops"?`<button class="btn" style="margin-top:10px" onclick="go(2)">Zoom into Customer operations →</button>`:""}
+      </div>
+      <div class="log"><b>What changed</b>${answered.length?answered.map((a,i)=>`<div>✓ ${QUESTIONS[i].effect}</div>`).join(""):"<div class='muted'>Answer a question to see the map update.</div>"}</div>
+    </div>
+  </div>
+  ${footer(true,true,"Zoom into a process")}`;
+}
+function answer(i){ answered[qi]=i; clarity=Math.min(100,clarity+9); const n=TREE.find(t=>t.id==="cops"); if(qi===0){n.v="$6.8–7.4M";n.c="md";} if(qi<QUESTIONS.length-1) setTimeout(()=>{qi++;render();},450); render(); }
+
+// ---------- Screen 3: process drill-down ----------
+function s2(){
+  const rows=[
+   ["Answer order-status inquiries","5.2.1",22000,6.5,"$1.08M", true],
+   ["Enter emailed / PDF orders","4.4.2",26000,5,"$0.98M", true],
+   ["Build and send quotes","3.5.4",9000,14,"$0.95M", true],
+   ["Process returns & credits","5.3.2",2400,22,"$0.40M", false],
+   ["Resolve complaints & escalations","5.2.3",900,35,"$0.24M", false]];
+  return `<div class="eyebrow">Step 3 of 7 · SG&amp;A › Customer operations</div>
+  <h1>Where the $7.1M in Customer operations actually goes.</h1>
+  <p class="lede">We break the function into standard processes, then cost each one the way an activity-based costing study would: <b>volume × minutes per item × cost per minute</b>. You can overwrite any number. Cost per minute is $0.63: 86 people × $64K loaded cost, spread over ~1,700 productive hours each.</p>
+  <div class="card">
+    <table><tr><th>Process</th><th>Standard ref.</th><th class="num">Volume / month</th><th class="num">Minutes each</th><th class="num">Annual cost</th><th>AI candidate?</th></tr>
+    ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="muted">APQC ${r[1]}</td><td class="num">${r[2].toLocaleString()}</td><td class="num">${r[3]}</td><td class="num"><b>${r[4]}</b></td><td>${r[5]?'<span class="chip hi">Likely</span>':'<span class="chip">Later</span>'}</td></tr>`).join("")}
+    </table>
+    <p class="small muted" style="margin-top:8px">These five processes use 66% of the team's paid time ($3.65M). The other $1.85M of people time is training, admin and slack capacity, plus $1.6M of systems and telecom. AI won't remove that on its own, so we show it rather than hide it.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Zoom: "Where is my order?" today</h2>
+    <p class="small muted">Value stream: work steps and the waits between them. Teal steps are ones AI can do or speed up.</p>
+    <div class="vsm">
+      <div class="step"><b>Email / call arrives</b><span>22,000 / month</span></div><div class="wait">avg 3.2 h<br>in queue</div>
+      <div class="step ai"><b>Find the order in ERP</b><span>2.5 min · 3 screens</span></div><div class="wait">—</div>
+      <div class="step ai"><b>Check carrier tracking</b><span>2 min · separate portal</span></div><div class="wait">—</div>
+      <div class="step ai"><b>Write reply</b><span>1.5 min</span></div><div class="wait">12% need<br>a call back</div>
+      <div class="step"><b>Escalate if late</b><span>0.5 min avg</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div><div class="muted small">Time per inquiry</div><div class="kpi">6.5 min</div></div>
+      <div><div class="muted small">Customer waits</div><div class="kpi">3.2 hours</div></div>
+      <div><div class="muted small">Handling time AI can do or speed up</div><div class="kpi">~90%</div></div>
+    </div>
+  </div>
+  ${footer(true,true,"Reveal AI opportunities")}`;
+}
+
+// ---------- Screen 4: opportunity tree ----------
+function s3(){
+  const branches=[...new Set(OPPS.map(o=>o.branch))];
+  return `<div class="eyebrow">Step 4 of 7 · Opportunity tree</div>
+  <h1>Six places AI could move your ROIC. Pick three to plan.</h1>
+  <p class="lede">Each opportunity hangs off the part of the business it improves. Ranges are deliberately wide where we're unsure, and the riskiest assumption is called out so you know what to test first.</p>
+  <div class="ost">
+    <div class="outcome"><div class="small" style="opacity:.7">Target outcome</div><div class="big">ROIC 15% → 17%</div><div class="small" style="opacity:.8;margin-top:6px">≈ +$3.8M NOPAT at today's capital, or today's NOPAT on ~$22M less capital.</div></div>
+    <div>${branches.map(b=>`<div class="branch"><h3>${b}</h3>${OPPS.filter(o=>o.branch===b).map(o=>`
+      <div class="opp ${picked.has(o.id)?'picked':''}">
+        <div class="chk" onclick="togglePick('${o.id}')">${picked.has(o.id)?'✓':''}</div>
+        <div><b>${o.title}</b>
+          <div class="meta"><span class="chip pat">${o.pattern}</span><span class="chip ${o.conf}">${o.conf==='hi'?'High':o.conf==='md'?'Medium':'Low'} confidence</span><span class="chip">Effort ${o.effort}</span><span class="chip">${o.proc}</span></div>
+          <div class="small muted" style="margin-top:6px">${o.note}</div></div>
+        <div class="val"><span class="small muted">Today ${o.cost}</span><b>$${o.save[0].toFixed(1)}–${o.save[1].toFixed(1)}M/yr</b>${o.cash?`<span class="small muted">+ $${o.cash}M cash once</span>`:''}</div>
+      </div>`).join("")}</div>`).join("")}
+      <p class="small muted">${picked.size}/3 picked. Picks become lanes in your game plan.</p>
+    </div>
+  </div>
+  ${footer(true,true,"Weigh the options")}`;
+}
+function togglePick(id){ if(picked.has(id)) picked.delete(id); else if(picked.size<3) picked.add(id); render(); }
+
+// ---------- Screen 5: trade-offs ----------
+function s4(){
+  return `<div class="eyebrow">Step 5 of 7 · Accounts payable automation</div>
+  <h1>Three ways to do AP automation, and what each costs you.</h1>
+  <p class="lede">Same opportunity, different bets. Numbers are 3-year totals against $1.5M/yr of current process cost.</p>
+  <div class="card" style="margin-bottom:16px"><h3>Where this sits on the AI ladder</h3>
+    <div class="ladder">${PATTERNS.map((p,i)=>`<div class="rung ${i===3?'on':''}">${p}</div>`).join("")}</div>
+    <p class="small muted" style="margin-top:8px">A <b>workflow</b>: fixed steps with AI doing extraction and matching. No open-ended agent is needed, and that lowers risk.</p>
+  </div>
+  <div class="grid g3">
+    <div class="optcol"><span class="chip">Option A</span><h2>Buy a specialist AP tool</h2>
+      <dl><dt>Time to value</dt><dd>3–4 months</dd><dt>3-yr cost</dt><dd>$420–540K</dd><dt>3-yr savings</dt><dd>$1.6–2.4M</dd><dt>Lock-in</dt><dd>High</dd></dl>
+      <ul class="pc"><li class="pro">Proven; vendor carries model risk</li><li class="con">Per-invoice fees grow with volume</li><li class="con">Your data and rules live in their system</li></ul></div>
+    <div class="optcol rec"><span class="chip hi">Recommended</span><h2>Configure on your ERP + an AI platform</h2>
+      <dl><dt>Time to value</dt><dd>2–3 months</dd><dt>3-yr cost</dt><dd>$260–380K</dd><dt>3-yr savings</dt><dd>$1.5–2.3M</dd><dt>Lock-in</dt><dd>Medium</dd></dl>
+      <ul class="pc"><li class="pro">Reuses ERP rules; packaged skills are reusable in AR</li><li class="pro">Cheapest path to a Gate 1 answer</li><li class="con">Needs one internal owner in Finance</li></ul></div>
+    <div class="optcol"><span class="chip">Option C</span><h2>Build a custom pipeline</h2>
+      <dl><dt>Time to value</dt><dd>6–9 months</dd><dt>3-yr cost</dt><dd>$650–900K</dd><dt>3-yr savings</dt><dd>$1.7–2.6M</dd><dt>Lock-in</dt><dd>Low</dd></dl>
+      <ul class="pc"><li class="pro">Full control; becomes an asset</li><li class="con">You carry model and maintenance risk</li><li class="con">Internal builds succeed far less often</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Readiness check (SCALE) for this move</h3>
+    <div class="scale"><span class="chip hi">Scalability: tailwind</span><span class="chip md">Constraints: invoice data is 30% scanned PDFs</span><span class="chip hi">Alignment: tailwind</span><span class="chip md">Leadership: no named owner yet</span><span class="chip hi">Efficiency: tailwind</span></div>
+    <p class="small muted" style="margin-top:8px">Verdict: <b>Conditional go</b>. Name a Finance owner before the POC starts.</p></div>
+  ${footer(true,true,"Build the game plan")}`;
+}
+
+// ---------- Screen 6: game plan ----------
+function s5(){
+  const lanes={
+   ap:["Configure invoice capture on 1 entity. <span class='gate'>GATE 1</span> ≥90% fields auto-extracted","Roll to all 6 sites. <span class='gate'>GATE 2</span> cost/invoice –40%","Add early-pay discount capture","Sustain: monthly exception review"],
+   cs:["Agent-assist for 8 reps on order-status only. <span class='gate'>GATE 1</span> handle time –30%, CSAT flat or up","Extend to emailed orders; whole team. <span class='gate'>GATE 2</span> 25% of contacts self-served","Customer-facing order bot (opt-in)","Reassign capacity to key accounts"],
+   ar:["Risk-score receivables; AI drafts dunning, humans send. <span class='gate'>GATE 1</span> DSO –2 days on test book","Agent sends low-risk reminders on its own. <span class='gate'>GATE 2</span> DSO –4 days, no complaint spike","Full book","Sustain"],
+   close:["Reconciliation skills for 3 accounts","Variance commentary drafts","Close 9 → 6 days","Sustain"],
+   inv:["Data audit of SKU history","Forecast pilot on top 500 SKUs","Safety-stock policy change","Sustain"],
+   quote:["Measure baseline win rate and quote time","Quote assistant for 6 reps (A/B)","Roll out if win rate +1pt","Sustain"]};
+  const cls=["poc","pilot","scale","scale"];
+  return `<div class="eyebrow">Step 6 of 7 · Game plan</div>
+  <h1>Your next four quarters, one move at a time.</h1>
+  <p class="lede">Each lane is a sequence of small bets. Money for the next phase is released only when a gate is passed, so a bad assumption costs a POC, not a programme.</p>
+  <div class="plan">
+    <div class="hd">Move</div><div class="hd">Q1 · POC</div><div class="hd">Q2 · Pilot</div><div class="hd">Q3 · Scale</div><div class="hd">Q4 · Sustain</div>
+    ${[...picked].map(id=>{const o=OPPS.find(x=>x.id===id);return `<div><div class="lane">${o.title.split(":")[0].split(",")[0]}</div><span class="chip pat" style="margin-top:4px">${o.pattern}</span></div>`+lanes[id].map((t,i)=>`<div><div class="ph ${cls[i]}">${t}</div></div>`).join("")}).join("")}
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="muted small">Spend before the first gate</div><div class="kpi">$140–190K</div><div class="small muted">Most you can lose if every POC fails</div></div>
+    <div class="card"><div class="muted small">Run-rate value if all gates pass</div><div class="kpi">$1.4–2.3M/yr</div><div class="small muted">+ $6.9M one-time cash from DSO</div></div>
+    <div class="card"><div class="muted small">Riskiest assumption</div><div class="kpi" style="font-size:17px;line-height:1.3">Reps adopt agent-assist without quality loss</div><div class="small muted">Tested first, in Q1</div></div>
+  </div>
+  ${footer(true,true,"Generate board brief")}`;
+}
+
+// ---------- Screen 7: board brief ----------
+function s6(){
+  const ps=[...picked].map(id=>OPPS.find(o=>o.id===id));
+  return `<div class="eyebrow">Step 7 of 7 · Board brief</div>
+  <h1 style="margin-bottom:16px">One page your board can decide on.</h1>
+  <div class="brief">
+    <div class="eyebrow">Halden Supply Co. · AI investment brief · Draft</div>
+    <h1>Three staged AI moves worth $1.4–2.3M a year plus $6.9M of cash, with $190K at risk before the first proof point.</h1>
+    <div class="row">
+      <div><div class="muted small">ROIC today</div><div class="kpi">15.0%</div></div>
+      <div><div class="muted small">ROIC if all gates pass</div><div class="kpi">16.1–16.5%</div></div>
+      <div><div class="muted small">Phase 1 ask</div><div class="kpi">$190K</div></div>
+      <div><div class="muted small">First decision</div><div class="kpi">End of Q1</div></div>
+    </div>
+    <h3>The moves</h3>
+    <ol>${ps.map(o=>`<li><b>${o.title}.</b> ${o.pattern}. $${o.save[0].toFixed(1)}–${o.save[1].toFixed(1)}M/yr${o.cash?` plus $${o.cash}M cash`:''}. Confidence: ${o.conf==='hi'?'high':o.conf==='md'?'medium':'low'}.</li>`).join("")}</ol>
+    <h3 style="margin-top:14px">What would make us stop</h3>
+    <p class="small">Agent-assist lowers CSAT; AP extraction under 90% on scanned invoices; dunning drafts raise disputes.</p>
+    <h3 style="margin-top:14px">What we are not doing yet, and why</h3>
+    <p class="small">Demand forecasting (data not ready, and it's classic ML, not GenAI). Quote assistant (win-rate lift unproven; we'll measure a baseline first).</p>
+    <p class="small muted" style="margin-top:18px">Method: ROIC value-driver tree → standard process map → activity-based costing → AI pattern fit → SCALE readiness → stage-gated plan. Every figure links to a source or a stated assumption.</p>
+  </div>
+  <div class="footer-nav"><button class="btn ghost" onclick="go(5)">← Back</button><span><button class="btn ghost">Export PDF</button> <button class="btn ghost">Share with CFO office</button></span></div>`;
+}
+
+const SCREENS=[s0,s1,s2,s3,s4,s5,s6];
+function render(){ $("#screen").innerHTML = SCREENS[cur](); nav(); }
+const h = parseInt(location.hash.replace("#s",""),10); if(!isNaN(h)) cur=h;
+render();
+</script>
+</body>
+</html>
