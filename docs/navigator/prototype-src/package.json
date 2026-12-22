@@ -1,0 +1,7 @@
+{
+  "name": "navigator-prototype",
+  "private": true,
+  "scripts": { "build": "node build.js", "check": "node play.js" },
+  "dependencies": { "@fontsource/barlow": "^5.0.0", "@fontsource/barlow-semi-condensed": "^5.0.0" },
+  "devDependencies": { "playwright": "*" }
+}
