@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const low = t => t.charAt(0).toLowerCase() + t.slice(1);
+const low = t => /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const int = n => Math.round(n).toLocaleString("en-US");
 function usd(n) {
@@ -29,9 +29,9 @@ const LIMBS = ["cust", "deliv", "over", "cash"];
 const label = id => (BRANCH[id] || STOP[id] || PROC[id]).label;
 const trail = id => { const t = []; while (PARENT[id] && PARENT[id] !== "root") { id = PARENT[id]; t.unshift(label(id)); } return t; };
 
-const fresh = () => ({ stage: "start", input: null, b: { ...SAMPLE }, source: null, goal: null, open: {}, ans: {}, proc: {}, hand: [], left: [], seen: {}, active: null, waiting: [], plan: null, sel: null, duel: null, owner: {}, max: 0 });
+const fresh = () => ({ stage: "start", input: null, b: { ...SAMPLE }, source: null, goal: null, open: {}, ans: {}, proc: {}, hand: [], left: [], seen: {}, active: null, waiting: [], plan: null, sel: null, duel: null, owner: {}, marks: {}, max: 0 });
 let S = fresh(), toastTimer = null;
-const KEY = "navigator-session-2";
+const KEY = "navigator-session-3";
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.stage) S = o; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -161,6 +161,7 @@ function procPanel(id) {
       <p class="lab">After</p><div class="chain after">${e.after.map((m, i) => `<span class="${e.byAI[i] ? "ai" : ""}" style="width:${m / e.min * 100}%;padding:0;${m < .001 ? "display:none" : ""}"></span>`).join("")}<em>${e.minAfter < .05 ? "Nothing to do" : mins(e.minAfter)}</em></div>${people}</div>
       <div><p class="big num">Today ${usd(e.today)} a year<br>${v.kind === "drop" ? "Afterwards" : "With it"} ${usd(Math.max(0, e.withAI))} a year</p><p style="margin-top:6px">${e.run ? `Running it costs ${usd(e.run)} a year, already counted. ` : ""}${verdictLine}${cash}</p>
       <p style="margin-top:8px">${p.wait[0]}. ${yes && !noAI ? `Afterwards: ${low(p.wait[1])}.` : ""}</p>
+      ${(n => n === null ? "" : `<p class="alone"><b class="num">${n}</b> ${n < 100 && e.worth ? `AI ROI score for this move alone. On cautious numbers it falls just short.${st.sure ? "" : " Checking the volume would lift it."}${p.needs ? " So would sharing its groundwork with another move." : ""}` : n < 100 ? "AI ROI score for this move alone. Under 100, you don’t get your money back in three years." : `AI ROI score for this move alone. ${n >= SCORE.top ? "It costs almost nothing." : `Each $1 brings back $${(n / 100).toFixed(2)}.`}`}</p>`)(alone(id))}
       <div class="row">${e.worth ? (took ? btn("take:" + id, "Keep this move", "main") : btn("take:" + id, take, "main")) + btn("leave:" + id, "Leave it alone") : btn("leave:" + id, "Leave it alone", "main") + (yes ? btn("take:" + id, "Take it anyway") : "")}</div>
       <details><summary>Where these numbers come from</summary><p>${vol(e.vol)} ${p.unit} × 12 months × ${+e.min.toFixed(1)} minutes × $${Math.round(e.rate)} an hour = ${usd(e.labour)}${p.leak ? `, plus ${usd(e.leak)} of ${low(p.leak[0])}` : ""}. ${st.sure ? "You or a colleague confirmed the volume." : "The volume is an estimate."} ${v.kind === "drop" ? "" : `We assume this kind of AI removes ${Math.round(p.fit[v.kind] * 100)}% of the minutes in the steps it helps with${!st.catches && v.kind !== "rules" ? ", less 30% for the time people spend approving" : ""}.`} People’s time only becomes money if you use the hours. The plan tests that later.</p></details></div></div>`;
   }
@@ -186,18 +187,46 @@ function guide() {
   }
   if (S.stage === "plan") { const r = sched(); return r.items.length ? `${r.items.length === S.plan.order.length ? (r.items.length === 1 ? "Your move fits." : `All ${low(count(r.items.length))} of your moves fit.`) : `${count(r.items.length)} of your ${low(count(S.plan.order.length))} moves fit${r.items.length === 1 ? "s" : ""}.`} ${r.back > 0 ? `You’re out ${usd(-r.low)} at the deepest point and back above zero in month ${mon(r.back)}.` : `You’re out ${usd(-r.low)} at the deepest point.`}` : "None of your moves fit this budget and mood. Loosen one of them."; }
   if (S.stage === "duel") return S.duel.i < S.duel.rounds.length ? `Challenge ${S.duel.i + 1} of ${S.duel.rounds.length}. How do you answer?` : `Your plan survived. ${afterDuel()}`;
-  if (S.stage === "steps") return Object.keys(S.plan.results || {}).length ? `On these results, the plan is worth ${usd(sched().net)} a year.` : "This is how each move happens. When a test ends, click what happened.";
+  if (S.stage === "steps") return "Give each move an owner, agree what success looks like, and hand over the start kit.";
+  if (S.stage === "kit") return `Everything ${own(S.kit.id).split(",")[0]} needs to start on ${low(label(S.kit.id))}.`;
+  if (S.stage === "results") { const R = roi(), n = R.proven, st = Object.values(states()), miss = st.filter(x => x.state === "miss").length; return n || miss ? `${n ? `${count(n)} of ${low(count(R.of))} moves proven.` : ""} ${miss ? `${count(miss)} missed.` : ""} The score is now ${R.score}.` : "When a test ends, type in what you measured. The score stops guessing and starts counting."; }
+  if (S.stage === "score") { const R = roi(); return R.score >= SCORE.top ? "Almost nothing to pay, and plenty back." : `Every $1 you put in brings back $${(R.score / 100).toFixed(2)} over three years.`; }
   return "One page for the board. Print it or save it as a PDF.";
 }
 const mon = w => Math.max(1, Math.ceil(w / 52 * 12));
-const TABS = [["map", "Dig"], ["plan", "Plan"], ["duel", "Challenge"], ["steps", "Steps"], ["page", "Board page"]];
+const TABS = [["map", "Dig"], ["plan", "Plan"], ["duel", "Challenge"], ["steps", "Put it to work"], ["results", "Results"], ["page", "Board page"]];
 
 /* ---------- plan ---------- */
-const sched = (mods) => schedule({ ...S.plan, mods: mods || S.plan.mods }, S.proc, S.b);
+const lay = (mods, factor) => schedule({ ...S.plan, mods: mods || S.plan.mods, factor }, S.proc, S.b);
+function states(r = lay()) { return Object.fromEntries(r.items.map(it => [it.id, outcome(it.e, marksOf(it), S.plan.results[it.id], useOf(it.id))])); }
+function sched(mods) {   // the plan, with measured results in place of guesses
+  const r = lay(mods); if (!Object.keys(S.plan.results).length) return { ...r, factor: {} };
+  const use = ((mods || S.plan.mods || {}).use) || {}, factor = {}, st = states();
+  r.items.forEach(it => { if (!st[it.id] || st[it.id].factor === undefined) return; const o = outcome(it.e, { ...marksOf(it), time: 1e9 }, S.plan.results[it.id], use[it.id] || 1); factor[it.id] = st[it.id].state === "miss" ? .35 : o.factor; });
+  return { ...lay(mods, factor), factor };
+}
+const using = (P, f) => { const old = S.plan; S.plan = P; try { return f(); } finally { S.plan = old; } };
+const blank = (order, more) => ({ budget: 400e3, teams: 2, risk: "balanced", order, option: {}, mods: {}, results: {}, ...more });
+function roi(P = S.plan || (S.hand.length ? blank(bestOrder()) : null)) {
+  if (!P || !P.order.length) return null;
+  const mine = P === S.plan;
+  return using(P, () => {
+    const r0 = lay({}); if (!r0.items.length) return null;
+    return using({ ...P, locked: P.locked || lockOf(r0) }, () => {
+      const D = mine && S.duel ? S.duel : { rounds: rounds(), pick: [] }, open = D.rounds.filter((x, i) => D.pick[i] === undefined || D.pick[i] === "x");
+      const st = states(), sure = Object.fromEntries(P.order.map(i => [i, !!pr(i).sure]));
+      const ok = sched(), out = roiScore(ok, open.map(x => sched(merge(S.plan.mods, x.hurt))), Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.state])), sure);
+      return { ...out, open: open.length, faced: D.pick.length > 0, items: ok.items, guess: ok.items.filter(i => !sure[i.id] && st[i.id].state !== "pass" && st[i.id].state !== "miss").map(i => i.id), untested: ok.items.filter(i => st[i.id].state === "none" || st[i.id].state === "waiting").length };
+    });
+  });
+}
+const lockOf = r => ({ ids: r.items.map(i => i.id), off: Object.fromEntries(r.off.map(o => [o.id, { why: o.why, short: o.short }])) });
+const band = n => BAND.filter(b => n >= b[0]).pop()[1];
+const alone = id => { const R = roi(blank([id], { budget: 1e12, teams: 1, risk: "bold" })); return R && R.steps[2]; };   // risks belong to the whole plan, so one move is scored without them
+function bestOrder() { const g = S.goal, val = i => { const e = cost(i); return ((e.net + (g === "cash" ? e.cash * .12 : 0)) / Math.max(e.setup, 5e3)) * (1 + (PROC[i].goal[g] || 0) * .3); }; return S.hand.slice().sort((a, b) => val(b) - val(a)); }
 function makePlan() {
-  const g = S.goal, val = i => { const e = cost(i); return ((e.net + (g === "cash" ? e.cash * .12 : 0)) / Math.max(e.setup, 5e3)) * (1 + (PROC[i].goal[g] || 0) * .3); };
-  const order = S.hand.slice().sort((a, b) => val(b) - val(a)), old = S.plan;
-  if (!old) S.plan = { budget: 400e3, teams: 2, risk: "balanced", order, option: {}, mods: {}, results: {} };
+  const order = bestOrder(), old = S.plan;
+  if (!old) S.plan = blank(order);
   else { old.order = old.order.filter(i => S.hand.includes(i)).concat(order.filter(i => !old.order.includes(i))); Object.keys(old.results).forEach(i => { if (!S.hand.includes(i)) delete old.results[i]; }); }
   S.sel = S.plan.order.includes(S.sel) ? S.sel : S.plan.order[0];
 }
@@ -253,34 +282,67 @@ const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = typeof b
 const when = r => r.back > 0 ? `back above zero in month ${mon(r.back)}` : "still not paid back after 18 months";
 function duelSheet() {
   const D = S.duel, r = sched(), R = D.rounds[D.i];
-  if (!R) return `<div class="wrap">${routeMap(r)}<h2 class="sec">How you answered</h2><div class="jobs" style="gap:14px;margin-top:10px">${D.rounds.map((x, i) => `<div class="box" style="max-width:900px;${D.pick[i] === "x" ? "border-color:var(--foe)" : ""}">${x.say}<small>${D.pick[i] === "x" ? "You accepted the risk. " + cap(D.hurt[i]) + "." : x.a[D.pick[i]][0] + "."}</small></div>`).join("")}</div>${r.spent > S.plan.budget ? `<p style="margin-top:14px">Your answers take spending to ${usd(r.spent)}, which is ${usd(r.spent - S.plan.budget)} over budget. Raise the budget or change the plan.</p>` : ""}<div class="row">${btn("steps", "Write the steps", "main")}${btn("tab:plan", "Change the plan")}${btn("duel", "Challenge it again")}</div></div>`;
+  if (!R) return `<div class="wrap">${routeMap(r)}<h2 class="sec">How you answered</h2><div class="jobs" style="gap:14px;margin-top:10px">${D.rounds.map((x, i) => `<div class="box" style="max-width:900px;${D.pick[i] === "x" ? "border-color:var(--foe)" : ""}">${x.say}<small>${D.pick[i] === "x" ? "You accepted the risk. " + cap(D.hurt[i]) + "." : x.a[D.pick[i]][0] + "."}</small></div>`).join("")}</div>${r.spent > S.plan.budget ? `<p style="margin-top:14px">Your answers take spending to ${usd(r.spent)}, which is ${usd(r.spent - S.plan.budget)} over budget. Raise the budget or change the plan.</p>` : ""}<div class="row">${btn("steps", "Put it to work", "main")}${btn("tab:plan", "Change the plan")}${btn("duel", "Challenge it again")}</div></div>`;
   const bad = sched(merge(S.plan.mods, R.hurt));
-  return `<div class="wrap">${routeMap(r, bad)}<div class="foe"><h2 tabindex="-1">${R.say}</h2><p>${R.more} ${bad.back > 0 ? `You’d be back above zero in month ${mon(bad.back)}` : "You still wouldn’t be paid back after 18 months"}, and the plan would be worth ${usd(bad.net)} a year instead of ${usd(r.net)}.</p><div class="fork">${R.a.map((a, i) => { const x = sched(merge(S.plan.mods, a[2])); return `<button data-act="reply:${i}"><h3>${a[0]}</h3><p>${a[1]}</p><p class="num">Worth ${usd(x.net)} a year, ${when(x)}.</p></button>`; }).join("")}<button data-act="reply:x"><h3>Accept the risk</h3><p>Change nothing. It goes on the board page as a risk you took with open eyes.</p><p class="num">Worth ${usd(r.net)} a year if it doesn’t happen.</p></button></div></div></div>`;
+  return `<div class="wrap">${routeMap(r, bad)}<div class="foe"><h2 tabindex="-1">${R.say}</h2><p>${R.more} ${bad.back > 0 ? `You’d be back above zero in month ${mon(bad.back)}` : "You still wouldn’t be paid back after 18 months"}, and the plan would be worth ${usd(bad.net)} a year instead of ${usd(r.net)}.</p><div class="fork">${R.a.map((a, i) => { const x = sched(merge(S.plan.mods, a[2])); return `<button data-act="reply:${i}"><h3>${a[0]}</h3><p>${a[1]}</p><p class="num">Worth ${usd(x.net)} a year, ${when(x)}. <b>Score ${scoreIf(i)}.</b></p></button>`; }).join("")}<button data-act="reply:x"><h3>Accept the risk</h3><p>Change nothing. It goes on the board page as a risk you took with open eyes.</p><p class="num">Worth ${usd(r.net)} a year if it doesn’t happen. <b>Score ${roi().score}.</b></p></button></div></div></div>`;
 }
+const scoreIf = i => { const P = S.plan, D = S.duel, mods = P.mods; P.mods = merge(mods, D.rounds[D.i].a[i][2]); D.pick.push(i); try { return roi().score; } finally { D.pick.pop(); P.mods = mods; } };
 const afterDuel = () => { const n = S.duel.pick.filter(x => x === "x").length, r = sched(); return `It’s worth ${usd(r.net)} a year, ${when(r)}.${n ? ` You accepted ${n === 1 ? "one risk" : low(count(n)) + " risks"}.` : ""}`; };
 
 /* ---------- steps and board page ---------- */
 const SETUP = { drop: "Switch it off", rules: "Set the rules and connect them to your systems", skill: "Write the method as a skill: clear instructions, five good examples, two bad ones", rag: "Index the records, and show the source beside every answer", workflow: "Join the steps together, and log every hand-off", agent: "Set the harness: what it can open, what it can change, when it must stop and ask" };
 const PEOPLE = [...new Set(Object.values(PROC).map(p => p.ask[0]))];
+const rolling = (it, r) => { const un = r.items.filter(x => x !== it && PROC[x.id].needs && PROC[x.id].needs === (it.base || {}).id); return `${isDrop(it) ? "Leave it switched off." : "Switch it on for everyone."}${un.length ? ` The groundwork is ready for ${list(un.map(u => low(label(u.id))))}.` : ""}`; };
+const unitBox = (attr, m, v, l, dis) => `<span class="nb">${m.unit === "$K" ? "$" : ""}<input ${attr} value="${v}" aria-label="${l}" inputmode="decimal" ${dis ? "disabled" : ""}>${m.unit === "$K" ? "K" : m.unit === "%" ? "%" : " " + m.unit}</span>`;
 function stepsSheet() {
-  const r = sched(), res = S.plan.results;
-  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const p = PROC[it.id], own = S.owner[it.id] || p.ask[0], K = it.e.kind, t = it.live - it.test, un = r.items.filter(x => x !== it && PROC[x.id].needs && PROC[x.id].needs === (it.base || {}).id);
-    return `<div class="job"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>Starts in month ${mon(it.base ? it.base.start + 1 : it.start + 1)}</small><label><small>Owner</small><select data-own="${it.id}">${PEOPLE.map(x => `<option ${x === own ? "selected" : ""}>${x}</option>`).join("")}</select></label></div></div>
-    <div><div class="box">First 30 days<ol>${(it.base ? [BASE[it.base.id].label] : []).concat(p.first).map(x => `<li>${x}</li>`).join("")}</ol></div></div>
-    <div><div class="box">Set up, ${it.e.weeks} ${it.e.weeks === 1 ? "week" : "weeks"}<p>${SETUP[K]}.${!pr(it.id).catches && ["agent", "workflow", "rag", "skill"].includes(K) ? " A person approves each one." : ""}</p><small class="num">${usd(it.e.setup)}</small></div></div>
-    <div><div class="box">Test, ${Math.round(t)} weeks<p>${p.test}.</p></div></div>
-    <div class="ends"><button class="box" data-act="res:${it.id}:pass" aria-pressed="${res[it.id] === "pass"}">It passed<p>${K === "drop" ? "Leave it switched off." : "Switch it on for everyone."}${un.length ? ` The groundwork is ready for ${list(un.map(u => low(label(u.id))))}.` : ""}</p></button><button class="box miss" data-act="res:${it.id}:miss" aria-pressed="${res[it.id] === "miss"}">It missed<p>${p.miss}.</p></button></div></div>`; }).join("")}</div><div class="row" style="margin-top:30px">${btn("page", "Write the board page", "main")}</div></div>`;
+  const r = sched();
+  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const o = own(it.id), K = it.e.kind, set = S.plan.results[it.id] && Object.keys(S.plan.results[it.id]).length;
+    return `<div class="job"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>Starts in month ${mon(it.base ? it.base.start + 1 : it.start + 1)}</small><label><small>Owner</small><select data-own="${it.id}">${PEOPLE.map(x => `<option ${x === o ? "selected" : ""}>${x}</option>`).join("")}</select></label></div></div>
+    <div><div class="box">First 30 days<ol>${firstOf(it).map(x => `<li>${x}</li>`).join("")}</ol>${isDrop(it) ? "" : `<p class="then">Then ${low(SETUP[K])}. Ready by week ${Math.round(it.test)}.</p>`}${btn("kit:" + it.id + ":0", "Open the start kit", "main small")}</div></div>
+    <div><div class="box">What success looks like<table class="marks"><thead><tr><th>Measure</th><th>Today</th><th>Pass mark</th></tr></thead><tbody>${measures(it).map(m => `<tr><td>${m.name}<small>${m.from}.</small></td><td class="num">${m.now}</td><td>${unitBox(`data-mark="${it.id}:${m.k}"`, m, m.mark, `Pass mark for ${low(m.name)}, ${m.sign}`, set)}<small>${m.sign}</small></td></tr>`).join("")}</tbody></table>${set ? `<p class="soft">Marks are fixed now that results are in.</p>` : ""}</div></div>
+    <div class="ends"><div class="box">All four met by week ${Math.round(it.live)}`.replace("All four", isDrop(it) ? "Both" : "All four") + `<p>${rolling(it, r)}</p></div><div class="box">Any one missed<p>${PROC[it.id].miss}.</p></div></div></div>`; }).join("")}</div>
+  <div class="row" style="margin-top:30px">${btn("zipall", "Download every start kit", "main")}${btn("csvall", "Download all tasks for your tracker")}${btn("results", "Enter results")}${btn("page", "Write the board page")}</div>
+  <p class="soft" style="margin-top:12px">In the real app, tasks go straight into Jira, Asana or whatever the team already uses.</p></div>`;
+}
+function kitSheet() {
+  const it = sched().items.find(i => i.id === S.kit.id), files = kitFiles(it), [name, text] = files[S.kit.f], why = ["What to do, who owns it and how it’s judged", isDrop(it) ? "Ready to send" : it.opt === "buy" ? "Send this to vendors" : { rules: "Hand this to whoever builds it", skill: "Load this into your AI assistant, then add examples", rag: "Fill this in before loading anything", workflow: "Hand this to whoever builds it", agent: "The limits the agent runs inside" }[it.e.kind], "Import this into your task tracker", "Fill in once a week during the test"];
+  return `<div class="wrap"><div class="kit"><nav aria-label="Files in the start kit">${files.map((f, i) => `<button class="box" data-act="kit:${it.id}:${i}" aria-current="${i === S.kit.f}">${f[0]}<small>${why[i]}</small></button>`).join("")}${btn("zip:" + it.id, "Download all four", "main")}${btn("tab:steps", "Back")}</nav><div><div class="row" style="margin:0 0 10px">${btn("copy", "Copy", "small")}${btn("save", `Download ${name}`, "small")}</div><pre tabindex="0" aria-label="${name}">${esc(text)}</pre></div></div></div>`;
+}
+function resultsSheet() {
+  const r = sched(), st = states();
+  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const x = st[it.id], got = S.plan.results[it.id] || {}, M = measures(it), bad = x.failed.map(k => low(M.find(m => m.k === k).name));
+    const end = x.state === "pass" ? ["It passed", rolling(it, r) + (isDrop(it) ? "" : ` It’s delivering ${Math.round((r.factor[it.id] || 1) * 100)}% of the saving we planned.`)] : x.state === "miss" ? ["It missed", `Missed on ${list(bad)}. ${PROC[it.id].miss}.`] : x.state === "waiting" ? [`${count(x.left)} ${x.left === 1 ? "number" : "numbers"} to go`, bad.length ? `Already short on ${list(bad)}.` : "On track so far."] : ["Not tested yet", `The test ends in week ${Math.round(it.live)}.`];
+    return `<div class="job res3"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>${own(it.id)}</small></div></div>
+    <div><div class="box"><table class="marks"><thead><tr><th>Measure</th><th>Today</th><th>Pass mark</th><th>Measured</th></tr></thead><tbody>${M.map(m => `<tr class="${got[m.k] === undefined ? "" : x.failed.includes(m.k) ? "bad" : "good"}"><td>${m.name}</td><td class="num">${m.now}</td><td class="num">${amount(m.mark, m.unit)} <span class="soft">${m.sign}</span></td><td>${unitBox(`data-got="${it.id}:${m.k}"`, m, got[m.k] === undefined ? "" : got[m.k], `Measured: ${low(m.name)}`)}</td></tr>`).join("")}</tbody></table><div class="row" style="margin-top:12px">${btn(`try:${it.id}:1`, "Try a good test", "small")}${btn(`try:${it.id}:0`, "Try a bad one", "small")}${Object.keys(got).length ? btn(`try:${it.id}:x`, "Clear", "small") : ""}</div></div></div>
+    <div class="ends"><div class="box ${x.state}" role="status">${end[0]}<p>${end[1]}</p></div></div></div>`; }).join("")}</div><div class="row" style="margin-top:30px">${btn("page", "Write the board page", "main")}${btn("score", "See what changed in the score")}</div></div>`;
+}
+/* ---------- the score ---------- */
+const standing = R => !R.proven ? "Projected" : R.proven < R.of ? `${R.proven} of ${R.of} proven` : "Proven";
+function scoreSheet() {
+  const R = roi(), [a, b, c, d] = R.steps, max = Math.max(400, a), pos = n => `${Math.min(100, n / max * 100).toFixed(1)}%`;
+  const why = [
+    a - b > 0 && [`−${a - b}`, R.untested ? `${R.untested === R.of ? "Nothing has" : `${count(R.untested)} ${R.untested === 1 ? "move hasn’t" : "moves haven’t"}`} been tested`.replace("tested", "tested yet") : "A test was missed", "Until a test passes, we count 80% of the saving and add 10% to the cost.", S.max >= 3 ? btn("results", "Enter results", "small") : ""],
+    b - c > 0 && [`−${b - c}`, `${count(R.guess.length)} ${R.guess.length === 1 ? "volume is an estimate" : "volumes are estimates"}`, `Nobody has checked the numbers for ${list(R.guess.map(i => low(label(i))))}. We count 70% until someone does.`, btn("open:" + R.guess[0], `Check ${low(label(R.guess[0]))}`, "small")],
+    c - d > 0 && [`−${c - d}`, `${count(R.open)} ${R.open === 1 ? "risk has" : "risks have"} no answer`, R.faced ? `You accepted ${R.open === 1 ? "it" : "them"}, so we count half of what ${R.open === 1 ? "it" : "each"} would cost.` : "We count half of what each would cost until you face them.", btn("duel", R.faced ? "Challenge it again" : S.plan ? "Challenge this plan" : "Build the plan first", "small", S.plan ? "" : `data-swap="plan"`).replace(/data-act="duel"(.*)data-swap="plan"/, 'data-act="plan"$1')]
+  ].filter(Boolean);
+  return `<div class="wrap"><div class="scoreTop"><p class="huge num">${R.score}</p><div><h2 class="sec" style="margin-top:0">${band(R.score)}, ${low(standing(R))}</h2><p class="say">You put in ${usd(R.paid)} over three years and get back ${usd(R.back)}. That leaves <b>${usd(R.gain)}</b>, a ${Math.round(R.score - 100)}% return.</p><p style="margin-top:8px">Leave things alone, and this work costs ${usd(R.alone)} over the same three years. With the plan it costs ${usd(R.alone - R.gain)}.</p></div></div>
+  <div class="ruler" role="img" aria-label="${R.score} on a scale where 100 means you get your money back">${BAND.map(([n, t], i) => `<div class="${i ? "" : "loss"}" style="left:${pos(n)};width:calc(${pos(i < 3 ? BAND[i + 1][0] : max)} - ${pos(n)})"><span>${t}</span><b class="num">${n}</b></div>`).join("")}<i style="left:${pos(R.score)}"><b class="num">${R.score}</b></i></div>
+  <h2 class="sec">${why.length ? "What’s holding it down" : "Nothing is holding it down"}</h2>
+  <div class="drops"><div class="box on1"><b class="num">${a}</b> if everything goes to plan</div>${why.map(w => `<div class="box"><b class="num">${w[0]}</b><div>${w[1]}<p>${w[2]}</p></div>${w[3]}</div>`).join("")}<div class="box on1"><b class="num">${R.score}</b> your score today</div></div>
+  <details style="max-width:52em"><summary>How the score is worked out</summary><p>Money back over three years, divided by money put in, times 100. Both are in today’s money, using 10% a year. 100 means you get back exactly what you spent. Money in is groundwork, setup and running costs. Money back is time saved and losses avoided. Cash freed from stock or unpaid invoices is left out, because it isn’t profit. The top score is ${SCORE.top}.</p></details>
+  <div class="row">${btn("unscore", "Back", "main")}</div></div>`;
 }
 function pageSheet() {
-  const r = sched(), b = S.b, D = S.duel, risks = D ? D.rounds.map((x, i) => D.pick[i] === "x" ? [x, D.hurt[i]] : null).filter(Boolean) : [], guess = r.items.filter(i => !pr(i.id).sure), res = S.plan.results, done = Object.keys(res).filter(k => r.items.some(i => i.id === k));
+  const r = sched(), b = S.b, D = S.duel, risks = D ? D.rounds.map((x, i) => D.pick[i] === "x" ? [x, D.hurt[i]] : null).filter(Boolean) : [], guess = r.items.filter(i => !pr(i.id).sure), st = states(), done = r.items.filter(i => ["pass", "miss"].includes(st[i.id].state)), R = roi();
   const first = r.items[0], gate = first ? Math.min(...r.items.map(i => i.live)) : 0, atGate = first ? -Math.min(...r.line.slice(0, Math.round(gate) + 1)) : 0;
   return `<div class="wrap"><div class="memo"><p class="soft">${esc(b.name)}, for the board</p><h1>We should put ${usd(r.spent)} into ${low(count(r.items.length))} ${r.items.length === 1 ? "change" : "changes"} worth ${usd(r.net)} a year</h1>
+  <div class="memoScore"><b class="num">${R.score}</b><p>AI ROI score, ${low(standing(R))}. ${R.score >= SCORE.top ? "It costs almost nothing." : `Every $1 brings back $${(R.score / 100).toFixed(2)} over three years.`} ${R.proven < R.of ? "It already allows for what we haven’t tested, checked or answered." : ""}</p></div>
   <p>${r.back > 0 ? `The money is back by month ${mon(r.back)}.` : `The money is not back within 18 months.`} We are never out more than ${usd(-r.low)}, and ${usd(atGate)} of that is spent before the first test tells us whether this works.${r.cash > 1e5 ? ` It also frees about ${usd(r.cash)} of cash, once.` : ""} Return on capital goes from ${(r.roic0 * 100).toFixed(1)}% to ${(r.roic1 * 100).toFixed(1)}%.</p>
-  <h2>What we’ll do</h2><ol>${r.items.map(it => { const p = PROC[it.id], e = it.e; return `<li><b>${label(it.id)}.</b> ${e.kind === "drop" ? "We stop doing it." : `${KIND[e.kind].name}, ${{ buy: "bought from a vendor", config: "set up on systems we own", build: "built by us" }[it.opt]}.`} It costs ${usd(e.today)} a year today and ${e.withAI < 500 ? "nothing" : usd(e.withAI)} afterwards. ${esc((S.owner[it.id] || p.ask[0]).split(",")[0])} owns it. Test: ${low(p.test)}.${res[it.id] ? ` <b>${res[it.id] === "pass" ? "Passed." : "Missed. " + p.miss + "."}</b>` : ""} <span class="soft">Found under: ${trail(it.id).join(", ")}.</span></li>`; }).join("")}</ol>
+  <h2>What we’ll do</h2><ol>${r.items.map(it => { const p = PROC[it.id], e = it.e; return `<li><b>${label(it.id)}.</b> ${e.kind === "drop" ? "We stop doing it." : `${KIND[e.kind].name}, ${{ buy: "bought from a vendor", config: "set up on systems we own", build: "built by us" }[it.opt]}.`} It costs ${usd(e.today)} a year today and ${e.withAI < 500 ? "nothing" : usd(e.withAI)} afterwards. ${esc((S.owner[it.id] || p.ask[0]).split(",")[0])} owns it. ${(M => `Proof: ${low(M.find(m => m.k === "test").name)}, ${amount(marksOf(it).test, M.find(m => m.k === "test").unit)} or more, with ${low(M.find(m => m.k === "guard").name)} no worse than today.`)(measures(it))}${st[it.id].state === "pass" ? " <b>Passed.</b>" : st[it.id].state === "miss" ? ` <b>Missed. ${p.miss}.</b>` : ""} <span class="soft">Found under: ${trail(it.id).join(", ")}.</span></li>`; }).join("")}</ol>
   ${risks.length ? `<h2>Risks we’re accepting</h2><ul>${risks.map(([x, h]) => `<li>${x.say} ${cap(h)}.</li>`).join("")}</ul>` : ""}
   ${S.left.length || r.off.length ? `<h2>What we’re not doing</h2><ul>${S.left.map(i => `<li><b>${label(i)}.</b> We looked and left it alone${verdict(pr(i).ans).kind && !cost(i).worth ? ", because it doesn’t pay back" : ""}.</li>`).join("")}${r.off.map(o => `<li><b>${label(o.id)}.</b> ${o.why === "budget" ? "Worth doing, but not inside this budget." : o.why === "risk" ? "Riskier than we want this year." : "Doesn’t fit in the first year."}</li>`).join("")}</ul>` : ""}
   <h2>What we’re assuming</h2><p>${guess.length ? `The volumes for ${list(guess.map(i => low(label(i.id))))} are estimates and need checking.` : "Every volume has been confirmed by finance or by the team that does the work."} Hours saved only count once we use them. ${done.length ? "" : "No test has run yet."}</p>
-  <p class="soft">Sample company, sample figures.</p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the steps")}</div></div></div>`;
+  <p class="soft">Sample company, sample figures.</p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the moves")}</div></div></div>`;
 }
 
 /* ---------- drawing the board ---------- */
@@ -291,12 +353,14 @@ function draw(refit = true) {
   const onBoard = ["start", "read", "goal", "map"].includes(S.stage);
   TIP = S.stage === "map" && !(S.active && (PROC[S.active] || (BRANCH[S.active] && !S.ans[S.active]))) ? nextUp() : null;
   $("#guide").innerHTML = guide();
-  $("#tabs").innerHTML = S.goal ? TABS.map(([k, t], i) => `<button data-act="tab:${k}" aria-current="${S.stage === k}" ${i <= S.max ? "" : "disabled"}>${t}</button>`).join("") + `<button data-act="reset">Start over</button>` : "";
+  $("#tabs").innerHTML = S.goal ? TABS.map(([k, t], i) => `<button data-act="tab:${k}" aria-current="${S.stage === k || (S.stage === "kit" && k === "steps")}" ${i <= S.max ? "" : "disabled"}>${t}</button>`).join("") + `<button data-act="reset">Start over</button>` : "";
+  const R = S.goal && S.stage !== "read" ? roi() : null, sc = $("#score"); sc.hidden = !R;
+  if (R) { const was = +sc.dataset.n || 0; sc.dataset.n = R.score; sc.innerHTML = `<b class="num">${R.score}</b><span><em>AI ROI score${was && was !== R.score ? `, ${R.score > was ? "up" : "down"} ${Math.abs(R.score - was)}` : ""}</em><small>${standing(R)}, ${usd(R.gain)} ${R.gain < 0 ? "loss" : "gain"}</small></span>`; sc.setAttribute("aria-current", S.stage === "score"); } else delete sc.dataset.n;
   $("#hand").hidden = !(S.stage === "map" && S.hand.length);
   $("#hand").innerHTML = S.hand.map(i => `<button class="card" data-act="open:${i}">${esc(moveName(i))}<small class="num">${usd(cost(i).net)} a year</small></button>`).join("") + btn("plan", `Build a plan with ${S.hand.length === 1 ? "this move" : "these moves"}`, "main");
   $("#view").hidden = !onBoard || S.stage === "start" || !!(S.stage === "map" && PROC[S.active]); $("#view").style.bottom = ($("#hand").hidden ? 18 : $("#hand").offsetHeight + 14) + "px";
   const sh = $("#sheet"); sh.hidden = onBoard; $("#board").inert = !onBoard; sh.style.top = $("#top").offsetHeight + "px";
-  if (!onBoard) { const y = sh.scrollTop; sh.innerHTML = { plan: planSheet, duel: duelSheet, steps: stepsSheet, page: pageSheet }[S.stage](); sh.scrollTop = refit === "top" ? 0 : y; save(); return; }
+  if (!onBoard) { const y = sh.scrollTop; sh.innerHTML = { plan: planSheet, duel: duelSheet, steps: stepsSheet, kit: kitSheet, results: resultsSheet, score: scoreSheet, page: pageSheet }[S.stage](); sh.scrollTop = refit === "top" ? 0 : y; save(); return; }
   const root = boardTree(), flat = [];
   const visit = (n, par) => { n.par = par; flat.push(n); (n.kids || []).forEach(k => visit(k, n)); };
   visit(root, null);
@@ -396,10 +460,18 @@ const ACT = {
   teams: n => { S.plan.teams = +n; stale(); }, risk: k => { S.plan.risk = k; stale(); }, opt: (id, k) => { S.plan.option[id] = k; stale(); },
   mv: (id, d) => { const o = S.plan.order, i = o.indexOf(id), j = i + +d; if (o[j]) { [o[i], o[j]] = [o[j], o[i]]; stale(); } },
   dropmove: id => { S.hand = S.hand.filter(x => x !== id); if (!S.hand.length) { S.stage = "map"; S.active = null; S.plan = null; S.max = 0; return; } makePlan(); S.plan.order = S.plan.order.filter(x => x !== id); S.sel = S.plan.order[0]; stale(); },
-  duel: () => { S.plan.mods = {}; S.plan.results = {}; delete S.plan.locked; const r0 = sched(); S.plan.locked = { ids: r0.items.map(i => i.id), off: Object.fromEntries(r0.off.map(o => [o.id, { why: o.why, short: o.short }])) }; S.duel = { rounds: rounds(), i: 0, pick: [], hurt: [] }; stageUp("duel", 2); return "top"; },
+  duel: () => { S.plan.mods = {}; S.plan.results = {}; delete S.plan.locked; S.plan.locked = lockOf(sched()); S.duel = { rounds: rounds(), i: 0, pick: [], hurt: [] }; stageUp("duel", 2); return "top"; },
   reply: i => { const D = S.duel, R = D.rounds[D.i], bad = sched(merge(S.plan.mods, R.hurt)); D.hurt.push(`if it happens, the plan is worth ${usd(bad.net)} a year and is ${when(bad)}`); D.pick.push(i); if (i !== "x") S.plan.mods = merge(S.plan.mods, R.a[i][2]); D.i++; return "top"; },
-  steps: () => { stageUp("steps", 3); return "top"; }, page: () => { stageUp("page", 4); return "top"; },
-  res: (id, k) => { const r = S.plan.results; if (r[id] === k) delete r[id]; else r[id] = k; },
+  steps: () => { stageUp("steps", 5); return "top"; }, results: () => { stageUp("results", 5); return "top"; }, page: () => { stageUp("page", 5); return "top"; },
+  kit: (id, f) => { S.kit = { id, f: +f }; S.stage = "kit"; return "top"; },
+  zip: id => { const it = sched().items.find(i => i.id === id); give(`${slug(label(id))}-start-kit.zip`, zip(kitFiles(it).map(([n, t]) => [`${slug(label(id))}/${n}`, t]))); return "none"; },
+  zipall: () => { const I = sched().items; give("start-kits.zip", zip([["all-tasks.csv", taskCsv(I)], ...I.flatMap((it, i) => kitFiles(it).map(([n, t]) => [`${i + 1}-${slug(label(it.id))}/${n}`, t]))])); return "none"; },
+  csvall: () => { give("all-tasks.csv", new Blob(["\ufeff" + taskCsv(sched().items)], { type: "text/csv" })); return "none"; },
+  save: () => { const f = kitFiles(sched().items.find(i => i.id === S.kit.id))[S.kit.f]; give(f[0], new Blob([f[1]], { type: "text/plain" })); return "none"; },
+  copy: () => { const f = kitFiles(sched().items.find(i => i.id === S.kit.id))[S.kit.f], t = document.createElement("textarea"); t.value = f[1]; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); toast(`Copied ${f[0]}.`); return "none"; },
+  try: (id, x) => { if (x === "x") { delete S.plan.results[id]; return; } const it = lay().items.find(i => i.id === id), m = marksOf(it), M = measureOf(it), top = /^of (\d+)$/.exec(M.test[2]), good = x === "1", up = v => top ? Math.min(+top[1], v + Math.max(0, Math.round(v * .05))) : +(v * 1.1).toFixed(1);
+    S.plan.results[id] = { ...(isDrop(it) ? {} : { time: +(good ? m.time * .97 : it.e.min * .92).toFixed(1), use: good ? Math.min(100, m.use + 8) : 45 }), test: good ? up(m.test) : Math.floor(m.test * .7), guard: good ? Math.max(0, m.guard - 1) : m.guard }; },
+  score: () => { if (S.stage !== "score") S.was = S.stage; S.stage = "score"; return "top"; }, unscore: () => { S.stage = S.was || "map"; return "top"; },
   print: () => { window.print(); return "none"; }, reset: () => { const again = S.stage !== "start"; if (again && S.hand.length && !confirmReset()) return "none"; S = fresh(); },
   hush: () => { $("#toast").hidden = true; return "none"; }
 };
@@ -408,9 +480,12 @@ function stale() { delete S.plan.locked; if (S.duel) { S.duel = null; S.plan.mod
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]"); if (!b || b.disabled) return; const [k, ...a] = b.dataset.act.split(":"), r = ACT[k](...a); if (r === "none") return;
   const act = b.dataset.act; draw(r === "still" ? false : r || true);
-  const same = [...document.querySelectorAll(`[data-act="${act}"]`)].find(x => x.offsetParent !== null); if (r === "still" || ["bud", "teams", "risk", "opt", "mv", "sel", "res", "t"].includes(k)) { if (same) same.focus({ preventScroll: true }); } else focusHead();
+  const same = [...document.querySelectorAll(`[data-act="${act}"]`)].find(x => x.offsetParent !== null); if (r === "still" || ["bud", "teams", "risk", "opt", "mv", "sel", "try", "t"].includes(k)) { if (same) same.focus({ preventScroll: true }); } else focusHead();
 });
-document.addEventListener("change", ev => { const o = ev.target.dataset.own; if (o) { S.owner[o] = ev.target.value; save(); } });
+document.addEventListener("change", ev => { const o = ev.target.dataset.own; if (o) { S.owner[o] = ev.target.value; save(); draw(); }
+  const [id, k] = (ev.target.dataset.mark || ev.target.dataset.got || "").split(":"); if (!k) return; const v = parseFloat(ev.target.value.replace(/[^\d.]/g, "")), what = ev.target.dataset.mark ? "mark" : "got", to = document.activeElement && document.activeElement.dataset;
+  if (what === "mark") { if (v >= 0) (S.marks[id] = S.marks[id] || {})[k] = v; } else { const g = S.plan.results[id] = S.plan.results[id] || {}; if (v >= 0) g[k] = v; else delete g[k]; if (!Object.keys(g).length) delete S.plan.results[id]; }
+  const next = to && (to.got ? `[data-got="${to.got}"]` : to.mark ? `[data-mark="${to.mark}"]` : ""); draw(); if (next && $(next)) $(next).focus(); });
 document.addEventListener("input", ev => {
   const t = ev.target, n = parseFloat(t.value.replace(/[^\d.]/g, "")); if (!(n > 0)) return;
   if (t.dataset.b) { S.b[t.dataset.b] = t.dataset.b === "days" ? n : n * 1e6; const b = S.b, set = (k, v) => $(`[data-live=${k}]`).textContent = v; set("profit", usd(b.revenue - b.goods - b.overhead)); set("roic", "$" + (profitAfterTax(b) / capital(b) * 100).toFixed(0)); save(); }
@@ -434,7 +509,7 @@ document.fonts.ready.then(() => { draw(); if (parent !== window) parent.postMess
 const ROUTE = [[], ["input:st", "use:statements", "readok"], ["goal:cash", "open:cash", "say:cash:0", "open:recv"], ["say:recv:0", "open:chase"],
   ["priced:chase", "t:chase:0:1", "t:chase:1:0", "t:chase:2:0", "t:chase:3:1"],
   ["take:chase", "open:stock", "say:stock:0", "open:forecast", "priced:forecast", "t:forecast:0:1", "t:forecast:1:1", "take:forecast", "open:over", "say:over:1", "open:fin", "say:fin:0", "open:invoices", "priced:invoices", "t:invoices:0:1", "t:invoices:1:0", "t:invoices:2:0", "t:invoices:3:1", "take:invoices"],
-  ["plan"], ["duel"], ["steps"]];
+  ["plan"], ["duel"], ["reply:0", "reply:0", "reply:0", "steps"], ["results", "try:forecast:1", "try:chase:0"]];
 addEventListener("message", e => {
   if (e.source !== parent || !e.data || !(e.data.step >= 1 && e.data.step <= ROUTE.length)) return;
   S = fresh(); $("#toast").hidden = true;

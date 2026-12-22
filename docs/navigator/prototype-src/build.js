@@ -5,13 +5,14 @@ const proto = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI ROI Navigator</title>
 <style>${faces}
 ${r("style.css")}</style></head><body>
-<header id="top"><p id="guide" aria-live="polite"></p><nav id="tabs" aria-label="Parts of the session"></nav></header>
+<header id="top"><p id="guide" aria-live="polite"></p><nav id="tabs" aria-label="Parts of the session"></nav><button id="score" data-act="score" hidden></button></header>
 <main><div id="board"><div id="world"><svg id="limbs" aria-hidden="true"></svg></div></div><div id="sheet" hidden></div></main>
 <div id="view" hidden><button data-v="out" aria-label="Zoom out">−</button><button data-v="in" aria-label="Zoom in">+</button><button data-v="all">Whole tree</button></div>
 <section id="hand" aria-label="Your moves" hidden></section><div id="toast" role="status" hidden></div>
 <script>
 ${r("content.js")}
 ${r("engine.js").replace(/if \(typeof module.*\n?/, "")}
+${r("kit.js")}
 ${r("app.js")}
 </script></body></html>`;
 fs.writeFileSync("prototype.html", proto);   // the prototype alone, for play.js

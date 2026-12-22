@@ -68,20 +68,58 @@ function schedule(plan, procs, b) {
     free[lane] = test; spent += cost;                       // the team moves on once the test starts
     items.push({ id, e, opt, lane, start, test, live, base });
   });
-  const res = plan.results || {}, line = [0]; let cum = 0;
+  const got = id => (plan.factor || {})[id] === undefined ? 1 : plan.factor[id], line = [0]; let cum = 0;   // measured share of the expected saving
   for (let w = 0; w < 78; w++) {
     items.forEach(it => {
       if (it.base && w >= it.base.start && w < it.base.start + it.base.weeks) cum -= it.base.cost / it.base.weeks;
       if (w >= it.start && w < it.test) cum -= it.e.setup / (it.test - it.start);
-      const f = res[it.id] === "miss" ? .35 : 1;
-      if (w >= it.live) cum += it.e.net * f / 52 * Math.min(1, (w - it.live + 1) / 6);   // six weeks to reach full use
+      if (w >= it.live) cum += it.e.net * got(it.id) / 52 * Math.min(1, (w - it.live + 1) / 6);   // six weeks to reach full use
     });
     line.push(cum);
   }
   const low = Math.min(...line), lowAt = line.indexOf(low); let back = -1;
   for (let w = lowAt; w < line.length; w++) if (line[w] >= 0 && low < 0) { back = w; break; }
-  const net = items.reduce((a, it) => a + it.e.net * (res[it.id] === "miss" ? .35 : 1), 0), cash = items.reduce((a, it) => a + it.e.cash * (res[it.id] === "miss" ? .35 : 1), 0);
+  const net = items.reduce((a, it) => a + it.e.net * got(it.id), 0), cash = items.reduce((a, it) => a + it.e.cash * got(it.id), 0);
   const roic0 = profitAfterTax(b) / capital(b), roic1 = (profitAfterTax(b) + net * (1 - TAX)) / (capital(b) - cash);
   return { items, off, spent, line, low, lowAt, back, net, cash, roic0, roic1, hours: items.reduce((a, it) => a + it.e.hoursFreed, 0) };
 }
-if (typeof module !== "undefined") module.exports = { price, schedule, verdict };
+
+// Minutes each when the work goes the new way. The plan's average also counts people who don't use it.
+function newWay(e, use = 1) { return Math.round((e.min - (e.min - e.minAfter) / (use || 1)) * 10) / 10; }
+
+// Compare measured results with the pass marks. Every mark must be met.
+function outcome(e, marks, got, use = 1) {
+  const need = e.kind === "drop" ? ["test", "guard"] : ["time", "use", "test", "guard"], has = need.filter(k => got && got[k] !== undefined);
+  const ok = k => k === "time" || k === "guard" ? got[k] <= marks[k] : got[k] >= marks[k], failed = has.filter(k => !ok(k));
+  if (has.length < need.length) return { state: has.length ? "waiting" : "none", left: need.length - has.length, failed };
+  if (failed.length) return { state: "miss", failed, factor: .35 };
+  const target = newWay(e, use), ratio = e.kind === "drop" || e.min <= target ? 1 : Math.min(1.5, (e.min - got.time) / (e.min - target));
+  return { state: "pass", failed, factor: e.kind === "drop" ? 1 : ratio * Math.min(100, got.use) / 100 / (use || 1) };
+}
+
+// Money in and money back over three years, in today's money. trust(id) = { back, cost }.
+function threeYears(items, factor, trust) {
+  let paid = 0, back = 0, alone = 0;
+  for (let w = 0; w < SCORE.years * 52; w++) {
+    const d = Math.pow(1 + SCORE.discount, -w / 52);
+    items.forEach(it => {
+      const t = trust(it.id), f = factor[it.id] === undefined ? 1 : factor[it.id];
+      if (it.base && w >= it.base.start && w < it.base.start + it.base.weeks) paid += it.base.cost / it.base.weeks * t.cost * d;
+      if (w >= it.start && w < it.test) paid += it.e.setup / (it.test - it.start) * t.cost * d;
+      if (w >= it.live) { paid += it.e.run / 52 * t.cost * d; back += (it.e.labourSaved + it.e.leakSaved) * f * t.back / 52 * Math.min(1, (w - it.live + 1) / 6) * d; }
+      alone += it.e.today / 52 * d;
+    });
+  }
+  return { paid, back, alone };
+}
+// 100 means the money comes back and nothing more. ok = the plan as it stands, bads = the plan with each unanswered risk happening on its own.
+function roiScore(ok, bads, state, sure) {
+  const S = SCORE, sum = (r, trust) => threeYears(r.items, r.factor, trust), half = (a, all) => all.reduce((m, b) => ({ ...m, paid: m.paid + (b.paid - a.paid) / 2, back: Math.max(0, m.back - (a.back - b.back) / 2) }), a);
+  const num = m => m.paid > 0 ? Math.min(S.top, Math.round(m.back / m.paid * 100)) : 0, passed = id => state[id] === "pass";
+  const full = () => ({ back: 1, cost: 1 }), tested = id => passed(id) || state[id] === "miss" ? { back: 1, cost: passed(id) ? 1 : S.cost } : { back: S.checked, cost: S.cost };
+  const careful = id => { const t = tested(id); return t.back < 1 && !sure[id] ? { back: S.guess, cost: S.cost } : t; };
+  const last = half(sum(ok, careful), bads.map(b => sum(b, careful)));
+  const steps = [num(sum(ok, full)), num(sum(ok, tested)), num(sum(ok, careful)), num(last)];
+  return { score: steps[3], steps, paid: last.paid, back: last.back, gain: last.back - last.paid, alone: last.alone, proven: ok.items.filter(i => passed(i.id)).length, of: ok.items.length };
+}
+if (typeof module !== "undefined") module.exports = { price, schedule, verdict, outcome, threeYears, roiScore, newWay };

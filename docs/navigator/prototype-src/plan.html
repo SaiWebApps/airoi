@@ -27,11 +27,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 #road a{display:block;height:100%;padding:9px 11px;font:600 16px/1.15 var(--tight);text-decoration:none;background:linear-gradient(var(--go),var(--go)) no-repeat 0 0/calc(var(--p,0)*100%) 100%}
 #road a:hover{text-decoration:underline;text-decoration-thickness:2px}
 #road a[aria-current]{box-shadow:inset 0 -6px #000}
-.stairs{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;margin-top:28px;border-bottom:2px solid #000}
+.stairs{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;margin-top:28px;border-bottom:2px solid #000}
 .stairs a{display:block;text-decoration:none}.stairs a:hover{background:none}.stairs a:hover b{text-decoration:underline;text-decoration-thickness:2px}
 .stairs b{display:block;font:600 19px/1.15 var(--tight);padding-right:10px}
 .stairs p{font-size:15px;line-height:1.35;padding:6px 10px 10px 0}
-.stairs i{display:block;height:calc(var(--n)*30px + 16px);background:var(--go);border:solid #000;border-width:2px 0 0 2px;font:600 24px/1 var(--tight);padding:9px 10px}
+.stairs i{display:block;height:calc(var(--n)*27px + 16px);background:var(--go);border:solid #000;border-width:2px 0 0 2px;font:600 24px/1 var(--tight);padding:9px 10px}
 .stairs li:last-child i{border-right-width:2px}
 .levels{margin:26px 0 34px}
 .rules{padding-left:26px;max-width:46em}.rules li{padding-left:6px;margin-bottom:12px}
@@ -136,8 +136,8 @@ section>h3.sub{margin:36px 0 12px}
 <section id="ref"><h2>Reference results</h2>
 <p class="say">The new calculation must match these numbers from the prototype. They use the sample company’s inputs and placeholder AI cost factors, so they check the arithmetic and say nothing about what AI will really cost.</p>
 <div class="tick" style="margin:18px 0 20px"><button id="save">Download inputs and results (JSON)</button></div>
-<div class="scroll"><table><thead><tr><th>Process</th><th>Result of the AI test</th><th class="num">Cost today</th><th class="num">Cost with AI</th><th class="num">Running cost</th><th class="num">Setup</th><th class="num">Payback, months</th><th>Advice</th></tr></thead><tbody><!--REF--></tbody></table></div>
-<p class="say" style="margin-top:16px">The three-move example in milestone 5 uses planning what to stock, chasing late payers and paying supplier invoices, in that order, with a $400,000 limit, two teams and a balanced appetite for risk.</p>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Result of the AI test</th><th class="num">Cost today</th><th class="num">Cost with AI</th><th class="num">Running cost</th><th class="num">Setup</th><th class="num">Payback, months</th><th class="num">Score</th><th>Advice</th></tr></thead><tbody><!--REF--></tbody></table></div>
+<p class="say" style="margin-top:16px">The three-move example in milestone 5 uses planning what to stock, chasing late payers and paying supplier invoices, in that order, with a $400,000 limit, two teams and a balanced appetite for risk. Scores assume the volume is confirmed and no test has run. For the three moves together, the score is <!--S0--> if everything goes to plan, <!--S1--> before any test, and <!--S2--> if one risk is unanswered: half the accounts payable team ignoring the new tool.</p>
 </section>
 
 <section id="src"><h2>Where the method comes from</h2>
@@ -147,6 +147,8 @@ section>h3.sub{margin:36px 0 12px}
 <li>Phases finished as whole slices, and unknowns first: <a href="https://basecamp.com/shapeup/3.3-chapter-11">Map the scopes</a> and <a href="https://basecamp.com/shapeup/3.4-chapter-12">Show progress</a>, Shape Up.</li>
 <li>Steps small enough to merge alone: <a href="https://dora.dev/capabilities/working-in-small-batches/">Working in small batches</a>, DORA.</li>
 <li>Many unit tests, fewer integration tests, very few full runs: <a href="https://abseil.io/resources/swe-book/html/ch11.html">Testing overview</a>, Software Engineering at Google.</li>
+<li>The AI ROI score: three years, 10% a year, benefits cut and costs raised for risk, as in a <a href="https://tei.forrester.com/go/microsoft/azurearc/">Total Economic Impact study</a>, Forrester. Forrester’s ROI is the gain divided by the cost, so a score of 187 is an ROI of 87%.</li>
+<li>Success measures that include harm: <a href="https://www.ihi.org/how-improve-model-improvement-establishing-measures">Establishing measures</a>, Institute for Healthcare Improvement.</li>
 <li>Scored sets for language models: <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>, Anthropic.</li>
 </ul></section>
 </main>

@@ -19,6 +19,7 @@ button.main{background:#000;color:#fff;font-size:22px;padding:16px 24px}
 button.main:hover{background:var(--go);color:#000}
 ul{padding-left:20px}li{margin-bottom:7px}
 .goals{max-width:36em;font-size:20px}
+.scoreRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}.scoreRow>b{font:600 110px/1 var(--tight);background:var(--go);border:2px solid #000;padding:6px 22px 14px}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.25fr);gap:0 26px;padding-bottom:50px;position:relative}
 .step::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:18px;background:var(--go);border:solid #000;border-width:0 2px}
 .step:last-child{padding-bottom:0}.step:last-child::before{bottom:auto;height:30px}
@@ -45,7 +46,7 @@ ol.order li{padding-left:6px;margin-bottom:11px}
 #bar .nav{margin-left:auto;display:flex;gap:8px}
 #bar button:disabled{opacity:.4;cursor:default;background:#fff}
 iframe{border:0;flex:1;width:100%}
-@media(max-width:820px){main{padding:34px 18px 60px}section{margin-top:60px}.step{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.work{grid-column:2;margin-top:18px}.parts{grid-template-columns:1fr}.lead{font-size:22px}h2{font-size:31px}#bar{padding:8px 12px;gap:10px;font-size:16px}#bar .t{display:none}}
+@media(max-width:820px){main{padding:34px 18px 60px}section{margin-top:60px}.step{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.work{grid-column:2;margin-top:18px}.parts{grid-template-columns:1fr}.lead{font-size:22px}.scoreRow{grid-template-columns:1fr;justify-items:start;gap:16px}h2{font-size:31px}#bar{padding:8px 12px;gap:10px;font-size:16px}#bar .t{display:none}}
 @media print{button,#app{display:none!important}.step,.work,tr{break-inside:avoid}main{padding:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -63,9 +64,20 @@ iframe{border:0;flex:1;width:100%}
 <li>Show what each process costs today, and what it would cost with AI.</li>
 <li>Say which kind of AI fits: a skill, RAG, a workflow or an agent in a harness. Sometimes the answer is none.</li>
 <li>Turn the choices into a game plan with steps, options and trade-offs.</li>
+<li>Put the plan to work: owners, tasks, start kits, and a clear test of success for each move.</li>
+<li>Show the benefit as one number, the AI ROI score, and prove it with real results.</li>
 </ul>
 <p class="goals" style="margin-top:18px">All of it happens on one tree. There are no dashboards, points or badges. The game is choosing where to dig, unlocking moves and defending the plan.</p>
 </section>
+
+<section><h2>The AI ROI score</h2>
+<div class="scoreRow"><b>187</b><div><p class="goals"><strong>Every $1 put in brings back $1.87 over three years.</strong> The score is that figure times 100, so 100 means the money comes back and nothing more. It stays on screen from the first move to the final result.</p></div></div>
+<ul class="goals" style="margin-top:20px">
+<li><b>It starts cautious.</b> Savings are cut and costs raised until there is evidence.</li>
+<li><b>It explains itself.</b> The app lists what is holding the score down: untested moves, unchecked numbers and unanswered risks. Each has a button to fix it.</li>
+<li><b>It becomes proof.</b> Measured results replace the estimates, and its label changes from “projected” to “proven”.</li>
+<li><b>It never appears without the dollars.</b> A tiny project can score higher than one that earns far more, so the total gain sits beside the score.</li>
+</ul></section>
 
 <section><h2>How it works, and what to build</h2>
 <p style="max-width:44em;margin:-8px 0 34px">The prototype sets the behavior for each step. It runs on a sample company, Halden Supply, with sample documents, colleague replies and cost factors. The work below replaces those with the real thing.</p>
@@ -108,6 +120,8 @@ iframe{border:0;flex:1;width:100%}
 <tr><td>What customers pay for</td><td><a href="https://strategyzer.com/canvas/value-proposition-canvas">Value map</a></td><td>Accounts don’t show why customers leave. This branch starts from what they want.</td></tr>
 <tr><td>Below each branch</td><td>Process map</td><td>Accounts stop at line items. AI changes the work behind them.</td></tr>
 <tr><td>The price of a process</td><td><a href="https://hbswk.hbs.edu/item/rethinking-activity-based-costing">Time-driven costing</a></td><td>It needs only volume, minutes and hourly cost, which an executive can check.</td></tr>
+<tr><td>The AI ROI score</td><td><a href="https://tei.forrester.com/go/microsoft/azurearc/">Three-year, risk-adjusted return</a></td><td>Finance teams already see business cases built this way: benefits cut, costs raised, and later money discounted.</td></tr>
+<tr><td>What success looks like</td><td><a href="https://www.ihi.org/how-improve-model-improvement-establishing-measures">Outcome, process and balancing measures</a></td><td>One shows the result, one shows people use it, and one catches harm somewhere else.</td></tr>
 <tr><td>The AI test</td><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Simplest option first</a></td><td>Agents cost more and fail in more ways, so the test tries simpler answers before them.</td></tr>
 </table></div></section>
 
@@ -117,8 +131,9 @@ iframe{border:0;flex:1;width:100%}
 <li>The tree, the board, the full set of questions, and suggestions.</li>
 <li>Pricing any process, the AI test, and the process library stored as data.</li>
 <li>Sign-in and private files, then reading real documents, with page references and the read-back.</li>
-<li>The plan, the options and the challenge round.</li>
-<li>Steps, results, the board page and questions to colleagues.</li>
+<li>The plan, the options, the challenge round and the AI ROI score.</li>
+<li>Owners, success measures, start kits, and sending the work out.</li>
+<li>Results, proof and the board page.</li>
 <li>Deletion, backups, an outside security test and a second industry.</li>
 </ol>
 <p style="margin-top:16px;max-width:44em">Each of these is a milestone in <a href="Engineering_Plan.html">Engineering_Plan.html</a>, with its phases, steps, tools and tests.</p></section>
@@ -141,8 +156,21 @@ iframe{border:0;flex:1;width:100%}
 <tr><td>Groundwork</td><td>Done once, before the first move that needs it, then shared by the others.</td></tr>
 <tr><td>Moves left off</td><td>Any move over the budget, over the risk limit or past 52 weeks. Say which.</td></tr>
 <tr><td>Savings</td><td>Start after the test and build up over six weeks.</td></tr>
-<tr><td>A missed test</td><td>Counts 35% of the saving until it is retested.</td></tr>
-</table></div></div></section>
+<tr><td>A passed test</td><td>Counts the measured share of the planned saving: time saved ÷ time we expected to save × share done the new way</td></tr>
+<tr><td>A missed test</td><td>Counts 35% of the saving until it is retested. One missed pass mark is a miss.</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>AI ROI score</th><th>Rule</th></tr>
+<tr><td>Score</td><td>Money back over three years ÷ money put in × 100, rounded, up to 999</td></tr>
+<tr><td>Money put in</td><td>Groundwork + setup + running costs</td></tr>
+<tr><td>Money back</td><td>Time saved + losses avoided. Cash freed from stock or unpaid invoices is shown separately, because it isn’t profit.</td></tr>
+<tr><td>Later money</td><td>Discounted at 10% a year</td></tr>
+<tr><td>Before a test passes</td><td>Count 80% of the saving if someone has confirmed the volume, or 70% if it is an estimate. Add 10% to costs.</td></tr>
+<tr><td>Risks with no answer</td><td>For each one, count half of what it would cost if it happened</td></tr>
+<tr><td>One move on its own</td><td>The same sum, without the risks that belong to the whole plan</td></tr>
+<tr><td>Bands</td><td>Under 100 loses money, 100 is thin, 150 is good, 250 is strong</td></tr>
+</table></div>
+<p style="max-width:44em">The 80%, 70%, 10% and the bands are starting values. Compare projected scores with proven ones as results come in, and adjust them.</p></div></section>
 </main>
 <div id="app" hidden><div id="bar"><button data-close>Back to the brief</button><span class="t" id="now"></span><span class="nav"><button data-go="-1">Previous step</button><button data-go="1">Next step</button></span></div></div>
 <script type="text/plain" id="proto">/*PROTO*/</script>

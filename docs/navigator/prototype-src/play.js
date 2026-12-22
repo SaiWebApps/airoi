@@ -27,7 +27,7 @@ const RUN = {
     const c = async a => { at = a; await p.locator(`[data-act="${a}"]:not([disabled])`).first().click({ timeout: 4000 }); await p.waitForTimeout(still ? 10 : 60); };
     const st = () => p.evaluate(() => ({ stage: S.stage, tip: TIP, hand: S.hand, left: S.left, active: S.active, guide: document.querySelector('#guide').innerText }));
     try {
-      await p.goto('file://' + require('path').resolve('prototype.html') + ''); await snap('start');
+      await p.goto('file:///home/user/work/proto/prototype.html'); await snap('start');
       await c('input:' + { statements: 'st', plan: 'pl', summary: 'su' }[R.start]); await snap('input');
       if (R.start === 'summary') { await p.fill('#nm', 'Brightwater Foods'); await p.fill('#sum', 'We make sauces. $1.2 billion in revenue, 3,000 employees, customers pay in 62 days.'); }
       await c('use:' + R.start); await snap('read'); await c('readok'); await snap('goal'); await c('goal:' + R.goal); await snap('tree');
@@ -53,7 +53,12 @@ const RUN = {
       await c('plan'); await snap('plan'); for (let i = 0; i < R.budget; i++) await c('bud:1'); if (R.risk) await c('risk:' + R.risk); if (R.teams) await c('teams:' + R.teams);
       const first = await p.evaluate(() => sched().items.filter(i => i.e.kind !== 'drop')[0].id); await c('sel:' + first); if (R.build) await c(`opt:${first}:build`); await snap('plan2');
       await c('duel'); for (let i = 0; i < 4; i++) { if (!(await p.locator('.foe').count())) break; await snap('duel' + i); await c('reply:' + R.duel[i]); } await snap('duel-end');
-      await c('steps'); await snap('steps'); const it = await p.evaluate(() => sched().items.map(i => i.id)); await c(`res:${it[0]}:pass`); if (it[1]) await c(`res:${it[1]}:miss`); await snap('results'); await c('page'); await snap('page');
+      await c('score'); await snap('score'); await c('unscore'); await c('steps'); await snap('steps'); await p.locator('#sheet').evaluate(e => { e.scrollTop = 1e5; }); await snap('steps-end'); const it = await p.evaluate(() => sched().items.map(i => i.id));
+      const mk = p.locator('[data-mark]').first(), wasMark = await mk.inputValue(); await mk.fill('7'); await mk.press('Tab'); if (await p.locator('[data-mark]').first().inputValue() !== '7') bad.add('mark not kept'); await p.locator('[data-mark]').first().fill(wasMark); await p.locator('[data-mark]').first().press('Tab');
+      for (let f = 0; f < 4; f++) { await c(`kit:${it[0]}:${f}`.replace(/:0$/, ':0')).catch(() => c(`kit:${it[0]}:${f}`)); await snap('kit' + f); }
+      const dl = p.waitForEvent('download'); await c('zip:' + it[0]); await (await dl).saveAs(`kit-${name}.zip`); await c('tab:steps'); const d2 = p.waitForEvent('download'); await c('zipall'); await (await d2).saveAs(`kits-${name}.zip`);
+      const S0 = await p.evaluate(() => roi()); await c('results'); await snap('results0'); await c(`try:${it[0]}:1`); const S1 = await p.evaluate(() => roi()); if (it[1]) await c(`try:${it[1]}:0`); const S2 = await p.evaluate(() => roi()); await snap('results'); for (const x of it) await c(`try:${x}:1`); const S3 = await p.evaluate(() => roi()); await c('score'); await snap('score-end'); await c('unscore'); if (it[1]) await c(`try:${it[1]}:0`);
+      log.push('SCORE ' + [S0, S1, S2, S3].map(x => x.steps.join('>') + ' ' + x.proven + '/' + x.of + ' gain ' + Math.round(x.gain / 1e3)).join(' || ')); await c('page'); await snap('page');
       await p.locator('#sheet').evaluate(e => { e.scrollTop = 1e5; }); await snap('page-end');
       const f = await p.evaluate(() => { const r = sched(); return { spent: r.spent, net: Math.round(r.net), low: Math.round(r.low), back: r.back, items: r.items.map(i => i.id), off: r.off.map(o => o.id + ':' + o.why) }; });
       await p.reload(); const again = (await st()).stage; console.log(`\n== ${name}\n` + log.join(' | ') + '\n' + JSON.stringify(f) + ' reload:' + again);

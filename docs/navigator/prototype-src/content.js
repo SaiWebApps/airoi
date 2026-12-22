@@ -62,7 +62,7 @@ const PROC = {
     goal: { margin: 1, growth: 0, cash: 0, speed: 3 }, ask: ["Marcus, controller", 1], first: ["Write down how your best accountant does it", "Turn that into a skill for 5 accounts", "Compare it with last month’s close"], test: "The reviewer changes fewer than 1 in 10 explanations", miss: "Use it for matching and leave explanations to people" },
   pack: { label: "Weekly report pack", unit: "reports", vol: 60, fixed: 1, rate: 46, role: "finance analysts", steps: [["Collect the data", 90, 1], ["Build the charts", 100, 1], ["Write the notes", 50, 1]],
     wait: ["60 reports a month, 6 of them opened", "The 6 that get read"], fit: { rules: .43, skill: .36, rag: .22, workflow: .43, agent: .36 }, size: .8, needs: null, ans: [0], why: ["Only 6 of the 60 were opened last month. Making them faster would still be waste."], catches: 1,
-    goal: { margin: 1, growth: 0, cash: 0, speed: 1 }, ask: ["Marcus, controller", 1], first: ["Stop sending 54 of them", "Wait to see who asks", "Keep the ones people ask for"], test: "Fewer than 5 people ask for a report back", miss: "Bring back only the reports people asked for" },
+    goal: { margin: 1, growth: 0, cash: 0, speed: 1 }, ask: ["Marcus, controller", 1], first: ["Stop sending 54 of them", "Wait to see who asks", "Keep the ones people ask for"], test: "Nobody asks again for 55 of the 60", miss: "Bring back only the reports people asked for" },
   notes: { label: "Writing up sales visits", unit: "visits", vol: 3000, rate: 58, role: "sales team", steps: [["Recall the visit", 3], ["Type it up", 6, 1], ["Set the follow-up", 3, 1]],
     wait: ["Notes go in 4 days late", "They go in from the car park"], fit: { rules: .07, skill: .5, rag: .29, workflow: .43, agent: .36 }, size: .9, needs: null, ans: [1, 0, 0, 0, 0], why: ["You need a record of what was promised.", "Every conversation is different.", "It’s always notes in, summary out.", "It’s one step: write it up.", "What the rep says is all it needs."], catches: 1,
     goal: { margin: 1, growth: 3, cash: 0, speed: 1 }, ask: ["Ines, head of sales", .85], first: ["Agree what a good visit note looks like", "Have 6 reps dictate notes for two weeks", "Compare follow-ups with the other reps"], test: "6 of 6 reps want to keep it", miss: "Shorten the note and try again" },
@@ -129,3 +129,31 @@ const BASE = {
   customers: { label: "Clean up customer records", cost: 20e3, weeks: 3 }
 };
 const RISK = { careful: { label: "Careful", max: 2, test: 8 }, balanced: { label: "Balanced", max: 3, test: 4 }, bold: { label: "Bold", max: 4, test: 2 } };
+
+// What success looks like for each process: [the test, pass mark, unit], [what must not get worse, today, unit]
+const MEASURE = {
+  status: { test: ["Drafts reps send unchanged", 8, "of 10"], guard: ["Wrong answers sent", 3, "in 100"] },
+  orders: { test: ["Orders right first time", 95, "of 100"], guard: ["Wrong parts shipped", 40, "a month"] },
+  returns: { test: ["Recommendations reps agree with", 9, "of 10"], guard: ["Credits reversed later", 12, "a month"] },
+  invoices: { test: ["Invoices read with no fixes", 90, "of 100"], guard: ["Invoices paid twice or wrongly", 5, "a month"] },
+  close: { test: ["Explanations the reviewer leaves alone", 9, "of 10"], guard: ["Corrections after the close", 4, "a month"] },
+  pack: { test: ["Reports nobody asks for again", 55, "of 60"], guard: ["Decisions held up by a missing report", 0, "a month"] },
+  notes: { test: ["Reps who want to keep it", 6, "of 6"], guard: ["Promised follow-ups missed", 9, "a month"] },
+  tickets: { test: ["Suggested fixes that are right", 7, "of 10"], guard: ["Fixes that had to be undone", 2, "a month"] },
+  chase: { test: ["How much sooner the 200 accounts pay", 4, "days"], guard: ["Complaints about reminders", 6, "a month"] },
+  disputes: { test: ["Case files that are complete", 8, "of 10"], guard: ["Settled disputes reopened", 7, "a month"] },
+  forecast: { test: ["Products where it beats the buyers", 6, "of 10"], guard: ["Orders short because stock ran out", 30, "a month"] },
+  quotes: { test: ["How much faster the test reps quote", 2, "times"], guard: ["Quotes with a wrong price", 8, "a month"] },
+  discounts: { test: ["Requests that need no manager", 8, "of 10"], guard: ["Deals below the margin floor", 3, "a month"] },
+  advice: { test: ["Answers that name the right part", 9, "of 10"], guard: ["Wrong parts sent back", 45, "a month"] },
+  pages: { test: ["Rise in orders from those pages", 5, "%"], guard: ["Customer reports of wrong facts", 4, "a month"] },
+  bills: { test: ["Overcharges found in one old quarter", 25, "$K"], guard: ["Disputes the carrier wins", 3, "a month"] },
+  carrier: { test: ["Drop in average cost per shipment", 4, "%"], guard: ["Late deliveries", 60, "a month"] },
+  rises: { test: ["Rises you could have refused", 10, "found"], guard: ["Fair price rises refused by mistake", 1, "a month"] }
+};
+const STOPPED = { test: ["People who don’t ask for it back", 9, "of 10"], guard: ["Problems caused by stopping", 0, "a month"], first: ["Tell everyone who receives it", "Stop for 30 days", "Write down who asks for it, and why"] };
+const USE = 80;   // share of the work that should go the new way by the end of the test
+
+// The AI ROI score. Benefits are cut and costs raised until there is evidence.
+const SCORE = { years: 3, discount: .1, checked: .8, guess: .7, cost: 1.1, top: 999 };
+const BAND = [[0, "Loses money"], [100, "Thin"], [150, "Good"], [250, "Strong"]];

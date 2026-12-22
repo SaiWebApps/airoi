@@ -12,7 +12,7 @@ module.exports = [
     ["An editable sentence for the inputs, and a bar showing where the minutes go", "Estimates from the process library until someone confirms them", "Send a question to a colleague by link, with no account needed, and update the tree when they reply"],
     "correcting any input changes the cost here and everywhere else it appears."],
   ["Test it for AI", "Five yes-or-no questions lead to a skill, RAG, a workflow, an agent, plain automation, or stopping the work.",
-    ["A suggested answer and reason for each question, which the executive can overrule", "A choice, step by step, of what AI does and what people keep", "Today’s cost beside the cost with AI, including setup and running costs", "Advice to leave it alone when it doesn’t pay back"],
+    ["A suggested answer and reason for each question, which the executive can overrule", "A choice, step by step, of what AI does and what people keep", "Today’s cost beside the cost with AI, including setup and running costs", "An AI ROI score for the move on its own", "Advice to leave it alone when it doesn’t pay back"],
     "every path through the five questions gives a result, a cost and a reason."],
   ["Explore other branches", "They go back up and dig elsewhere. The moves they’ve taken stay in view.",
     ["A tray of moves in hand, with what each one saves", "Suggestions that skip finished and rejected work", "A clear message when more digging is unlikely to beat what they hold"],
@@ -21,9 +21,12 @@ module.exports = [
     ["Controls for spending, teams and appetite for risk", "Buy, set up or build for each move, with the trade-offs in cost, time and saving", "Shared groundwork that unlocks several moves", "Money out and money back over time, and the reason any move doesn’t fit"],
     "every choice changes the timeline, the cost, the payback and the risk."],
   ["Face the challenge", "The app attacks the plan. The executive answers each challenge or accepts the risk.",
-    ["Challenges chosen from the plan itself: low adoption, saved hours that never become savings, messy records, a builder who leaves, a vendor who raises prices", "The damage drawn over the original plan", "Two answers for each challenge, with their cost, plus “Accept the risk”"],
+    ["Challenges chosen from the plan itself: low adoption, saved hours that never become savings, messy records, a builder who leaves, a vendor who raises prices", "The damage drawn over the original plan", "The AI ROI score each answer would give, shown before they choose", "Two answers for each challenge, with their cost, plus “Accept the risk”"],
     "each answer visibly changes the plan, and accepted risks reach the board page."],
-  ["Leave with the steps", "Each move has an owner, a first 30 days, a test, and what to do if it passes or misses.",
-    ["Steps for each move, with an owner who can be changed", "Recording a test result, which updates the plan", "A one-page board summary built from the same data, saved as PDF", "Returning later to a saved session"],
-    "a finished session gives a plan someone can start on, and a board page that matches it."]
+  ["Put it to work", "Each move gets an owner, a first 30 days and a definition of success. A start kit turns it into work someone can begin today.",
+    ["Four measures for each move: time per item, share done the new way, the test itself, and one thing that must not get worse", "Today’s figure, a pass mark that can be edited, and where each number comes from", "A start kit for each move: a brief, tasks, a sheet for weekly numbers, and the build file for that kind of AI, such as a skill, workflow or agent limits", "One click to send the tasks to the tracker the company already uses, after someone approves them"],
+    "an owner who missed the session can start from the kit alone, and knows what counts as success."],
+  ["Prove it", "The owner enters what was measured. The app says pass or miss, and the score changes from a projection to proof.",
+    ["Results entered by hand, by link or from a connected tool", "A verdict that needs every pass mark, and names the ones that were missed", "Measured savings in place of the estimates, so the plan and the score update", "A one-page board summary built from the same data, saved as PDF"],
+    "typing in results changes the verdict, the plan, the score and the board page together."]
 ];

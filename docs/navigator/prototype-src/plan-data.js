@@ -73,7 +73,7 @@ const M = [
   accept: "Five people who know business but haven’t seen the app each go from the whole company to a process that worries them. At least four do it with no help and can say how they got there." },
 
 { name: "Price the work and test it for AI",
-  adds: "Cost today, the AI test, cost with AI, and a tray of chosen moves.",
+  adds: "Cost today, the AI test, cost with AI, a score for each move, and a tray.",
   can: "see what a process costs today, what it would cost with AI, which kind of AI fits, and when to leave it alone.",
   settles: "Do executives believe the numbers?",
   phases: [
@@ -100,6 +100,14 @@ const M = [
       ["Carry ranges through the calculation", "A wider input never gives a narrower result"],
       ["Advise leaving it alone", "24 months is worth taking. Anything longer, or a yearly loss, is not"]],
     test: "Run all 18 sample processes through the test. Results, costs and advice match the reference results." },
+  { name: "The score for one move", builds: "The AI ROI score: money back over three years for each $100 put in.",
+    steps: [
+      ["Add up money in and money back over three years", "With no caution applied, $100 in and $100 back on the same day scores 100"],
+      ["Discount later money", "$110 a year from now counts as $100 today"],
+      ["Cut savings and raise costs until there is evidence", "Confirming a volume without changing it never lowers the score"],
+      ["Leave out cash freed once", "Changing the days to be paid changes cash, and the score stays the same"],
+      ["Show the dollars beside the score", "The score never appears in a panel without the gain or saving in dollars"]],
+    test: "Score all 18 sample processes. Every score matches the reference results." },
   { name: "Moves in hand", builds: "The tray of what the executive has taken.",
     steps: [
       ["Take a move, leave it alone or undo", "A process is never both taken and left"],
@@ -158,7 +166,7 @@ const M = [
   accept: "Five companies the team has never seen, public or private. A finance person from each corrects no more than one figure in ten, and can open the source of every figure." },
 
 { name: "Build the plan and challenge it",
-  adds: "The timeline, the options for each move, and the challenge round.",
+  adds: "The timeline, the options for each move, the challenge round, and one score for the plan.",
   can: "turn their moves into a timeline, choose how to do each one, and see what happens when things go wrong.",
   settles: "Does the plan help someone decide, or only look convincing?",
   phases: [
@@ -188,39 +196,90 @@ const M = [
       ["Calculate the damage", "Half use of a tool halves its savings but not its running cost"],
       ["Calculate each answer", "The same moves stay in the plan, so only the answer’s effect shows"],
       ["Record accepted risks", "Each one is saved with what it would cost"]],
-    test: "Play the round on five saved plans. The same plan always gets the same challenges, and every answer reaches the final plan." }],
-  accept: "Three executives each build a plan and face the challenges. Each can say what they would do first, what could go wrong and what they changed or accepted because of the challenge." },
+    test: "Play the round on five saved plans. The same plan always gets the same challenges, and every answer reaches the final plan." },
+  { name: "The score for the whole plan", builds: "One number that stays on screen, with the reasons behind it.",
+    steps: [
+      ["Score the plan on its real timeline", "A move that starts later earns less inside the three years"],
+      ["Count each unanswered risk at half of what it would cost", "Adding an unanswered risk never raises the score"],
+      ["Show the score each answer would give before it is chosen", "After choosing, the score is the one that was shown"],
+      ["Show what is holding the score down", "The starting figure minus each reason equals the score"],
+      ["Link each reason to its fix", "Each button opens the move, the challenge or the result it names"],
+      ["Compare with doing nothing", "Cost if left alone, minus the gain, equals the cost with the plan"]],
+    test: "Change the spending limit, an option and one answer. After each change, the score on screen, in the reasons and in the saved plan is the same number." }],
+  accept: "Three executives each build a plan and face the challenges. Each can say what they would do first, what could go wrong, and what their score means in their own words." },
 
-{ name: "Leave with something to act on",
-  adds: "First 30 days, the board page, questions to colleagues, and results.",
-  can: "hand someone the first 30 days, give the board one page, and come back with results.",
-  settles: "Does anything happen after the session ends?",
+{ name: "Put the plan to work",
+  adds: "Owners, a definition of success, start kits, and tasks in the team’s own tracker.",
+  can: "hand each move to an owner who can start the same day and knows what counts as success.",
+  settles: "Can someone who missed the session act on the plan?",
   phases: [
-  { name: "The steps for each move", builds: "Owner, first 30 days, test, pass and miss.",
+  { name: "Owners and first steps", builds: "Who does what in the first 30 days, and what happens after the test.",
     steps: [
       ["Fill the steps from the process library", "Every move has a first 30 days, a pass mark and a fallback"],
       ["Assign an owner", "The owner appears on the steps and on the board page"],
       ["Name moves unlocked by shared groundwork", "Only moves that need the same groundwork are named"]],
     test: "Change a move from “set up” to “buy” in the plan. Its steps and dates update." },
-  { name: "The board page", builds: "One page from the same data, saved as PDF.", tool: ["pdf"],
+  { name: "What success looks like", builds: "Four measures for each move, each with today’s figure, a pass mark and a source.",
     steps: [
-      ["Write the ask, the moves, the risks and what was left alone", "Every number on the page equals the session’s number"],
-      ["List what is still an estimate", "Every unconfirmed input behind the plan is named"],
-      ["Save as PDF", "A plan with five moves fits on one page"]],
-    test: "Create the PDF, read its text back and compare every number with the saved session." },
-  { name: "Questions to colleagues", builds: "One question, one link, no account.",
+      ["Store the measures in the process library: time, share done the new way, the test, and one thing that must not get worse", "A process with no measure of harm can’t be published"],
+      ["Take the time pass mark from the calculation", "Chasing late payers gives 9.8 minutes, down from 15"],
+      ["Let the owner edit a pass mark", "The change is saved with who, when and the old value"],
+      ["Lock the marks when results arrive", "Once one result is saved, every mark for that move is read-only"],
+      ["Ask for today’s figure before work starts", "A move can’t start its test while a figure is still an estimate"]],
+    test: "Edit a pass mark. The steps, the start kit and the board page all show the new mark." },
+  { name: "Start kits", builds: "The files a team needs on day one, written from the session.", tool: ["runs"],
+    steps: [
+      ["Write the brief, the tasks and the sheet for weekly numbers", "Every number in the files equals the session’s number"],
+      ["Write one build file for each kind of AI", "All six kinds produce a file, and buying a tool produces a vendor brief instead"],
+      ["Make skill files follow the open format", "The skill file passes the format’s own checker"],
+      ["Set safe limits for agents", "A new agent file allows reading only, and asks before anything is sent, paid or deleted"],
+      ["Improve the draft with the language model", "It can add examples and wording, but can’t change a number, a limit or a pass mark"]],
+    test: "Create kits for all 18 sample processes and load each build file into the tool it is meant for. None needs editing to load." },
+  { name: "Sending the work out", builds: "Tasks in the tracker the company already uses.", tool: ["send"],
+    steps: [
+      ["Export every task as a file", "The file imports into Jira with no errors"],
+      ["Connect one tracker", "Access can be withdrawn, and the app then sends nothing"],
+      ["Show exactly what will be sent, and wait for approval", "Without approval, no request leaves the app"],
+      ["Send once", "Sending the same plan twice updates the tasks and creates no copies"],
+      ["Read progress back", "A task closed in the tracker shows as done in the app"]],
+    test: "Send a three-move plan to a test tracker, change one due date and send it again. The tracker holds one copy of each task, with the new date." }],
+  accept: "Three people who weren’t in the session each get a start kit. With no help, they can say what they’d do in the first week, what counts as success and where each number comes from. Their tasks are already in their tracker." },
+
+{ name: "Prove it worked",
+  adds: "Results against pass marks, a score that turns into proof, and the board page.",
+  can: "enter what was measured, see whether each move passed, and show the board a score based on results.",
+  settles: "Do the projected savings turn up?",
+  phases: [
+  { name: "Questions and numbers by link", builds: "One link, no account. It asks a colleague one question, or an owner for this week’s numbers.",
     steps: [
       ["Send a link for one question", "The link shows that question and nothing else from the session"],
       ["Expire the link", "A used or old link shows a clear message and saves nothing"],
+      ["Ask for weekly numbers the same way", "The link shows that move’s measures and saves one entry for the week"],
       ["Bring the reply into the tree", "The number changes, and the record names who answered"]],
     test: "Send a question, answer it from another browser, and see the cost and the plan update in the open session." },
-  { name: "Results and return visits", builds: "What happened, and the plan that follows.",
+  { name: "Results and verdicts", builds: "What was measured, and whether it is good enough.",
     steps: [
-      ["Record a pass or a miss", "A miss counts 35% of the saving until it is retested"],
-      ["Keep the original plan", "Results never overwrite the plan that was approved"],
-      ["Compare the plan with the results", "The difference equals the change in each move, added up"]],
-    test: "Come back to a saved plan, record one pass and one miss, and get a revised plan and board page." }],
-  accept: "One executive finishes a session and sends the board page to someone who has never seen the app. That reader can say what is being asked for, what happens first, how it will be tested and the biggest risk." },
+      ["Compare each result with its pass mark", "Exactly on the mark passes, for measures that should rise and for those that should fall"],
+      ["Give a verdict only when every number is in", "Three of four results gives “one number to go”"],
+      ["Work out the measured share of the saving", "15 minutes today, 9.8 expected, 9.5 measured and 90% done the new way gives 95%"],
+      ["Handle a miss", "One missed mark is a miss, names the mark, and counts 35% of the saving until the retest"],
+      ["Keep the original plan", "Results never overwrite the plan that was approved"]],
+    test: "Come back to a saved plan and enter one pass and one miss. The timeline, the yearly saving and the return on capital all use the results." },
+  { name: "From projected to proven", builds: "A score based on results, and a check on the estimates.",
+    steps: [
+      ["Replace the cautious estimate when a move passes", "A passed move no longer has its savings cut or its costs raised"],
+      ["Label the score", "It says “projected” with no passes, “1 of 3 proven” with one, and “proven” with all"],
+      ["Show what changed", "The difference shown equals the new score minus the old one"],
+      ["Keep projected and proven side by side for every finished move", "The report leaves out companies that haven’t agreed to share"],
+      ["Suggest better starting values", "No factor changes until a person approves it"]],
+    test: "Pass one move, miss another and pass it on the retest. The score matches the hand-worked figure each time." },
+  { name: "The board page", builds: "One page from the same data, saved as PDF.", tool: ["pdf"],
+    steps: [
+      ["Write the ask, the score, the moves, the risks and what was left alone", "Every number on the page equals the session’s number"],
+      ["List what is still an estimate", "Every unconfirmed input behind the plan is named"],
+      ["Save as PDF", "A plan with five moves fits on one page"]],
+    test: "Create the PDF, read its text back and compare every number with the saved session." }],
+  accept: "One team runs a real test with its start kit and enters the results. The verdict matches the one its owner reached by hand from the same pass marks. Then someone who has never seen the app reads the board page, and can say what is being asked for, what the score means and how much of it is proven." },
 
 { name: "Ready for customers",
   adds: "Deletion, backups, an outside security test, and a second industry.",
@@ -262,11 +321,11 @@ const M = [
 
 // box: [name, layer, first milestone, later milestones that improve it]
 const MAP = [
-  ["What the executive uses", [["Questions", 1, [2, 4]], ["Price a process", 1, [3]], ["The board", 2, [7]], ["AI test", 3, []], ["Moves in hand", 3, []], ["Read-back", 4, []], ["Game plan", 5, []], ["Challenge", 5, []], ["Steps", 6, []], ["Board page", 6, []], ["Colleague link", 6, []]]],
-  ["What works out the answers", [["Calculation", 1, [3, 5]], ["Business tree", 2, []], ["Suggestions", 2, []], ["Scheduling", 5, []], ["Results", 6, []]]],
-  ["What the app knows", [["Question set", 2, [4, 7]], ["Process library", 3, [7]], ["AI cost factors", 3, []], ["Standard accounts", 4, []]]],
-  ["What it reads", [["Reading set", 1, [4]], ["Accounts", 4, []], ["Plans and text", 4, []]]],
-  ["What it stands on", [["Checks and deploys", 1, []], ["Saved sessions", 1, [6]], ["Private files", 4, []], ["Sign-in and separation", 4, []], ["Change log", 7, []], ["Deletion", 7, []], ["Backups", 7, []]]]
+  ["What the executive uses", [["Questions", 1, [2, 4]], ["Price a process", 1, [3]], ["The board", 2, [8]], ["AI test", 3, []], ["AI ROI score", 3, [5, 7]], ["Moves in hand", 3, []], ["Read-back", 4, []], ["Game plan", 5, []], ["Challenge", 5, []], ["Success measures", 6, []], ["Start kits", 6, []], ["Results", 7, []], ["Board page", 7, []]]],
+  ["What works out the answers", [["Calculation", 1, [3, 5]], ["Business tree", 2, []], ["Suggestions", 2, []], ["Scheduling", 5, []], ["Verdicts", 7, []]]],
+  ["What the app knows", [["Question set", 2, [4, 8]], ["Process library", 3, [6, 8]], ["AI cost factors", 3, [7]], ["Standard accounts", 4, []]]],
+  ["What it reads and sends", [["Reading set", 1, [4]], ["Accounts", 4, []], ["Plans and text", 4, []], ["Tasks to trackers", 6, []], ["Links for colleagues", 7, []]]],
+  ["What it stands on", [["Checks and deploys", 1, []], ["Saved sessions", 1, [7]], ["Private files", 4, []], ["Sign-in and separation", 4, []], ["Change log", 8, []], ["Deletion", 8, []], ["Backups", 8, []]]]
 ];
 
 // id, title, phase, [[option, good for, watch for]], start with
@@ -309,7 +368,19 @@ const TOOLS = [
   ["Trigger.dev", "Long tasks in TypeScript, with no time limit.", "Deploys separately from the app."],
   ["Temporal", "Very long, complex processes.", "Heavy for reading a few files."]],
   "pg-boss if the app runs on a normal server, Inngest if it is serverless."],
-["pdf", "Board page as PDF", "6.2", [
+["runs", "Where the AI runs", "6.3", [
+  ["The company’s own AI assistant, with [skills](https://agentskills.io/specification.md)", "Quickest for a skill. It is one text file in an open format.", "Someone has to keep the file up to date."],
+  ["A workflow tool, such as [n8n](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), Zapier or Make", "Fixed steps across several systems, with little code.", "n8n’s free license covers a company’s own use, not selling it inside this app."],
+  ["Microsoft Copilot Studio", "Companies that already run on Microsoft 365.", "Works best with Microsoft’s own systems."],
+  ["Code with an agent library", "Full control of limits, logs and approvals.", "Someone has to build it and look after it."]],
+  "The executive’s company chooses, so the kit names no product in its instructions. Support skills first, because they need no connection."],
+["send", "Sending tasks out", "6.4", [
+  ["[A CSV file](https://confluence.atlassian.com/adminjiraserver112/importing-data-from-csv-1688897310.html)", "Works with nearly every tracker, and needs no access.", "One way. The app can’t see progress."],
+  ["Each tracker’s own API", "Full control, both ways.", "Each tracker is a separate piece of work."],
+  ["[Merge](https://docs.merge.dev/merge-unified/ticketing/integrations/overview), one API for many trackers", "Jira, Asana and Linear through one connection.", "Another supplier sees the tasks. Microsoft Planner isn’t on its list."],
+  ["Trackers’ MCP servers, such as [Asana’s](https://developers.asana.com/docs/using-asanas-mcp-server)", "Built for AI apps, with sign-in handled by the tracker.", "Meant for a model to use. Plain code is safer for sending the same task once."]],
+  "The CSV file first, then the API of whichever tracker the first customers use. Look at Merge when a third tracker is needed."],
+["pdf", "Board page as PDF", "7.4", [
   ["Print the web page with Chromium", "The PDF matches the screen, from one design.", "Needs a browser on the server."],
   ["react-pdf", "No browser needed.", "The page is designed twice."]],
   "Chromium. The tests already use it."],

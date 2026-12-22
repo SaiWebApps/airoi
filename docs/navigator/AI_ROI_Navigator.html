@@ -22,6 +22,7 @@ button.main{background:#000;color:#fff;font-size:22px;padding:16px 24px}
 button.main:hover{background:var(--go);color:#000}
 ul{padding-left:20px}li{margin-bottom:7px}
 .goals{max-width:36em;font-size:20px}
+.scoreRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}.scoreRow>b{font:600 110px/1 var(--tight);background:var(--go);border:2px solid #000;padding:6px 22px 14px}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.25fr);gap:0 26px;padding-bottom:50px;position:relative}
 .step::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:18px;background:var(--go);border:solid #000;border-width:0 2px}
 .step:last-child{padding-bottom:0}.step:last-child::before{bottom:auto;height:30px}
@@ -48,7 +49,7 @@ ol.order li{padding-left:6px;margin-bottom:11px}
 #bar .nav{margin-left:auto;display:flex;gap:8px}
 #bar button:disabled{opacity:.4;cursor:default;background:#fff}
 iframe{border:0;flex:1;width:100%}
-@media(max-width:820px){main{padding:34px 18px 60px}section{margin-top:60px}.step{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.work{grid-column:2;margin-top:18px}.parts{grid-template-columns:1fr}.lead{font-size:22px}h2{font-size:31px}#bar{padding:8px 12px;gap:10px;font-size:16px}#bar .t{display:none}}
+@media(max-width:820px){main{padding:34px 18px 60px}section{margin-top:60px}.step{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.work{grid-column:2;margin-top:18px}.parts{grid-template-columns:1fr}.lead{font-size:22px}.scoreRow{grid-template-columns:1fr;justify-items:start;gap:16px}h2{font-size:31px}#bar{padding:8px 12px;gap:10px;font-size:16px}#bar .t{display:none}}
 @media print{button,#app{display:none!important}.step,.work,tr{break-inside:avoid}main{padding:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -66,9 +67,20 @@ iframe{border:0;flex:1;width:100%}
 <li>Show what each process costs today, and what it would cost with AI.</li>
 <li>Say which kind of AI fits: a skill, RAG, a workflow or an agent in a harness. Sometimes the answer is none.</li>
 <li>Turn the choices into a game plan with steps, options and trade-offs.</li>
+<li>Put the plan to work: owners, tasks, start kits, and a clear test of success for each move.</li>
+<li>Show the benefit as one number, the AI ROI score, and prove it with real results.</li>
 </ul>
 <p class="goals" style="margin-top:18px">All of it happens on one tree. There are no dashboards, points or badges. The game is choosing where to dig, unlocking moves and defending the plan.</p>
 </section>
+
+<section><h2>The AI ROI score</h2>
+<div class="scoreRow"><b>187</b><div><p class="goals"><strong>Every $1 put in brings back $1.87 over three years.</strong> The score is that figure times 100, so 100 means the money comes back and nothing more. It stays on screen from the first move to the final result.</p></div></div>
+<ul class="goals" style="margin-top:20px">
+<li><b>It starts cautious.</b> Savings are cut and costs raised until there is evidence.</li>
+<li><b>It explains itself.</b> The app lists what is holding the score down: untested moves, unchecked numbers and unanswered risks. Each has a button to fix it.</li>
+<li><b>It becomes proof.</b> Measured results replace the estimates, and its label changes from “projected” to “proven”.</li>
+<li><b>It never appears without the dollars.</b> A tiny project can score higher than one that earns far more, so the total gain sits beside the score.</li>
+</ul></section>
 
 <section><h2>How it works, and what to build</h2>
 <p style="max-width:44em;margin:-8px 0 34px">The prototype sets the behavior for each step. It runs on a sample company, Halden Supply, with sample documents, colleague replies and cost factors. The work below replaces those with the real thing.</p>
@@ -76,11 +88,12 @@ iframe{border:0;flex:1;width:100%}
 <div class="step"><div class="n">2</div><div><h3>Pick what to win</h3><p>Margin, growth, cash or speed. The goal decides which branch opens first.</p><button data-step="2" aria-label="See step 2, Pick what to win, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Four goals, each with a first branch</li><li>Use the goal to rank every later suggestion</li><li>Let the goal change without losing answers</li></ul><p><b>Done when</b>changing the goal changes where the app suggests digging.</p></div></div>
 <div class="step"><div class="n">3</div><div><h3>Break the business down</h3><p>Each answer splits a box into smaller ones. The app suggests where to dig next, and the executive decides.</p><button data-step="3" aria-label="See step 3, Break the business down, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>One plain question for each branch, with a few answers, “I don’t know” and free text</li><li>Switch framework by branch: ROIC tree, value map, process map</li><li>Suggest the next branch by likely gain and how uncertain the number is</li><li>Let any answer be changed later</li></ul><p><b>Done when</b>an executive can get from the whole business to a single process by answering questions.</p></div></div>
 <div class="step"><div class="n">4</div><div><h3>Price a process</h3><p>The app shows what one process costs today: volume, minutes, hourly cost, losses and waiting time.</p><button data-step="4" aria-label="See step 4, Price a process, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>An editable sentence for the inputs, and a bar showing where the minutes go</li><li>Estimates from the process library until someone confirms them</li><li>Send a question to a colleague by link, with no account needed, and update the tree when they reply</li></ul><p><b>Done when</b>correcting any input changes the cost here and everywhere else it appears.</p></div></div>
-<div class="step"><div class="n">5</div><div><h3>Test it for AI</h3><p>Five yes-or-no questions lead to a skill, RAG, a workflow, an agent, plain automation, or stopping the work.</p><button data-step="5" aria-label="See step 5, Test it for AI, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>A suggested answer and reason for each question, which the executive can overrule</li><li>A choice, step by step, of what AI does and what people keep</li><li>Today’s cost beside the cost with AI, including setup and running costs</li><li>Advice to leave it alone when it doesn’t pay back</li></ul><p><b>Done when</b>every path through the five questions gives a result, a cost and a reason.</p></div></div>
+<div class="step"><div class="n">5</div><div><h3>Test it for AI</h3><p>Five yes-or-no questions lead to a skill, RAG, a workflow, an agent, plain automation, or stopping the work.</p><button data-step="5" aria-label="See step 5, Test it for AI, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>A suggested answer and reason for each question, which the executive can overrule</li><li>A choice, step by step, of what AI does and what people keep</li><li>Today’s cost beside the cost with AI, including setup and running costs</li><li>An AI ROI score for the move on its own</li><li>Advice to leave it alone when it doesn’t pay back</li></ul><p><b>Done when</b>every path through the five questions gives a result, a cost and a reason.</p></div></div>
 <div class="step"><div class="n">6</div><div><h3>Explore other branches</h3><p>They go back up and dig elsewhere. The moves they’ve taken stay in view.</p><button data-step="6" aria-label="See step 6, Explore other branches, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>A tray of moves in hand, with what each one saves</li><li>Suggestions that skip finished and rejected work</li><li>A clear message when more digging is unlikely to beat what they hold</li></ul><p><b>Done when</b>the tree shows what was taken, what was left alone and what is still unexplored.</p></div></div>
 <div class="step"><div class="n">7</div><div><h3>Build the game plan</h3><p>Each move goes on a timeline. The executive sets the limits and chooses how to do each move.</p><button data-step="7" aria-label="See step 7, Build the game plan, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Controls for spending, teams and appetite for risk</li><li>Buy, set up or build for each move, with the trade-offs in cost, time and saving</li><li>Shared groundwork that unlocks several moves</li><li>Money out and money back over time, and the reason any move doesn’t fit</li></ul><p><b>Done when</b>every choice changes the timeline, the cost, the payback and the risk.</p></div></div>
-<div class="step"><div class="n">8</div><div><h3>Face the challenge</h3><p>The app attacks the plan. The executive answers each challenge or accepts the risk.</p><button data-step="8" aria-label="See step 8, Face the challenge, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Challenges chosen from the plan itself: low adoption, saved hours that never become savings, messy records, a builder who leaves, a vendor who raises prices</li><li>The damage drawn over the original plan</li><li>Two answers for each challenge, with their cost, plus “Accept the risk”</li></ul><p><b>Done when</b>each answer visibly changes the plan, and accepted risks reach the board page.</p></div></div>
-<div class="step"><div class="n">9</div><div><h3>Leave with the steps</h3><p>Each move has an owner, a first 30 days, a test, and what to do if it passes or misses.</p><button data-step="9" aria-label="See step 9, Leave with the steps, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Steps for each move, with an owner who can be changed</li><li>Recording a test result, which updates the plan</li><li>A one-page board summary built from the same data, saved as PDF</li><li>Returning later to a saved session</li></ul><p><b>Done when</b>a finished session gives a plan someone can start on, and a board page that matches it.</p></div></div>
+<div class="step"><div class="n">8</div><div><h3>Face the challenge</h3><p>The app attacks the plan. The executive answers each challenge or accepts the risk.</p><button data-step="8" aria-label="See step 8, Face the challenge, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Challenges chosen from the plan itself: low adoption, saved hours that never become savings, messy records, a builder who leaves, a vendor who raises prices</li><li>The damage drawn over the original plan</li><li>The AI ROI score each answer would give, shown before they choose</li><li>Two answers for each challenge, with their cost, plus “Accept the risk”</li></ul><p><b>Done when</b>each answer visibly changes the plan, and accepted risks reach the board page.</p></div></div>
+<div class="step"><div class="n">9</div><div><h3>Put it to work</h3><p>Each move gets an owner, a first 30 days and a definition of success. A start kit turns it into work someone can begin today.</p><button data-step="9" aria-label="See step 9, Put it to work, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Four measures for each move: time per item, share done the new way, the test itself, and one thing that must not get worse</li><li>Today’s figure, a pass mark that can be edited, and where each number comes from</li><li>A start kit for each move: a brief, tasks, a sheet for weekly numbers, and the build file for that kind of AI, such as a skill, workflow or agent limits</li><li>One click to send the tasks to the tracker the company already uses, after someone approves them</li></ul><p><b>Done when</b>an owner who missed the session can start from the kit alone, and knows what counts as success.</p></div></div>
+<div class="step"><div class="n">10</div><div><h3>Prove it</h3><p>The owner enters what was measured. The app says pass or miss, and the score changes from a projection to proof.</p><button data-step="10" aria-label="See step 10, Prove it, in the prototype">See it in the prototype</button></div><div class="work"><b>Build</b><ul><li>Results entered by hand, by link or from a connected tool</li><li>A verdict that needs every pass mark, and names the ones that were missed</li><li>Measured savings in place of the estimates, so the plan and the score update</li><li>A one-page board summary built from the same data, saved as PDF</li></ul><p><b>Done when</b>typing in results changes the verdict, the plan, the score and the board page together.</p></div></div>
 </section>
 
 <section><h2>What sits underneath</h2>
@@ -119,6 +132,8 @@ iframe{border:0;flex:1;width:100%}
 <tr><td>What customers pay for</td><td><a href="https://strategyzer.com/canvas/value-proposition-canvas">Value map</a></td><td>Accounts don’t show why customers leave. This branch starts from what they want.</td></tr>
 <tr><td>Below each branch</td><td>Process map</td><td>Accounts stop at line items. AI changes the work behind them.</td></tr>
 <tr><td>The price of a process</td><td><a href="https://hbswk.hbs.edu/item/rethinking-activity-based-costing">Time-driven costing</a></td><td>It needs only volume, minutes and hourly cost, which an executive can check.</td></tr>
+<tr><td>The AI ROI score</td><td><a href="https://tei.forrester.com/go/microsoft/azurearc/">Three-year, risk-adjusted return</a></td><td>Finance teams already see business cases built this way: benefits cut, costs raised, and later money discounted.</td></tr>
+<tr><td>What success looks like</td><td><a href="https://www.ihi.org/how-improve-model-improvement-establishing-measures">Outcome, process and balancing measures</a></td><td>One shows the result, one shows people use it, and one catches harm somewhere else.</td></tr>
 <tr><td>The AI test</td><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Simplest option first</a></td><td>Agents cost more and fail in more ways, so the test tries simpler answers before them.</td></tr>
 </table></div></section>
 
@@ -128,8 +143,9 @@ iframe{border:0;flex:1;width:100%}
 <li>The tree, the board, the full set of questions, and suggestions.</li>
 <li>Pricing any process, the AI test, and the process library stored as data.</li>
 <li>Sign-in and private files, then reading real documents, with page references and the read-back.</li>
-<li>The plan, the options and the challenge round.</li>
-<li>Steps, results, the board page and questions to colleagues.</li>
+<li>The plan, the options, the challenge round and the AI ROI score.</li>
+<li>Owners, success measures, start kits, and sending the work out.</li>
+<li>Results, proof and the board page.</li>
 <li>Deletion, backups, an outside security test and a second industry.</li>
 </ol>
 <p style="margin-top:16px;max-width:44em">Each of these is a milestone in <a href="Engineering_Plan.html">Engineering_Plan.html</a>, with its phases, steps, tools and tests.</p></section>
@@ -152,8 +168,21 @@ iframe{border:0;flex:1;width:100%}
 <tr><td>Groundwork</td><td>Done once, before the first move that needs it, then shared by the others.</td></tr>
 <tr><td>Moves left off</td><td>Any move over the budget, over the risk limit or past 52 weeks. Say which.</td></tr>
 <tr><td>Savings</td><td>Start after the test and build up over six weeks.</td></tr>
-<tr><td>A missed test</td><td>Counts 35% of the saving until it is retested.</td></tr>
-</table></div></div></section>
+<tr><td>A passed test</td><td>Counts the measured share of the planned saving: time saved ÷ time we expected to save × share done the new way</td></tr>
+<tr><td>A missed test</td><td>Counts 35% of the saving until it is retested. One missed pass mark is a miss.</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>AI ROI score</th><th>Rule</th></tr>
+<tr><td>Score</td><td>Money back over three years ÷ money put in × 100, rounded, up to 999</td></tr>
+<tr><td>Money put in</td><td>Groundwork + setup + running costs</td></tr>
+<tr><td>Money back</td><td>Time saved + losses avoided. Cash freed from stock or unpaid invoices is shown separately, because it isn’t profit.</td></tr>
+<tr><td>Later money</td><td>Discounted at 10% a year</td></tr>
+<tr><td>Before a test passes</td><td>Count 80% of the saving if someone has confirmed the volume, or 70% if it is an estimate. Add 10% to costs.</td></tr>
+<tr><td>Risks with no answer</td><td>For each one, count half of what it would cost if it happened</td></tr>
+<tr><td>One move on its own</td><td>The same sum, without the risks that belong to the whole plan</td></tr>
+<tr><td>Bands</td><td>Under 100 loses money, 100 is thin, 150 is good, 250 is strong</td></tr>
+</table></div>
+<p style="max-width:44em">The 80%, 70%, 10% and the bands are starting values. Compare projected scores with proven ones as results come in, and adjust them.</p></div></section>
 </main>
 <div id="app" hidden><div id="bar"><button data-close>Back to the brief</button><span class="t" id="now"></span><span class="nav"><button data-go="-1">Previous step</button><button data-go="1">Next step</button></span></div></div>
 <script type="text/plain" id="proto"><!doctype html>
@@ -175,7 +204,7 @@ h2:focus{outline:none}
 .soft{color:var(--soft)}
 
 /* top: one voice, one suggestion */
-#top{position:fixed;inset:0 0 auto 0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px 28px;padding:14px 24px 14px;align-items:center}
+#top{position:fixed;inset:0 0 auto 0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);display:grid;grid-template-columns:1fr auto auto;gap:4px 22px;padding:10px 24px;align-items:center}
 #guide{font:600 25px/1.2 var(--tight);max-width:44em;text-wrap:pretty}
 #guide .btn{margin-left:12px;vertical-align:middle}
 #tabs{display:flex;gap:4px;align-items:center}
@@ -308,7 +337,8 @@ details p{font-size:15px;max-width:60em;margin-top:6px}
 .foe .fork button{color:var(--ink)}
 .sec{font-size:25px;margin:26px 0 2px}
 .jobs{display:grid;gap:34px;margin-top:22px}
-.job{display:grid;grid-template-columns:230px 1.35fr 1fr 1fr 1.25fr;gap:0 34px;align-items:center}
+.job{display:grid;grid-template-columns:220px minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,.85fr);gap:0 34px;align-items:center}
+.job.res3{grid-template-columns:220px minmax(0,2fr) minmax(0,1fr)}
 .job>*{position:relative}
 .job>*+*::before{content:"";position:absolute;right:100%;top:50%;width:34px;height:7px;margin-top:-3px;background:var(--go);border:2px solid var(--ink);border-width:2px 0}
 .job .box{font-size:18px}
@@ -316,15 +346,40 @@ details p{font-size:15px;max-width:60em;margin-top:6px}
 .job ol{padding-left:20px;margin-top:4px}
 .job select{width:100%;border:2px solid var(--ink);background:#fff;padding:6px;margin-top:8px;font-size:16px}
 .ends{display:grid;gap:12px}
-.ends button.box[aria-pressed=true]{background:var(--go)}
-.ends button.box.miss[aria-pressed=true]{background:var(--foe);color:#fff}
+.ends .pass{background:var(--go)}.ends .miss{background:var(--foe);color:#fff}
+.job .then{margin:8px 0 12px}
+.marks{width:100%;border-collapse:collapse;margin-top:6px;font:500 16px/1.3 var(--text)}
+.marks th{text-align:left;font:600 15px/1.2 var(--tight);padding:3px 10px 5px 0;border-bottom:2px solid var(--ink)}
+.marks td{padding:7px 10px 7px 0;border-bottom:1px solid #bdbdbd;vertical-align:top}.marks tr:last-child td{border-bottom:0}
+.marks td:last-child,.marks th:last-child{padding-right:0}
+.marks small{font-size:14px;color:var(--soft)}
+.marks input{width:54px;border:2px solid var(--ink);background:#fff3b0;padding:3px 5px;text-align:center;font-weight:600}
+.marks input:disabled{background:#fff;border-color:var(--rest)}
+.marks .good input{background:var(--go)}.marks .bad input{background:var(--foe);color:#fff}
+#score{display:flex;align-items:center;gap:10px;background:var(--go);border:2px solid var(--ink);padding:3px 12px 4px}
+#score[hidden]{display:none}#score:hover,#score[aria-current=true]{background:var(--ink);color:#fff}
+#score b{font:600 38px/1 var(--tight)}#score em{font-style:normal}#score span{font:600 15px/1.15 var(--tight);white-space:nowrap}#score small{display:block;font:500 14px/1.2 var(--text)}
+.alone{margin-top:12px;border:2px solid var(--ink);padding:8px 12px;display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.3}.alone b{font:600 32px/1 var(--tight)}
+.scoreTop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center}
+.huge{font:600 170px/.95 var(--tight);background:var(--go);border:2px solid var(--ink);padding:14px 30px 20px}
+.ruler{position:relative;height:40px;margin:64px 0 40px}
+.ruler>div{position:absolute;top:0;height:40px;border:2px solid var(--ink);margin-right:-2px;padding:8px 10px;font:600 17px/1.2 var(--tight);overflow:visible;white-space:nowrap}
+.ruler>div.loss{background:repeating-linear-gradient(135deg,#fff 0 7px,#d8d8d8 7px 10px)}.ruler>div.loss span{background:#fff;padding:0 5px}
+.ruler>div b{position:absolute;left:-2px;top:44px;font:500 15px/1 var(--text)}
+.ruler i{position:absolute;top:-44px;height:84px;width:6px;margin-left:-3px;background:var(--ink)}
+.ruler i b{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 22px/1 var(--tight);padding:6px 10px;font-style:normal}
+.drops{display:grid;gap:0;max-width:900px;margin:12px 0 10px}
+.drops .box{display:flex;gap:18px;align-items:center;margin-bottom:-2px;padding:12px 16px}.drops .box>b{font-size:30px;min-width:70px}.drops .box>div{flex:1}.drops p{font:500 16px/1.35 var(--text)}.drops .on1{background:var(--go)}
+.kit{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}.kit nav{display:grid;gap:10px}.kit [aria-current=true]{background:var(--go)}.kit nav .btn{text-align:center}
+.kit pre{border:2px solid var(--ink);padding:18px 20px;font:500 16px/1.5 var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.memoScore{display:flex;gap:18px;align-items:center;border:2px solid var(--ink);padding:10px 16px;margin-bottom:14px}.memoScore b{font:600 56px/1 var(--tight)}.memo .memoScore p{margin:0}
 .memo{max-width:800px;margin:0 auto}
 .memo h1{font-size:38px;margin:14px 0 14px}
 .memo h2{font-size:23px;margin:26px 0 6px}
 .memo p,.memo li{font-size:18px;line-height:1.5;margin-bottom:8px;text-wrap:pretty}
 .memo ol,.memo ul{padding-left:24px}
 @media (max-width:900px){
-  #top{grid-template-columns:1fr;padding:10px 14px}#guide{font-size:20px}#tabs{overflow-x:auto}#tabs button{padding:7px 9px;white-space:nowrap}
+  #top{grid-template-columns:1fr auto;padding:10px 14px}#guide{font-size:20px}#tabs{overflow-x:auto;grid-column:1/-1;grid-row:2}#score{padding:2px 8px 3px}#score b{font-size:28px}#score span{font-size:0}#score small{font-size:13px;white-space:nowrap}.scoreTop,.kit,.job.res3{grid-template-columns:minmax(0,1fr)!important}.scoreTop{gap:16px}.huge{font-size:110px;justify-self:start}.ruler span{font-size:13px}.ruler>div{padding:9px 4px}.drops .box{flex-wrap:wrap}.drops .box>div{flex:1 1 60%}#tabs button{padding:7px 9px;white-space:nowrap}
   .proc{width:calc(100vw - 36px)}.panel{padding:14px}.test,.res,.fork,.job{grid-template-columns:1fr}.chain:not(.after){flex-direction:column;height:auto}.chain:not(.after)>*{width:100%!important;margin:0 0 -2px;flex-direction:row;gap:10px;padding:8px 10px}.test{gap:8px}.tq::after{display:none}.ex{display:none}.ex.hit{display:flex}
   .job{gap:22px}.job>*+*::before{right:auto;left:30px;top:-22px;width:7px;height:22px;margin:0;border-width:0 2px}
   .say,.say input{font-size:19px}.w-in{width:min(360px,calc(100vw - 36px))}.w-ask{width:min(330px,calc(100vw - 36px))}#hand{padding:8px 14px}.wrap{padding:16px 14px 50px}.memo h1{font-size:29px}
@@ -334,7 +389,7 @@ details p{font-size:15px;max-width:60em;margin-top:6px}
 @media print{body{overflow:visible}#top,#board,#hand,#view,#toast,.noprint{display:none!important}#sheet{position:static;overflow:visible}.wrap{padding:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 <\/style><\/head><body>
-<header id="top"><p id="guide" aria-live="polite"><\/p><nav id="tabs" aria-label="Parts of the session"><\/nav><\/header>
+<header id="top"><p id="guide" aria-live="polite"><\/p><nav id="tabs" aria-label="Parts of the session"><\/nav><button id="score" data-act="score" hidden><\/button><\/header>
 <main><div id="board"><div id="world"><svg id="limbs" aria-hidden="true"><\/svg><\/div><\/div><div id="sheet" hidden><\/div><\/main>
 <div id="view" hidden><button data-v="out" aria-label="Zoom out">−<\/button><button data-v="in" aria-label="Zoom in">+<\/button><button data-v="all">Whole tree<\/button><\/div>
 <section id="hand" aria-label="Your moves" hidden><\/section><div id="toast" role="status" hidden><\/div>
@@ -403,7 +458,7 @@ const PROC = {
     goal: { margin: 1, growth: 0, cash: 0, speed: 3 }, ask: ["Marcus, controller", 1], first: ["Write down how your best accountant does it", "Turn that into a skill for 5 accounts", "Compare it with last month’s close"], test: "The reviewer changes fewer than 1 in 10 explanations", miss: "Use it for matching and leave explanations to people" },
   pack: { label: "Weekly report pack", unit: "reports", vol: 60, fixed: 1, rate: 46, role: "finance analysts", steps: [["Collect the data", 90, 1], ["Build the charts", 100, 1], ["Write the notes", 50, 1]],
     wait: ["60 reports a month, 6 of them opened", "The 6 that get read"], fit: { rules: .43, skill: .36, rag: .22, workflow: .43, agent: .36 }, size: .8, needs: null, ans: [0], why: ["Only 6 of the 60 were opened last month. Making them faster would still be waste."], catches: 1,
-    goal: { margin: 1, growth: 0, cash: 0, speed: 1 }, ask: ["Marcus, controller", 1], first: ["Stop sending 54 of them", "Wait to see who asks", "Keep the ones people ask for"], test: "Fewer than 5 people ask for a report back", miss: "Bring back only the reports people asked for" },
+    goal: { margin: 1, growth: 0, cash: 0, speed: 1 }, ask: ["Marcus, controller", 1], first: ["Stop sending 54 of them", "Wait to see who asks", "Keep the ones people ask for"], test: "Nobody asks again for 55 of the 60", miss: "Bring back only the reports people asked for" },
   notes: { label: "Writing up sales visits", unit: "visits", vol: 3000, rate: 58, role: "sales team", steps: [["Recall the visit", 3], ["Type it up", 6, 1], ["Set the follow-up", 3, 1]],
     wait: ["Notes go in 4 days late", "They go in from the car park"], fit: { rules: .07, skill: .5, rag: .29, workflow: .43, agent: .36 }, size: .9, needs: null, ans: [1, 0, 0, 0, 0], why: ["You need a record of what was promised.", "Every conversation is different.", "It’s always notes in, summary out.", "It’s one step: write it up.", "What the rep says is all it needs."], catches: 1,
     goal: { margin: 1, growth: 3, cash: 0, speed: 1 }, ask: ["Ines, head of sales", .85], first: ["Agree what a good visit note looks like", "Have 6 reps dictate notes for two weeks", "Compare follow-ups with the other reps"], test: "6 of 6 reps want to keep it", miss: "Shorten the note and try again" },
@@ -470,6 +525,34 @@ const BASE = {
   customers: { label: "Clean up customer records", cost: 20e3, weeks: 3 }
 };
 const RISK = { careful: { label: "Careful", max: 2, test: 8 }, balanced: { label: "Balanced", max: 3, test: 4 }, bold: { label: "Bold", max: 4, test: 2 } };
+
+// What success looks like for each process: [the test, pass mark, unit], [what must not get worse, today, unit]
+const MEASURE = {
+  status: { test: ["Drafts reps send unchanged", 8, "of 10"], guard: ["Wrong answers sent", 3, "in 100"] },
+  orders: { test: ["Orders right first time", 95, "of 100"], guard: ["Wrong parts shipped", 40, "a month"] },
+  returns: { test: ["Recommendations reps agree with", 9, "of 10"], guard: ["Credits reversed later", 12, "a month"] },
+  invoices: { test: ["Invoices read with no fixes", 90, "of 100"], guard: ["Invoices paid twice or wrongly", 5, "a month"] },
+  close: { test: ["Explanations the reviewer leaves alone", 9, "of 10"], guard: ["Corrections after the close", 4, "a month"] },
+  pack: { test: ["Reports nobody asks for again", 55, "of 60"], guard: ["Decisions held up by a missing report", 0, "a month"] },
+  notes: { test: ["Reps who want to keep it", 6, "of 6"], guard: ["Promised follow-ups missed", 9, "a month"] },
+  tickets: { test: ["Suggested fixes that are right", 7, "of 10"], guard: ["Fixes that had to be undone", 2, "a month"] },
+  chase: { test: ["How much sooner the 200 accounts pay", 4, "days"], guard: ["Complaints about reminders", 6, "a month"] },
+  disputes: { test: ["Case files that are complete", 8, "of 10"], guard: ["Settled disputes reopened", 7, "a month"] },
+  forecast: { test: ["Products where it beats the buyers", 6, "of 10"], guard: ["Orders short because stock ran out", 30, "a month"] },
+  quotes: { test: ["How much faster the test reps quote", 2, "times"], guard: ["Quotes with a wrong price", 8, "a month"] },
+  discounts: { test: ["Requests that need no manager", 8, "of 10"], guard: ["Deals below the margin floor", 3, "a month"] },
+  advice: { test: ["Answers that name the right part", 9, "of 10"], guard: ["Wrong parts sent back", 45, "a month"] },
+  pages: { test: ["Rise in orders from those pages", 5, "%"], guard: ["Customer reports of wrong facts", 4, "a month"] },
+  bills: { test: ["Overcharges found in one old quarter", 25, "$K"], guard: ["Disputes the carrier wins", 3, "a month"] },
+  carrier: { test: ["Drop in average cost per shipment", 4, "%"], guard: ["Late deliveries", 60, "a month"] },
+  rises: { test: ["Rises you could have refused", 10, "found"], guard: ["Fair price rises refused by mistake", 1, "a month"] }
+};
+const STOPPED = { test: ["People who don’t ask for it back", 9, "of 10"], guard: ["Problems caused by stopping", 0, "a month"], first: ["Tell everyone who receives it", "Stop for 30 days", "Write down who asks for it, and why"] };
+const USE = 80;   // share of the work that should go the new way by the end of the test
+
+// The AI ROI score. Benefits are cut and costs raised until there is evidence.
+const SCORE = { years: 3, discount: .1, checked: .8, guess: .7, cost: 1.1, top: 999 };
+const BAND = [[0, "Loses money"], [100, "Thin"], [150, "Good"], [250, "Strong"]];
 
 // All arithmetic lives here. Pure functions: same inputs, same outputs.
 function profitAfterTax(b) { return (b.revenue - b.goods - b.overhead) * (1 - TAX); }
@@ -541,26 +624,119 @@ function schedule(plan, procs, b) {
     free[lane] = test; spent += cost;                       // the team moves on once the test starts
     items.push({ id, e, opt, lane, start, test, live, base });
   });
-  const res = plan.results || {}, line = [0]; let cum = 0;
+  const got = id => (plan.factor || {})[id] === undefined ? 1 : plan.factor[id], line = [0]; let cum = 0;   // measured share of the expected saving
   for (let w = 0; w < 78; w++) {
     items.forEach(it => {
       if (it.base && w >= it.base.start && w < it.base.start + it.base.weeks) cum -= it.base.cost / it.base.weeks;
       if (w >= it.start && w < it.test) cum -= it.e.setup / (it.test - it.start);
-      const f = res[it.id] === "miss" ? .35 : 1;
-      if (w >= it.live) cum += it.e.net * f / 52 * Math.min(1, (w - it.live + 1) / 6);   // six weeks to reach full use
+      if (w >= it.live) cum += it.e.net * got(it.id) / 52 * Math.min(1, (w - it.live + 1) / 6);   // six weeks to reach full use
     });
     line.push(cum);
   }
   const low = Math.min(...line), lowAt = line.indexOf(low); let back = -1;
   for (let w = lowAt; w < line.length; w++) if (line[w] >= 0 && low < 0) { back = w; break; }
-  const net = items.reduce((a, it) => a + it.e.net * (res[it.id] === "miss" ? .35 : 1), 0), cash = items.reduce((a, it) => a + it.e.cash * (res[it.id] === "miss" ? .35 : 1), 0);
+  const net = items.reduce((a, it) => a + it.e.net * got(it.id), 0), cash = items.reduce((a, it) => a + it.e.cash * got(it.id), 0);
   const roic0 = profitAfterTax(b) / capital(b), roic1 = (profitAfterTax(b) + net * (1 - TAX)) / (capital(b) - cash);
   return { items, off, spent, line, low, lowAt, back, net, cash, roic0, roic1, hours: items.reduce((a, it) => a + it.e.hoursFreed, 0) };
 }
 
+// Minutes each when the work goes the new way. The plan's average also counts people who don't use it.
+function newWay(e, use = 1) { return Math.round((e.min - (e.min - e.minAfter) / (use || 1)) * 10) / 10; }
+
+// Compare measured results with the pass marks. Every mark must be met.
+function outcome(e, marks, got, use = 1) {
+  const need = e.kind === "drop" ? ["test", "guard"] : ["time", "use", "test", "guard"], has = need.filter(k => got && got[k] !== undefined);
+  const ok = k => k === "time" || k === "guard" ? got[k] <= marks[k] : got[k] >= marks[k], failed = has.filter(k => !ok(k));
+  if (has.length < need.length) return { state: has.length ? "waiting" : "none", left: need.length - has.length, failed };
+  if (failed.length) return { state: "miss", failed, factor: .35 };
+  const target = newWay(e, use), ratio = e.kind === "drop" || e.min <= target ? 1 : Math.min(1.5, (e.min - got.time) / (e.min - target));
+  return { state: "pass", failed, factor: e.kind === "drop" ? 1 : ratio * Math.min(100, got.use) / 100 / (use || 1) };
+}
+
+// Money in and money back over three years, in today's money. trust(id) = { back, cost }.
+function threeYears(items, factor, trust) {
+  let paid = 0, back = 0, alone = 0;
+  for (let w = 0; w < SCORE.years * 52; w++) {
+    const d = Math.pow(1 + SCORE.discount, -w / 52);
+    items.forEach(it => {
+      const t = trust(it.id), f = factor[it.id] === undefined ? 1 : factor[it.id];
+      if (it.base && w >= it.base.start && w < it.base.start + it.base.weeks) paid += it.base.cost / it.base.weeks * t.cost * d;
+      if (w >= it.start && w < it.test) paid += it.e.setup / (it.test - it.start) * t.cost * d;
+      if (w >= it.live) { paid += it.e.run / 52 * t.cost * d; back += (it.e.labourSaved + it.e.leakSaved) * f * t.back / 52 * Math.min(1, (w - it.live + 1) / 6) * d; }
+      alone += it.e.today / 52 * d;
+    });
+  }
+  return { paid, back, alone };
+}
+// 100 means the money comes back and nothing more. ok = the plan as it stands, bads = the plan with each unanswered risk happening on its own.
+function roiScore(ok, bads, state, sure) {
+  const S = SCORE, sum = (r, trust) => threeYears(r.items, r.factor, trust), half = (a, all) => all.reduce((m, b) => ({ ...m, paid: m.paid + (b.paid - a.paid) / 2, back: Math.max(0, m.back - (a.back - b.back) / 2) }), a);
+  const num = m => m.paid > 0 ? Math.min(S.top, Math.round(m.back / m.paid * 100)) : 0, passed = id => state[id] === "pass";
+  const full = () => ({ back: 1, cost: 1 }), tested = id => passed(id) || state[id] === "miss" ? { back: 1, cost: passed(id) ? 1 : S.cost } : { back: S.checked, cost: S.cost };
+  const careful = id => { const t = tested(id); return t.back < 1 && !sure[id] ? { back: S.guess, cost: S.cost } : t; };
+  const last = half(sum(ok, careful), bads.map(b => sum(b, careful)));
+  const steps = [num(sum(ok, full)), num(sum(ok, tested)), num(sum(ok, careful)), num(last)];
+  return { score: steps[3], steps, paid: last.paid, back: last.back, gain: last.back - last.paid, alone: last.alone, proven: ok.items.filter(i => passed(i.id)).length, of: ok.items.length };
+}
+
+/* ---------- the start kit: files a team can use on day one ---------- */
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const amount = (v, u) => u === "$K" ? `$${v}K` : u === "%" ? `${v}%` : `${v} ${u}`;
+const isDrop = it => it.e.kind === "drop";
+const own = id => S.owner[id] || PROC[id].ask[0];
+const firstOf = it => (it.base ? [BASE[it.base.id].label] : []).concat(isDrop(it) && it.id !== "pack" ? STOPPED.first : PROC[it.id].first);
+const measureOf = it => isDrop(it) && it.id !== "pack" ? STOPPED : MEASURE[it.id];
+const useOf = id => ((S.plan.mods || {}).use || {})[id] || 1;
+const marksOf = it => ({ time: newWay(it.e, useOf(it.id)), use: USE, test: measureOf(it).test[1], guard: measureOf(it).guard[1], ...(S.marks[it.id] || {}) });
+function measures(it) {   // the success measures for one move, ready to show or export
+  const M = measureOf(it), m = marksOf(it), one = [];
+  if (!isDrop(it)) one.push({ k: "time", name: "Minutes each", now: `${+it.e.min.toFixed(1)}`, mark: m.time, unit: "minutes", sign: "or less", from: "Time 20 of them, before and during the test" },
+    { k: "use", name: "Share done the new way", now: "0%", mark: m.use, unit: "%", sign: "or more", from: "The tool’s own log" });
+  one.push({ k: "test", name: M.test[0], now: "New", mark: m.test, unit: M.test[2], sign: "or more", from: `Counted by ${own(it.id).split(",")[0]}` },
+    { k: "guard", name: M.guard[0], now: amount(M.guard[1], M.guard[2]), mark: m.guard, unit: M.guard[2], sign: "or fewer", from: "The records you already keep. This one must not get worse" });
+  return one;
+}
+const mdTable = (head, rows) => [head, head.map(() => "---"), ...rows].map(r => `| ${r.join(" | ")} |`).join("\n");
+const steps2 = it => PROC[it.id].steps.map((s, i) => ({ name: s[0], ai: !!it.e.byAI[i] }));
+
+const BUILDFILE = {
+  drop: it => ["stop-notice.md", `# We’re stopping the ${low(label(it.id))}\n\nFrom next Monday we’ll stop doing this for 30 days.\n\n**Why:** ${PROC[it.id].why[0] || "It costs more than it’s worth."}\n\n**If you need it:** tell ${own(it.id)} what you used it for. We’ll bring back only what people ask for.\n\n**What we’ll check after 30 days**\n\n${measures(it).map(m => `- ${m.name}: ${amount(m.mark, m.unit)} ${m.sign}`).join("\n")}\n`],
+  rules: it => ["rules.md", `# Rules: ${label(it.id)}\n\nPlain software does this. No AI is involved.\n\n## What it does\n\n${steps2(it).map((s, i) => `${i + 1}. ${s.name}: ${s.ai ? "automatic" : "a person"}`).join("\n")}\n\n## Rules to agree before building\n\n${mdTable(["If", "Then", "Agreed by"], [["", "", own(it.id)], ["", "", own(it.id)], ["No rule fits", "Send it to a person", own(it.id)]])}\n\n## Check it\n\nRun last month’s work through the rules. Compare the results with what people decided, and explain every difference.\n`],
+  skill: it => ["SKILL.md", `---\nname: ${slug(label(it.id))}\ndescription: ${label(it.id)} the way the ${PROC[it.id].role} does it. Use when someone asks for help with ${low(label(it.id))}.\n---\n\n# ${label(it.id)}\n\n## Steps\n\n${steps2(it).map((s, i) => `${i + 1}. ${s.name}.${s.ai ? "" : " A person does this. Stop and hand over."}`).join("\n")}\n\n## Rules\n\n- Use only the facts you are given. If one is missing, ask for it.\n- ${pr(it.id).catches ? "Mark anything you’re unsure about so a person can check it." : "Show the result to a person and wait for approval."}\n- Never invent a name, number or date.\n\n## Good examples\n\nAdd five real ones from your best person.\n\n## Bad examples\n\nAdd two, and say what is wrong with each.\n`],
+  rag: it => ["sources-and-questions.md", `# Look-up assistant: ${label(it.id)}\n\n## Records it can read\n\n${mdTable(["Source", "Owner", "How often it changes", "Loaded"], [["", "", "", "No"], ["", "", "", "No"]])}\n\n## How it answers\n\n- Show the source beside every answer.\n- If the records don’t say, reply “I can’t find this” and name who to ask.\n- ${pr(it.id).catches ? "A person checks a sample each week." : "A person approves every answer."}\n\n## Test questions\n\nWrite 50 real questions with their right answers before loading anything. Include five that the records can’t answer.\n\n${mdTable(["Question", "Right answer", "Source"], [["", "", ""]])}\n`],
+  workflow: it => ["workflow.md", `# Workflow: ${label(it.id)}\n\n${mdTable(["Step", "Who does it", "What to log"], steps2(it).map((s, i) => [`${i + 1}. ${s.name}`, s.ai ? "AI" : "A person", s.ai ? "Input, output and how sure it was" : "Decision and reason"]))}\n\n## Stop and ask a person when\n\n- something the step needs is missing\n- the AI isn’t sure\n- the case doesn’t match anything in the examples${pr(it.id).catches ? "" : "\n- a result is ready to go out, because every one needs approval"}\n\n## Before the test\n\nRun 50 past cases through it. Compare every result with what people did.\n`],
+  agent: it => ["agent-limits.md", `# Agent limits: ${label(it.id)}\n\n**Goal:** ${label(it.id)}. Done when a person can approve the result without redoing the work.\n\n## It can open\n\n- The records needed to ${low(PROC[it.id].steps[1][0])}, read only\n\n## It can change\n\n- Nothing, until the test has passed\n\n## It must ask first\n\n- Before anything is sent, paid, credited or deleted\n- When two records disagree\n\n## It must stop\n\n- After 20 actions on one case\n- When the same action fails twice\n\n## Log\n\nEvery action, what it read, and why it chose the next step.\n\n## Before the test\n\nRun 30 past cases. A person marks each one right or wrong, and says where it went off track.\n`]
+};
+const vendorBrief = it => ["vendor-brief.md", `# What we need: ${label(it.id)}\n\nAbout ${vol(it.e.vol)} ${PROC[it.id].unit} a month. Today each takes ${mins(it.e.min)}.\n\n## It has to\n\n${steps2(it).filter(s => s.ai).map(s => `- ${s.name}`).join("\n")}\n\n## We’ll buy if the test shows\n\n${measures(it).map(m => `- ${m.name}: ${amount(m.mark, m.unit)} ${m.sign}`).join("\n")}\n\n## Ask every vendor\n\n1. What does it cost at our volume, and at twice our volume?\n2. How do we get our data and instructions out if we leave?\n3. Is our data used to train anything?\n4. Which customer like us can we call?\n5. Will you run the test above before we sign?\n`];
+
+function tasks(it) {
+  const n = firstOf(it), t0 = it.base ? it.base.start : it.start, wk = i => t0 + Math.max(1, Math.round((i + 1) * 4 / n.length)), M = measures(it), who = own(it.id);
+  const T = n.map((x, i) => [x, `First 30 days, step ${i + 1} of ${n.length}.`, wk(i)]);
+  if (!isDrop(it)) T.push(["Measure today’s numbers", M.filter(m => m.k !== "use" && m.k !== "test").map(m => `${m.name}: we think ${m.now}.`).join(" ") + " Write down the real figure before anything changes.", t0 + 1], [`${SETUP[it.e.kind]}`, `Use ${buildFile(it)[0]} from the start kit.`, Math.round(it.test)]);
+  T.push([`Run the test and decide`, `It passes only if all of these are true. ${M.map(m => `${m.name}: ${amount(m.mark, m.unit)} ${m.sign}.`).join(" ")} If it misses: ${low(PROC[it.id].miss)}.`, Math.round(it.live)]);
+  return T.sort((a, b) => a[2] - b[2]).map(([s, d, w]) => ({ s, d, w, who }));
+}
+const buildFile = it => it.opt === "buy" && !isDrop(it) ? vendorBrief(it) : BUILDFILE[it.e.kind](it);
+const q = v => `"${String(v).replace(/"/g, '""')}"`;
+const csv = rows => rows.map(r => r.map(q).join(",")).join("\r\n") + "\r\n";
+const taskCsv = items => csv([["Summary", "Description", "Owner", "Due week", "Move"], ...items.flatMap(it => tasks(it).map(t => [t.s, t.d, t.who, t.w, label(it.id)]))]);
+const scoreCsv = it => csv([["Measure", "Today", "Pass mark", "Where it comes from", "Week 1", "Week 2", "Week 3", "Week 4"], ...measures(it).map(m => [m.name, m.now, `${amount(m.mark, m.unit)} ${m.sign}`, m.from, "", "", "", ""])]);
+const brief = it => ["brief.md", `# ${moveName(it.id)}\n\n**Owner:** ${own(it.id)}\n**Starts:** week ${(it.base ? it.base.start : it.start) + 1}\n**Test ends:** week ${Math.round(it.live)}\n**Costs today:** ${usd(it.e.today)} a year\n**Should save:** ${usd(it.e.net)} a year\n\n## First 30 days\n\n${firstOf(it).map((x, i) => `${i + 1}. ${x}`).join("\n")}\n\n## What success looks like\n\n${mdTable(["Measure", "Today", "Pass mark", "Where it comes from"], measures(it).map(m => [m.name, m.now, `${amount(m.mark, m.unit)} ${m.sign}`, m.from]))}\n\nIt passes only if every mark is met.\n\n**If it passes:** ${isDrop(it) ? "leave it switched off" : "switch it on for everyone"}.\n**If it misses:** ${low(PROC[it.id].miss)}.\n`];
+const kitFiles = it => [brief(it), buildFile(it), ["tasks.csv", taskCsv([it])], ["weekly-numbers.csv", scoreCsv(it)]];
+
+/* a plain zip, no compression */
+function zip(files) {
+  const T = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; }), crc = b => { let c = ~0; for (const x of b) c = T[(c ^ x) & 255] ^ c >>> 8; return ~c >>> 0; };
+  const le = (n, s) => Array.from({ length: s }, (_, i) => n >>> 8 * i & 255), enc = new TextEncoder(), out = [], dir = []; let at = 0, size = 0;
+  files.forEach(([name, text]) => { const n = enc.encode(name), d = enc.encode(text), h = [...le(20, 2), ...le(0x800, 2), ...le(0, 2), ...le(0, 2), ...le(0x21, 2), ...le(crc(d), 4), ...le(d.length, 4), ...le(d.length, 4), ...le(n.length, 2), ...le(0, 2)];
+    const a = new Uint8Array([...le(0x04034b50, 4), ...h]), c = new Uint8Array([...le(0x02014b50, 4), ...le(20, 2), ...h, ...le(0, 2), ...le(0, 2), ...le(0, 2), ...le(0, 4), ...le(at, 4)]); out.push(a, n, d); dir.push(c, n); at += a.length + n.length + d.length; size += c.length + n.length; });
+  return new Blob([...out, ...dir, new Uint8Array([...le(0x06054b50, 4), ...le(0, 4), ...le(files.length, 2), ...le(files.length, 2), ...le(size, 4), ...le(at, 4), ...le(0, 2)])], { type: "application/zip" });
+}
+function give(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const low = t => t.charAt(0).toLowerCase() + t.slice(1);
+const low = t => /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const int = n => Math.round(n).toLocaleString("en-US");
 function usd(n) {
@@ -589,9 +765,9 @@ const LIMBS = ["cust", "deliv", "over", "cash"];
 const label = id => (BRANCH[id] || STOP[id] || PROC[id]).label;
 const trail = id => { const t = []; while (PARENT[id] && PARENT[id] !== "root") { id = PARENT[id]; t.unshift(label(id)); } return t; };
 
-const fresh = () => ({ stage: "start", input: null, b: { ...SAMPLE }, source: null, goal: null, open: {}, ans: {}, proc: {}, hand: [], left: [], seen: {}, active: null, waiting: [], plan: null, sel: null, duel: null, owner: {}, max: 0 });
+const fresh = () => ({ stage: "start", input: null, b: { ...SAMPLE }, source: null, goal: null, open: {}, ans: {}, proc: {}, hand: [], left: [], seen: {}, active: null, waiting: [], plan: null, sel: null, duel: null, owner: {}, marks: {}, max: 0 });
 let S = fresh(), toastTimer = null;
-const KEY = "navigator-session-2";
+const KEY = "navigator-session-3";
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.stage) S = o; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -721,6 +897,7 @@ function procPanel(id) {
       <p class="lab">After<\/p><div class="chain after">${e.after.map((m, i) => `<span class="${e.byAI[i] ? "ai" : ""}" style="width:${m / e.min * 100}%;padding:0;${m < .001 ? "display:none" : ""}"><\/span>`).join("")}<em>${e.minAfter < .05 ? "Nothing to do" : mins(e.minAfter)}<\/em><\/div>${people}<\/div>
       <div><p class="big num">Today ${usd(e.today)} a year<br>${v.kind === "drop" ? "Afterwards" : "With it"} ${usd(Math.max(0, e.withAI))} a year<\/p><p style="margin-top:6px">${e.run ? `Running it costs ${usd(e.run)} a year, already counted. ` : ""}${verdictLine}${cash}<\/p>
       <p style="margin-top:8px">${p.wait[0]}. ${yes && !noAI ? `Afterwards: ${low(p.wait[1])}.` : ""}<\/p>
+      ${(n => n === null ? "" : `<p class="alone"><b class="num">${n}<\/b> ${n < 100 && e.worth ? `AI ROI score for this move alone. On cautious numbers it falls just short.${st.sure ? "" : " Checking the volume would lift it."}${p.needs ? " So would sharing its groundwork with another move." : ""}` : n < 100 ? "AI ROI score for this move alone. Under 100, you don’t get your money back in three years." : `AI ROI score for this move alone. ${n >= SCORE.top ? "It costs almost nothing." : `Each $1 brings back $${(n / 100).toFixed(2)}.`}`}<\/p>`)(alone(id))}
       <div class="row">${e.worth ? (took ? btn("take:" + id, "Keep this move", "main") : btn("take:" + id, take, "main")) + btn("leave:" + id, "Leave it alone") : btn("leave:" + id, "Leave it alone", "main") + (yes ? btn("take:" + id, "Take it anyway") : "")}<\/div>
       <details><summary>Where these numbers come from<\/summary><p>${vol(e.vol)} ${p.unit} × 12 months × ${+e.min.toFixed(1)} minutes × $${Math.round(e.rate)} an hour = ${usd(e.labour)}${p.leak ? `, plus ${usd(e.leak)} of ${low(p.leak[0])}` : ""}. ${st.sure ? "You or a colleague confirmed the volume." : "The volume is an estimate."} ${v.kind === "drop" ? "" : `We assume this kind of AI removes ${Math.round(p.fit[v.kind] * 100)}% of the minutes in the steps it helps with${!st.catches && v.kind !== "rules" ? ", less 30% for the time people spend approving" : ""}.`} People’s time only becomes money if you use the hours. The plan tests that later.<\/p><\/details><\/div><\/div>`;
   }
@@ -746,18 +923,46 @@ function guide() {
   }
   if (S.stage === "plan") { const r = sched(); return r.items.length ? `${r.items.length === S.plan.order.length ? (r.items.length === 1 ? "Your move fits." : `All ${low(count(r.items.length))} of your moves fit.`) : `${count(r.items.length)} of your ${low(count(S.plan.order.length))} moves fit${r.items.length === 1 ? "s" : ""}.`} ${r.back > 0 ? `You’re out ${usd(-r.low)} at the deepest point and back above zero in month ${mon(r.back)}.` : `You’re out ${usd(-r.low)} at the deepest point.`}` : "None of your moves fit this budget and mood. Loosen one of them."; }
   if (S.stage === "duel") return S.duel.i < S.duel.rounds.length ? `Challenge ${S.duel.i + 1} of ${S.duel.rounds.length}. How do you answer?` : `Your plan survived. ${afterDuel()}`;
-  if (S.stage === "steps") return Object.keys(S.plan.results || {}).length ? `On these results, the plan is worth ${usd(sched().net)} a year.` : "This is how each move happens. When a test ends, click what happened.";
+  if (S.stage === "steps") return "Give each move an owner, agree what success looks like, and hand over the start kit.";
+  if (S.stage === "kit") return `Everything ${own(S.kit.id).split(",")[0]} needs to start on ${low(label(S.kit.id))}.`;
+  if (S.stage === "results") { const R = roi(), n = R.proven, st = Object.values(states()), miss = st.filter(x => x.state === "miss").length; return n || miss ? `${n ? `${count(n)} of ${low(count(R.of))} moves proven.` : ""} ${miss ? `${count(miss)} missed.` : ""} The score is now ${R.score}.` : "When a test ends, type in what you measured. The score stops guessing and starts counting."; }
+  if (S.stage === "score") { const R = roi(); return R.score >= SCORE.top ? "Almost nothing to pay, and plenty back." : `Every $1 you put in brings back $${(R.score / 100).toFixed(2)} over three years.`; }
   return "One page for the board. Print it or save it as a PDF.";
 }
 const mon = w => Math.max(1, Math.ceil(w / 52 * 12));
-const TABS = [["map", "Dig"], ["plan", "Plan"], ["duel", "Challenge"], ["steps", "Steps"], ["page", "Board page"]];
+const TABS = [["map", "Dig"], ["plan", "Plan"], ["duel", "Challenge"], ["steps", "Put it to work"], ["results", "Results"], ["page", "Board page"]];
 
 /* ---------- plan ---------- */
-const sched = (mods) => schedule({ ...S.plan, mods: mods || S.plan.mods }, S.proc, S.b);
+const lay = (mods, factor) => schedule({ ...S.plan, mods: mods || S.plan.mods, factor }, S.proc, S.b);
+function states(r = lay()) { return Object.fromEntries(r.items.map(it => [it.id, outcome(it.e, marksOf(it), S.plan.results[it.id], useOf(it.id))])); }
+function sched(mods) {   // the plan, with measured results in place of guesses
+  const r = lay(mods); if (!Object.keys(S.plan.results).length) return { ...r, factor: {} };
+  const use = ((mods || S.plan.mods || {}).use) || {}, factor = {}, st = states();
+  r.items.forEach(it => { if (!st[it.id] || st[it.id].factor === undefined) return; const o = outcome(it.e, { ...marksOf(it), time: 1e9 }, S.plan.results[it.id], use[it.id] || 1); factor[it.id] = st[it.id].state === "miss" ? .35 : o.factor; });
+  return { ...lay(mods, factor), factor };
+}
+const using = (P, f) => { const old = S.plan; S.plan = P; try { return f(); } finally { S.plan = old; } };
+const blank = (order, more) => ({ budget: 400e3, teams: 2, risk: "balanced", order, option: {}, mods: {}, results: {}, ...more });
+function roi(P = S.plan || (S.hand.length ? blank(bestOrder()) : null)) {
+  if (!P || !P.order.length) return null;
+  const mine = P === S.plan;
+  return using(P, () => {
+    const r0 = lay({}); if (!r0.items.length) return null;
+    return using({ ...P, locked: P.locked || lockOf(r0) }, () => {
+      const D = mine && S.duel ? S.duel : { rounds: rounds(), pick: [] }, open = D.rounds.filter((x, i) => D.pick[i] === undefined || D.pick[i] === "x");
+      const st = states(), sure = Object.fromEntries(P.order.map(i => [i, !!pr(i).sure]));
+      const ok = sched(), out = roiScore(ok, open.map(x => sched(merge(S.plan.mods, x.hurt))), Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.state])), sure);
+      return { ...out, open: open.length, faced: D.pick.length > 0, items: ok.items, guess: ok.items.filter(i => !sure[i.id] && st[i.id].state !== "pass" && st[i.id].state !== "miss").map(i => i.id), untested: ok.items.filter(i => st[i.id].state === "none" || st[i.id].state === "waiting").length };
+    });
+  });
+}
+const lockOf = r => ({ ids: r.items.map(i => i.id), off: Object.fromEntries(r.off.map(o => [o.id, { why: o.why, short: o.short }])) });
+const band = n => BAND.filter(b => n >= b[0]).pop()[1];
+const alone = id => { const R = roi(blank([id], { budget: 1e12, teams: 1, risk: "bold" })); return R && R.steps[2]; };   // risks belong to the whole plan, so one move is scored without them
+function bestOrder() { const g = S.goal, val = i => { const e = cost(i); return ((e.net + (g === "cash" ? e.cash * .12 : 0)) / Math.max(e.setup, 5e3)) * (1 + (PROC[i].goal[g] || 0) * .3); }; return S.hand.slice().sort((a, b) => val(b) - val(a)); }
 function makePlan() {
-  const g = S.goal, val = i => { const e = cost(i); return ((e.net + (g === "cash" ? e.cash * .12 : 0)) / Math.max(e.setup, 5e3)) * (1 + (PROC[i].goal[g] || 0) * .3); };
-  const order = S.hand.slice().sort((a, b) => val(b) - val(a)), old = S.plan;
-  if (!old) S.plan = { budget: 400e3, teams: 2, risk: "balanced", order, option: {}, mods: {}, results: {} };
+  const order = bestOrder(), old = S.plan;
+  if (!old) S.plan = blank(order);
   else { old.order = old.order.filter(i => S.hand.includes(i)).concat(order.filter(i => !old.order.includes(i))); Object.keys(old.results).forEach(i => { if (!S.hand.includes(i)) delete old.results[i]; }); }
   S.sel = S.plan.order.includes(S.sel) ? S.sel : S.plan.order[0];
 }
@@ -813,34 +1018,67 @@ const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = typeof b
 const when = r => r.back > 0 ? `back above zero in month ${mon(r.back)}` : "still not paid back after 18 months";
 function duelSheet() {
   const D = S.duel, r = sched(), R = D.rounds[D.i];
-  if (!R) return `<div class="wrap">${routeMap(r)}<h2 class="sec">How you answered<\/h2><div class="jobs" style="gap:14px;margin-top:10px">${D.rounds.map((x, i) => `<div class="box" style="max-width:900px;${D.pick[i] === "x" ? "border-color:var(--foe)" : ""}">${x.say}<small>${D.pick[i] === "x" ? "You accepted the risk. " + cap(D.hurt[i]) + "." : x.a[D.pick[i]][0] + "."}<\/small><\/div>`).join("")}<\/div>${r.spent > S.plan.budget ? `<p style="margin-top:14px">Your answers take spending to ${usd(r.spent)}, which is ${usd(r.spent - S.plan.budget)} over budget. Raise the budget or change the plan.<\/p>` : ""}<div class="row">${btn("steps", "Write the steps", "main")}${btn("tab:plan", "Change the plan")}${btn("duel", "Challenge it again")}<\/div><\/div>`;
+  if (!R) return `<div class="wrap">${routeMap(r)}<h2 class="sec">How you answered<\/h2><div class="jobs" style="gap:14px;margin-top:10px">${D.rounds.map((x, i) => `<div class="box" style="max-width:900px;${D.pick[i] === "x" ? "border-color:var(--foe)" : ""}">${x.say}<small>${D.pick[i] === "x" ? "You accepted the risk. " + cap(D.hurt[i]) + "." : x.a[D.pick[i]][0] + "."}<\/small><\/div>`).join("")}<\/div>${r.spent > S.plan.budget ? `<p style="margin-top:14px">Your answers take spending to ${usd(r.spent)}, which is ${usd(r.spent - S.plan.budget)} over budget. Raise the budget or change the plan.<\/p>` : ""}<div class="row">${btn("steps", "Put it to work", "main")}${btn("tab:plan", "Change the plan")}${btn("duel", "Challenge it again")}<\/div><\/div>`;
   const bad = sched(merge(S.plan.mods, R.hurt));
-  return `<div class="wrap">${routeMap(r, bad)}<div class="foe"><h2 tabindex="-1">${R.say}<\/h2><p>${R.more} ${bad.back > 0 ? `You’d be back above zero in month ${mon(bad.back)}` : "You still wouldn’t be paid back after 18 months"}, and the plan would be worth ${usd(bad.net)} a year instead of ${usd(r.net)}.<\/p><div class="fork">${R.a.map((a, i) => { const x = sched(merge(S.plan.mods, a[2])); return `<button data-act="reply:${i}"><h3>${a[0]}<\/h3><p>${a[1]}<\/p><p class="num">Worth ${usd(x.net)} a year, ${when(x)}.<\/p><\/button>`; }).join("")}<button data-act="reply:x"><h3>Accept the risk<\/h3><p>Change nothing. It goes on the board page as a risk you took with open eyes.<\/p><p class="num">Worth ${usd(r.net)} a year if it doesn’t happen.<\/p><\/button><\/div><\/div><\/div>`;
+  return `<div class="wrap">${routeMap(r, bad)}<div class="foe"><h2 tabindex="-1">${R.say}<\/h2><p>${R.more} ${bad.back > 0 ? `You’d be back above zero in month ${mon(bad.back)}` : "You still wouldn’t be paid back after 18 months"}, and the plan would be worth ${usd(bad.net)} a year instead of ${usd(r.net)}.<\/p><div class="fork">${R.a.map((a, i) => { const x = sched(merge(S.plan.mods, a[2])); return `<button data-act="reply:${i}"><h3>${a[0]}<\/h3><p>${a[1]}<\/p><p class="num">Worth ${usd(x.net)} a year, ${when(x)}. <b>Score ${scoreIf(i)}.<\/b><\/p><\/button>`; }).join("")}<button data-act="reply:x"><h3>Accept the risk<\/h3><p>Change nothing. It goes on the board page as a risk you took with open eyes.<\/p><p class="num">Worth ${usd(r.net)} a year if it doesn’t happen. <b>Score ${roi().score}.<\/b><\/p><\/button><\/div><\/div><\/div>`;
 }
+const scoreIf = i => { const P = S.plan, D = S.duel, mods = P.mods; P.mods = merge(mods, D.rounds[D.i].a[i][2]); D.pick.push(i); try { return roi().score; } finally { D.pick.pop(); P.mods = mods; } };
 const afterDuel = () => { const n = S.duel.pick.filter(x => x === "x").length, r = sched(); return `It’s worth ${usd(r.net)} a year, ${when(r)}.${n ? ` You accepted ${n === 1 ? "one risk" : low(count(n)) + " risks"}.` : ""}`; };
 
 /* ---------- steps and board page ---------- */
 const SETUP = { drop: "Switch it off", rules: "Set the rules and connect them to your systems", skill: "Write the method as a skill: clear instructions, five good examples, two bad ones", rag: "Index the records, and show the source beside every answer", workflow: "Join the steps together, and log every hand-off", agent: "Set the harness: what it can open, what it can change, when it must stop and ask" };
 const PEOPLE = [...new Set(Object.values(PROC).map(p => p.ask[0]))];
+const rolling = (it, r) => { const un = r.items.filter(x => x !== it && PROC[x.id].needs && PROC[x.id].needs === (it.base || {}).id); return `${isDrop(it) ? "Leave it switched off." : "Switch it on for everyone."}${un.length ? ` The groundwork is ready for ${list(un.map(u => low(label(u.id))))}.` : ""}`; };
+const unitBox = (attr, m, v, l, dis) => `<span class="nb">${m.unit === "$K" ? "$" : ""}<input ${attr} value="${v}" aria-label="${l}" inputmode="decimal" ${dis ? "disabled" : ""}>${m.unit === "$K" ? "K" : m.unit === "%" ? "%" : " " + m.unit}<\/span>`;
 function stepsSheet() {
-  const r = sched(), res = S.plan.results;
-  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const p = PROC[it.id], own = S.owner[it.id] || p.ask[0], K = it.e.kind, t = it.live - it.test, un = r.items.filter(x => x !== it && PROC[x.id].needs && PROC[x.id].needs === (it.base || {}).id);
-    return `<div class="job"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>Starts in month ${mon(it.base ? it.base.start + 1 : it.start + 1)}<\/small><label><small>Owner<\/small><select data-own="${it.id}">${PEOPLE.map(x => `<option ${x === own ? "selected" : ""}>${x}<\/option>`).join("")}<\/select><\/label><\/div><\/div>
-    <div><div class="box">First 30 days<ol>${(it.base ? [BASE[it.base.id].label] : []).concat(p.first).map(x => `<li>${x}<\/li>`).join("")}<\/ol><\/div><\/div>
-    <div><div class="box">Set up, ${it.e.weeks} ${it.e.weeks === 1 ? "week" : "weeks"}<p>${SETUP[K]}.${!pr(it.id).catches && ["agent", "workflow", "rag", "skill"].includes(K) ? " A person approves each one." : ""}<\/p><small class="num">${usd(it.e.setup)}<\/small><\/div><\/div>
-    <div><div class="box">Test, ${Math.round(t)} weeks<p>${p.test}.<\/p><\/div><\/div>
-    <div class="ends"><button class="box" data-act="res:${it.id}:pass" aria-pressed="${res[it.id] === "pass"}">It passed<p>${K === "drop" ? "Leave it switched off." : "Switch it on for everyone."}${un.length ? ` The groundwork is ready for ${list(un.map(u => low(label(u.id))))}.` : ""}<\/p><\/button><button class="box miss" data-act="res:${it.id}:miss" aria-pressed="${res[it.id] === "miss"}">It missed<p>${p.miss}.<\/p><\/button><\/div><\/div>`; }).join("")}<\/div><div class="row" style="margin-top:30px">${btn("page", "Write the board page", "main")}<\/div><\/div>`;
+  const r = sched();
+  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const o = own(it.id), K = it.e.kind, set = S.plan.results[it.id] && Object.keys(S.plan.results[it.id]).length;
+    return `<div class="job"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>Starts in month ${mon(it.base ? it.base.start + 1 : it.start + 1)}<\/small><label><small>Owner<\/small><select data-own="${it.id}">${PEOPLE.map(x => `<option ${x === o ? "selected" : ""}>${x}<\/option>`).join("")}<\/select><\/label><\/div><\/div>
+    <div><div class="box">First 30 days<ol>${firstOf(it).map(x => `<li>${x}<\/li>`).join("")}<\/ol>${isDrop(it) ? "" : `<p class="then">Then ${low(SETUP[K])}. Ready by week ${Math.round(it.test)}.<\/p>`}${btn("kit:" + it.id + ":0", "Open the start kit", "main small")}<\/div><\/div>
+    <div><div class="box">What success looks like<table class="marks"><thead><tr><th>Measure<\/th><th>Today<\/th><th>Pass mark<\/th><\/tr><\/thead><tbody>${measures(it).map(m => `<tr><td>${m.name}<small>${m.from}.<\/small><\/td><td class="num">${m.now}<\/td><td>${unitBox(`data-mark="${it.id}:${m.k}"`, m, m.mark, `Pass mark for ${low(m.name)}, ${m.sign}`, set)}<small>${m.sign}<\/small><\/td><\/tr>`).join("")}<\/tbody><\/table>${set ? `<p class="soft">Marks are fixed now that results are in.<\/p>` : ""}<\/div><\/div>
+    <div class="ends"><div class="box">All four met by week ${Math.round(it.live)}`.replace("All four", isDrop(it) ? "Both" : "All four") + `<p>${rolling(it, r)}<\/p><\/div><div class="box">Any one missed<p>${PROC[it.id].miss}.<\/p><\/div><\/div><\/div>`; }).join("")}<\/div>
+  <div class="row" style="margin-top:30px">${btn("zipall", "Download every start kit", "main")}${btn("csvall", "Download all tasks for your tracker")}${btn("results", "Enter results")}${btn("page", "Write the board page")}<\/div>
+  <p class="soft" style="margin-top:12px">In the real app, tasks go straight into Jira, Asana or whatever the team already uses.<\/p><\/div>`;
+}
+function kitSheet() {
+  const it = sched().items.find(i => i.id === S.kit.id), files = kitFiles(it), [name, text] = files[S.kit.f], why = ["What to do, who owns it and how it’s judged", isDrop(it) ? "Ready to send" : it.opt === "buy" ? "Send this to vendors" : { rules: "Hand this to whoever builds it", skill: "Load this into your AI assistant, then add examples", rag: "Fill this in before loading anything", workflow: "Hand this to whoever builds it", agent: "The limits the agent runs inside" }[it.e.kind], "Import this into your task tracker", "Fill in once a week during the test"];
+  return `<div class="wrap"><div class="kit"><nav aria-label="Files in the start kit">${files.map((f, i) => `<button class="box" data-act="kit:${it.id}:${i}" aria-current="${i === S.kit.f}">${f[0]}<small>${why[i]}<\/small><\/button>`).join("")}${btn("zip:" + it.id, "Download all four", "main")}${btn("tab:steps", "Back")}<\/nav><div><div class="row" style="margin:0 0 10px">${btn("copy", "Copy", "small")}${btn("save", `Download ${name}`, "small")}<\/div><pre tabindex="0" aria-label="${name}">${esc(text)}<\/pre><\/div><\/div><\/div>`;
+}
+function resultsSheet() {
+  const r = sched(), st = states();
+  return `<div class="wrap"><div class="jobs">${r.items.map((it, n) => { const x = st[it.id], got = S.plan.results[it.id] || {}, M = measures(it), bad = x.failed.map(k => low(M.find(m => m.k === k).name));
+    const end = x.state === "pass" ? ["It passed", rolling(it, r) + (isDrop(it) ? "" : ` It’s delivering ${Math.round((r.factor[it.id] || 1) * 100)}% of the saving we planned.`)] : x.state === "miss" ? ["It missed", `Missed on ${list(bad)}. ${PROC[it.id].miss}.`] : x.state === "waiting" ? [`${count(x.left)} ${x.left === 1 ? "number" : "numbers"} to go`, bad.length ? `Already short on ${list(bad)}.` : "On track so far."] : ["Not tested yet", `The test ends in week ${Math.round(it.live)}.`];
+    return `<div class="job res3"><div class="on"><div class="box">${n + 1}. ${esc(moveName(it.id))}<small>${own(it.id)}<\/small><\/div><\/div>
+    <div><div class="box"><table class="marks"><thead><tr><th>Measure<\/th><th>Today<\/th><th>Pass mark<\/th><th>Measured<\/th><\/tr><\/thead><tbody>${M.map(m => `<tr class="${got[m.k] === undefined ? "" : x.failed.includes(m.k) ? "bad" : "good"}"><td>${m.name}<\/td><td class="num">${m.now}<\/td><td class="num">${amount(m.mark, m.unit)} <span class="soft">${m.sign}<\/span><\/td><td>${unitBox(`data-got="${it.id}:${m.k}"`, m, got[m.k] === undefined ? "" : got[m.k], `Measured: ${low(m.name)}`)}<\/td><\/tr>`).join("")}<\/tbody><\/table><div class="row" style="margin-top:12px">${btn(`try:${it.id}:1`, "Try a good test", "small")}${btn(`try:${it.id}:0`, "Try a bad one", "small")}${Object.keys(got).length ? btn(`try:${it.id}:x`, "Clear", "small") : ""}<\/div><\/div><\/div>
+    <div class="ends"><div class="box ${x.state}" role="status">${end[0]}<p>${end[1]}<\/p><\/div><\/div><\/div>`; }).join("")}<\/div><div class="row" style="margin-top:30px">${btn("page", "Write the board page", "main")}${btn("score", "See what changed in the score")}<\/div><\/div>`;
+}
+/* ---------- the score ---------- */
+const standing = R => !R.proven ? "Projected" : R.proven < R.of ? `${R.proven} of ${R.of} proven` : "Proven";
+function scoreSheet() {
+  const R = roi(), [a, b, c, d] = R.steps, max = Math.max(400, a), pos = n => `${Math.min(100, n / max * 100).toFixed(1)}%`;
+  const why = [
+    a - b > 0 && [`−${a - b}`, R.untested ? `${R.untested === R.of ? "Nothing has" : `${count(R.untested)} ${R.untested === 1 ? "move hasn’t" : "moves haven’t"}`} been tested`.replace("tested", "tested yet") : "A test was missed", "Until a test passes, we count 80% of the saving and add 10% to the cost.", S.max >= 3 ? btn("results", "Enter results", "small") : ""],
+    b - c > 0 && [`−${b - c}`, `${count(R.guess.length)} ${R.guess.length === 1 ? "volume is an estimate" : "volumes are estimates"}`, `Nobody has checked the numbers for ${list(R.guess.map(i => low(label(i))))}. We count 70% until someone does.`, btn("open:" + R.guess[0], `Check ${low(label(R.guess[0]))}`, "small")],
+    c - d > 0 && [`−${c - d}`, `${count(R.open)} ${R.open === 1 ? "risk has" : "risks have"} no answer`, R.faced ? `You accepted ${R.open === 1 ? "it" : "them"}, so we count half of what ${R.open === 1 ? "it" : "each"} would cost.` : "We count half of what each would cost until you face them.", btn("duel", R.faced ? "Challenge it again" : S.plan ? "Challenge this plan" : "Build the plan first", "small", S.plan ? "" : `data-swap="plan"`).replace(/data-act="duel"(.*)data-swap="plan"/, 'data-act="plan"$1')]
+  ].filter(Boolean);
+  return `<div class="wrap"><div class="scoreTop"><p class="huge num">${R.score}<\/p><div><h2 class="sec" style="margin-top:0">${band(R.score)}, ${low(standing(R))}<\/h2><p class="say">You put in ${usd(R.paid)} over three years and get back ${usd(R.back)}. That leaves <b>${usd(R.gain)}<\/b>, a ${Math.round(R.score - 100)}% return.<\/p><p style="margin-top:8px">Leave things alone, and this work costs ${usd(R.alone)} over the same three years. With the plan it costs ${usd(R.alone - R.gain)}.<\/p><\/div><\/div>
+  <div class="ruler" role="img" aria-label="${R.score} on a scale where 100 means you get your money back">${BAND.map(([n, t], i) => `<div class="${i ? "" : "loss"}" style="left:${pos(n)};width:calc(${pos(i < 3 ? BAND[i + 1][0] : max)} - ${pos(n)})"><span>${t}<\/span><b class="num">${n}<\/b><\/div>`).join("")}<i style="left:${pos(R.score)}"><b class="num">${R.score}<\/b><\/i><\/div>
+  <h2 class="sec">${why.length ? "What’s holding it down" : "Nothing is holding it down"}<\/h2>
+  <div class="drops"><div class="box on1"><b class="num">${a}<\/b> if everything goes to plan<\/div>${why.map(w => `<div class="box"><b class="num">${w[0]}<\/b><div>${w[1]}<p>${w[2]}<\/p><\/div>${w[3]}<\/div>`).join("")}<div class="box on1"><b class="num">${R.score}<\/b> your score today<\/div><\/div>
+  <details style="max-width:52em"><summary>How the score is worked out<\/summary><p>Money back over three years, divided by money put in, times 100. Both are in today’s money, using 10% a year. 100 means you get back exactly what you spent. Money in is groundwork, setup and running costs. Money back is time saved and losses avoided. Cash freed from stock or unpaid invoices is left out, because it isn’t profit. The top score is ${SCORE.top}.<\/p><\/details>
+  <div class="row">${btn("unscore", "Back", "main")}<\/div><\/div>`;
 }
 function pageSheet() {
-  const r = sched(), b = S.b, D = S.duel, risks = D ? D.rounds.map((x, i) => D.pick[i] === "x" ? [x, D.hurt[i]] : null).filter(Boolean) : [], guess = r.items.filter(i => !pr(i.id).sure), res = S.plan.results, done = Object.keys(res).filter(k => r.items.some(i => i.id === k));
+  const r = sched(), b = S.b, D = S.duel, risks = D ? D.rounds.map((x, i) => D.pick[i] === "x" ? [x, D.hurt[i]] : null).filter(Boolean) : [], guess = r.items.filter(i => !pr(i.id).sure), st = states(), done = r.items.filter(i => ["pass", "miss"].includes(st[i.id].state)), R = roi();
   const first = r.items[0], gate = first ? Math.min(...r.items.map(i => i.live)) : 0, atGate = first ? -Math.min(...r.line.slice(0, Math.round(gate) + 1)) : 0;
   return `<div class="wrap"><div class="memo"><p class="soft">${esc(b.name)}, for the board<\/p><h1>We should put ${usd(r.spent)} into ${low(count(r.items.length))} ${r.items.length === 1 ? "change" : "changes"} worth ${usd(r.net)} a year<\/h1>
+  <div class="memoScore"><b class="num">${R.score}<\/b><p>AI ROI score, ${low(standing(R))}. ${R.score >= SCORE.top ? "It costs almost nothing." : `Every $1 brings back $${(R.score / 100).toFixed(2)} over three years.`} ${R.proven < R.of ? "It already allows for what we haven’t tested, checked or answered." : ""}<\/p><\/div>
   <p>${r.back > 0 ? `The money is back by month ${mon(r.back)}.` : `The money is not back within 18 months.`} We are never out more than ${usd(-r.low)}, and ${usd(atGate)} of that is spent before the first test tells us whether this works.${r.cash > 1e5 ? ` It also frees about ${usd(r.cash)} of cash, once.` : ""} Return on capital goes from ${(r.roic0 * 100).toFixed(1)}% to ${(r.roic1 * 100).toFixed(1)}%.<\/p>
-  <h2>What we’ll do<\/h2><ol>${r.items.map(it => { const p = PROC[it.id], e = it.e; return `<li><b>${label(it.id)}.<\/b> ${e.kind === "drop" ? "We stop doing it." : `${KIND[e.kind].name}, ${{ buy: "bought from a vendor", config: "set up on systems we own", build: "built by us" }[it.opt]}.`} It costs ${usd(e.today)} a year today and ${e.withAI < 500 ? "nothing" : usd(e.withAI)} afterwards. ${esc((S.owner[it.id] || p.ask[0]).split(",")[0])} owns it. Test: ${low(p.test)}.${res[it.id] ? ` <b>${res[it.id] === "pass" ? "Passed." : "Missed. " + p.miss + "."}<\/b>` : ""} <span class="soft">Found under: ${trail(it.id).join(", ")}.<\/span><\/li>`; }).join("")}<\/ol>
+  <h2>What we’ll do<\/h2><ol>${r.items.map(it => { const p = PROC[it.id], e = it.e; return `<li><b>${label(it.id)}.<\/b> ${e.kind === "drop" ? "We stop doing it." : `${KIND[e.kind].name}, ${{ buy: "bought from a vendor", config: "set up on systems we own", build: "built by us" }[it.opt]}.`} It costs ${usd(e.today)} a year today and ${e.withAI < 500 ? "nothing" : usd(e.withAI)} afterwards. ${esc((S.owner[it.id] || p.ask[0]).split(",")[0])} owns it. ${(M => `Proof: ${low(M.find(m => m.k === "test").name)}, ${amount(marksOf(it).test, M.find(m => m.k === "test").unit)} or more, with ${low(M.find(m => m.k === "guard").name)} no worse than today.`)(measures(it))}${st[it.id].state === "pass" ? " <b>Passed.<\/b>" : st[it.id].state === "miss" ? ` <b>Missed. ${p.miss}.<\/b>` : ""} <span class="soft">Found under: ${trail(it.id).join(", ")}.<\/span><\/li>`; }).join("")}<\/ol>
   ${risks.length ? `<h2>Risks we’re accepting<\/h2><ul>${risks.map(([x, h]) => `<li>${x.say} ${cap(h)}.<\/li>`).join("")}<\/ul>` : ""}
   ${S.left.length || r.off.length ? `<h2>What we’re not doing<\/h2><ul>${S.left.map(i => `<li><b>${label(i)}.<\/b> We looked and left it alone${verdict(pr(i).ans).kind && !cost(i).worth ? ", because it doesn’t pay back" : ""}.<\/li>`).join("")}${r.off.map(o => `<li><b>${label(o.id)}.<\/b> ${o.why === "budget" ? "Worth doing, but not inside this budget." : o.why === "risk" ? "Riskier than we want this year." : "Doesn’t fit in the first year."}<\/li>`).join("")}<\/ul>` : ""}
   <h2>What we’re assuming<\/h2><p>${guess.length ? `The volumes for ${list(guess.map(i => low(label(i.id))))} are estimates and need checking.` : "Every volume has been confirmed by finance or by the team that does the work."} Hours saved only count once we use them. ${done.length ? "" : "No test has run yet."}<\/p>
-  <p class="soft">Sample company, sample figures.<\/p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the steps")}<\/div><\/div><\/div>`;
+  <p class="soft">Sample company, sample figures.<\/p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the moves")}<\/div><\/div><\/div>`;
 }
 
 /* ---------- drawing the board ---------- */
@@ -851,12 +1089,14 @@ function draw(refit = true) {
   const onBoard = ["start", "read", "goal", "map"].includes(S.stage);
   TIP = S.stage === "map" && !(S.active && (PROC[S.active] || (BRANCH[S.active] && !S.ans[S.active]))) ? nextUp() : null;
   $("#guide").innerHTML = guide();
-  $("#tabs").innerHTML = S.goal ? TABS.map(([k, t], i) => `<button data-act="tab:${k}" aria-current="${S.stage === k}" ${i <= S.max ? "" : "disabled"}>${t}<\/button>`).join("") + `<button data-act="reset">Start over<\/button>` : "";
+  $("#tabs").innerHTML = S.goal ? TABS.map(([k, t], i) => `<button data-act="tab:${k}" aria-current="${S.stage === k || (S.stage === "kit" && k === "steps")}" ${i <= S.max ? "" : "disabled"}>${t}<\/button>`).join("") + `<button data-act="reset">Start over<\/button>` : "";
+  const R = S.goal && S.stage !== "read" ? roi() : null, sc = $("#score"); sc.hidden = !R;
+  if (R) { const was = +sc.dataset.n || 0; sc.dataset.n = R.score; sc.innerHTML = `<b class="num">${R.score}<\/b><span><em>AI ROI score${was && was !== R.score ? `, ${R.score > was ? "up" : "down"} ${Math.abs(R.score - was)}` : ""}<\/em><small>${standing(R)}, ${usd(R.gain)} ${R.gain < 0 ? "loss" : "gain"}<\/small><\/span>`; sc.setAttribute("aria-current", S.stage === "score"); } else delete sc.dataset.n;
   $("#hand").hidden = !(S.stage === "map" && S.hand.length);
   $("#hand").innerHTML = S.hand.map(i => `<button class="card" data-act="open:${i}">${esc(moveName(i))}<small class="num">${usd(cost(i).net)} a year<\/small><\/button>`).join("") + btn("plan", `Build a plan with ${S.hand.length === 1 ? "this move" : "these moves"}`, "main");
   $("#view").hidden = !onBoard || S.stage === "start" || !!(S.stage === "map" && PROC[S.active]); $("#view").style.bottom = ($("#hand").hidden ? 18 : $("#hand").offsetHeight + 14) + "px";
   const sh = $("#sheet"); sh.hidden = onBoard; $("#board").inert = !onBoard; sh.style.top = $("#top").offsetHeight + "px";
-  if (!onBoard) { const y = sh.scrollTop; sh.innerHTML = { plan: planSheet, duel: duelSheet, steps: stepsSheet, page: pageSheet }[S.stage](); sh.scrollTop = refit === "top" ? 0 : y; save(); return; }
+  if (!onBoard) { const y = sh.scrollTop; sh.innerHTML = { plan: planSheet, duel: duelSheet, steps: stepsSheet, kit: kitSheet, results: resultsSheet, score: scoreSheet, page: pageSheet }[S.stage](); sh.scrollTop = refit === "top" ? 0 : y; save(); return; }
   const root = boardTree(), flat = [];
   const visit = (n, par) => { n.par = par; flat.push(n); (n.kids || []).forEach(k => visit(k, n)); };
   visit(root, null);
@@ -956,10 +1196,18 @@ const ACT = {
   teams: n => { S.plan.teams = +n; stale(); }, risk: k => { S.plan.risk = k; stale(); }, opt: (id, k) => { S.plan.option[id] = k; stale(); },
   mv: (id, d) => { const o = S.plan.order, i = o.indexOf(id), j = i + +d; if (o[j]) { [o[i], o[j]] = [o[j], o[i]]; stale(); } },
   dropmove: id => { S.hand = S.hand.filter(x => x !== id); if (!S.hand.length) { S.stage = "map"; S.active = null; S.plan = null; S.max = 0; return; } makePlan(); S.plan.order = S.plan.order.filter(x => x !== id); S.sel = S.plan.order[0]; stale(); },
-  duel: () => { S.plan.mods = {}; S.plan.results = {}; delete S.plan.locked; const r0 = sched(); S.plan.locked = { ids: r0.items.map(i => i.id), off: Object.fromEntries(r0.off.map(o => [o.id, { why: o.why, short: o.short }])) }; S.duel = { rounds: rounds(), i: 0, pick: [], hurt: [] }; stageUp("duel", 2); return "top"; },
+  duel: () => { S.plan.mods = {}; S.plan.results = {}; delete S.plan.locked; S.plan.locked = lockOf(sched()); S.duel = { rounds: rounds(), i: 0, pick: [], hurt: [] }; stageUp("duel", 2); return "top"; },
   reply: i => { const D = S.duel, R = D.rounds[D.i], bad = sched(merge(S.plan.mods, R.hurt)); D.hurt.push(`if it happens, the plan is worth ${usd(bad.net)} a year and is ${when(bad)}`); D.pick.push(i); if (i !== "x") S.plan.mods = merge(S.plan.mods, R.a[i][2]); D.i++; return "top"; },
-  steps: () => { stageUp("steps", 3); return "top"; }, page: () => { stageUp("page", 4); return "top"; },
-  res: (id, k) => { const r = S.plan.results; if (r[id] === k) delete r[id]; else r[id] = k; },
+  steps: () => { stageUp("steps", 5); return "top"; }, results: () => { stageUp("results", 5); return "top"; }, page: () => { stageUp("page", 5); return "top"; },
+  kit: (id, f) => { S.kit = { id, f: +f }; S.stage = "kit"; return "top"; },
+  zip: id => { const it = sched().items.find(i => i.id === id); give(`${slug(label(id))}-start-kit.zip`, zip(kitFiles(it).map(([n, t]) => [`${slug(label(id))}/${n}`, t]))); return "none"; },
+  zipall: () => { const I = sched().items; give("start-kits.zip", zip([["all-tasks.csv", taskCsv(I)], ...I.flatMap((it, i) => kitFiles(it).map(([n, t]) => [`${i + 1}-${slug(label(it.id))}/${n}`, t]))])); return "none"; },
+  csvall: () => { give("all-tasks.csv", new Blob(["\ufeff" + taskCsv(sched().items)], { type: "text/csv" })); return "none"; },
+  save: () => { const f = kitFiles(sched().items.find(i => i.id === S.kit.id))[S.kit.f]; give(f[0], new Blob([f[1]], { type: "text/plain" })); return "none"; },
+  copy: () => { const f = kitFiles(sched().items.find(i => i.id === S.kit.id))[S.kit.f], t = document.createElement("textarea"); t.value = f[1]; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); toast(`Copied ${f[0]}.`); return "none"; },
+  try: (id, x) => { if (x === "x") { delete S.plan.results[id]; return; } const it = lay().items.find(i => i.id === id), m = marksOf(it), M = measureOf(it), top = /^of (\d+)$/.exec(M.test[2]), good = x === "1", up = v => top ? Math.min(+top[1], v + Math.max(0, Math.round(v * .05))) : +(v * 1.1).toFixed(1);
+    S.plan.results[id] = { ...(isDrop(it) ? {} : { time: +(good ? m.time * .97 : it.e.min * .92).toFixed(1), use: good ? Math.min(100, m.use + 8) : 45 }), test: good ? up(m.test) : Math.floor(m.test * .7), guard: good ? Math.max(0, m.guard - 1) : m.guard }; },
+  score: () => { if (S.stage !== "score") S.was = S.stage; S.stage = "score"; return "top"; }, unscore: () => { S.stage = S.was || "map"; return "top"; },
   print: () => { window.print(); return "none"; }, reset: () => { const again = S.stage !== "start"; if (again && S.hand.length && !confirmReset()) return "none"; S = fresh(); },
   hush: () => { $("#toast").hidden = true; return "none"; }
 };
@@ -968,9 +1216,12 @@ function stale() { delete S.plan.locked; if (S.duel) { S.duel = null; S.plan.mod
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]"); if (!b || b.disabled) return; const [k, ...a] = b.dataset.act.split(":"), r = ACT[k](...a); if (r === "none") return;
   const act = b.dataset.act; draw(r === "still" ? false : r || true);
-  const same = [...document.querySelectorAll(`[data-act="${act}"]`)].find(x => x.offsetParent !== null); if (r === "still" || ["bud", "teams", "risk", "opt", "mv", "sel", "res", "t"].includes(k)) { if (same) same.focus({ preventScroll: true }); } else focusHead();
+  const same = [...document.querySelectorAll(`[data-act="${act}"]`)].find(x => x.offsetParent !== null); if (r === "still" || ["bud", "teams", "risk", "opt", "mv", "sel", "try", "t"].includes(k)) { if (same) same.focus({ preventScroll: true }); } else focusHead();
 });
-document.addEventListener("change", ev => { const o = ev.target.dataset.own; if (o) { S.owner[o] = ev.target.value; save(); } });
+document.addEventListener("change", ev => { const o = ev.target.dataset.own; if (o) { S.owner[o] = ev.target.value; save(); draw(); }
+  const [id, k] = (ev.target.dataset.mark || ev.target.dataset.got || "").split(":"); if (!k) return; const v = parseFloat(ev.target.value.replace(/[^\d.]/g, "")), what = ev.target.dataset.mark ? "mark" : "got", to = document.activeElement && document.activeElement.dataset;
+  if (what === "mark") { if (v >= 0) (S.marks[id] = S.marks[id] || {})[k] = v; } else { const g = S.plan.results[id] = S.plan.results[id] || {}; if (v >= 0) g[k] = v; else delete g[k]; if (!Object.keys(g).length) delete S.plan.results[id]; }
+  const next = to && (to.got ? `[data-got="${to.got}"]` : to.mark ? `[data-mark="${to.mark}"]` : ""); draw(); if (next && $(next)) $(next).focus(); });
 document.addEventListener("input", ev => {
   const t = ev.target, n = parseFloat(t.value.replace(/[^\d.]/g, "")); if (!(n > 0)) return;
   if (t.dataset.b) { S.b[t.dataset.b] = t.dataset.b === "days" ? n : n * 1e6; const b = S.b, set = (k, v) => $(`[data-live=${k}]`).textContent = v; set("profit", usd(b.revenue - b.goods - b.overhead)); set("roic", "$" + (profitAfterTax(b) / capital(b) * 100).toFixed(0)); save(); }
@@ -994,7 +1245,7 @@ document.fonts.ready.then(() => { draw(); if (parent !== window) parent.postMess
 const ROUTE = [[], ["input:st", "use:statements", "readok"], ["goal:cash", "open:cash", "say:cash:0", "open:recv"], ["say:recv:0", "open:chase"],
   ["priced:chase", "t:chase:0:1", "t:chase:1:0", "t:chase:2:0", "t:chase:3:1"],
   ["take:chase", "open:stock", "say:stock:0", "open:forecast", "priced:forecast", "t:forecast:0:1", "t:forecast:1:1", "take:forecast", "open:over", "say:over:1", "open:fin", "say:fin:0", "open:invoices", "priced:invoices", "t:invoices:0:1", "t:invoices:1:0", "t:invoices:2:0", "t:invoices:3:1", "take:invoices"],
-  ["plan"], ["duel"], ["steps"]];
+  ["plan"], ["duel"], ["reply:0", "reply:0", "reply:0", "steps"], ["results", "try:forecast:1", "try:chase:0"]];
 addEventListener("message", e => {
   if (e.source !== parent || !e.data || !(e.data.step >= 1 && e.data.step <= ROUTE.length)) return;
   S = fresh(); $("#toast").hidden = true;
@@ -1005,7 +1256,7 @@ addEventListener("message", e => {
 
 <\/script><\/body><\/html></script>
 <script>
-const names=["Bring what you have","Pick what to win","Break the business down","Price a process","Test it for AI","Explore other branches","Build the game plan","Face the challenge","Leave with the steps"];
+const names=["Bring what you have","Pick what to win","Break the business down","Price a process","Test it for AI","Explore other branches","Build the game plan","Face the challenge","Put it to work","Prove it"];
 let frame=null,at=1,ready=false,back=null;
 const app=document.getElementById("app"),brief=document.getElementById("brief");
 const send=()=>frame.contentWindow.postMessage({step:at},"*");
