@@ -68,7 +68,7 @@ const box = (act, text, sub = "", more = "") => act ? `<button class="box" data-
 function inputs() {
   const pick = S.input;
   return [
-    { id: "in-st", cls: "w-in in" + (pick === "st" ? " on" : ""), html: pick === "st" ? `<div class="panel"><h3>Financial statements</h3><p class="soft" id="fileNote" role="status">This prototype can’t read your own files yet. It comes with a sample company’s accounts.</p><div class="row">${btn("use:statements", "Use Halden Supply’s accounts", "main small")}</div></div>` : box("input:st", "Financial statements", "The clearest start for money and cost") },
+    { id: "in-st", cls: "w-in in" + (pick === "st" ? " on" : ""), html: pick === "st" ? `<div class="panel"><h3>Financial statements</h3><p class="soft" id="fileNote" role="status">The prototype uses a sample company’s accounts.</p><div class="row">${btn("use:statements", "Use Halden Supply’s accounts", "main small")}</div></div>` : box("input:st", "Financial statements", "The clearest start for money and cost") },
     { id: "in-pl", cls: "w-in in" + (pick === "pl" ? " on" : ""), html: pick === "pl" ? `<div class="panel"><h3>A product plan</h3><p class="soft">Sample plan: quote faster, and help customers pick the right part. Costs will be estimates.</p><div class="row">${btn("use:plan", "Use Halden Supply’s plan", "main small")}</div></div>` : box("input:pl", "A product plan", "Starts from what customers pay you for") },
     { id: "in-su", cls: "w-in in" + (pick === "su" ? " on" : ""), html: pick === "su" ? `<div class="panel"><h3><label for="sum">A few sentences</label></h3><input class="field" id="nm" aria-label="Company name" placeholder="Company name" value="Halden Supply"><textarea id="sum">We sell industrial parts to factories. About $420M in revenue and 1,100 people. Customers take around 50 days to pay. Most orders still arrive by email.</textarea>${btn("use:summary", "Read this", "main small")}</div>` : box("input:su", "A few sentences", "Type what you know. We’ll ask for the rest") }
   ];
@@ -76,7 +76,7 @@ function inputs() {
 const SRC = { statements: "From your accounts", plan: "From your product plan", summary: "From what you wrote" };
 function readBack() {
   const b = S.b, f = (k, v, w, l) => `<input data-b="${k}" value="${v}" aria-label="${l}" style="width:${w}ch" inputmode="decimal">`;
-  const lead = S.source === "plan" ? `<p style="margin-bottom:8px">Your plan is about quoting faster and helping customers pick the right part. The money below is estimated from companies like yours.</p>` : S.source === "summary" ? `<p style="margin-bottom:8px">We used your sentences where we could, and companies like yours for the rest. This prototype only knows how a parts distributor works.</p>` : "";
+  const lead = S.source === "plan" ? `<p style="margin-bottom:8px">Your plan is about quoting faster and helping customers pick the right part. The money below is estimated from companies like yours.</p>` : S.source === "summary" ? `<p style="margin-bottom:8px">We used your sentences where we could, and companies like yours for the rest. The questions that follow are written for a parts distributor.</p>` : "";
   return `<div class="panel" style="width:min(800px,calc(100vw - 36px))">${lead}<p class="say">${esc(b.name)} sells <span class="nb">$${f("revenue", +(b.revenue / 1e6).toFixed(1), 6, "Revenue in millions")}M</span> of ${esc(b.what)} a year. Buying and delivering them costs <span class="nb">$${f("goods", +(b.goods / 1e6).toFixed(1), 6, "Cost of goods in millions")}M,</span> and overhead is <span class="nb">$${f("overhead", +(b.overhead / 1e6).toFixed(1), 6, "Overhead in millions")}M.</span> That leaves <b data-live="profit">${usd(b.revenue - b.goods - b.overhead)}</b> before tax. Customers take ${f("days", Math.round(b.days), 4, "Days to be paid")} days to pay, and stock ties up <span class="nb">$${f("stock", +(b.stock / 1e6).toFixed(1), 6, "Stock in millions")}M.</span></p>
   <p style="margin-top:10px">For every $100 in the business, it makes <b data-live="roic">$${(profitAfterTax(b) / capital(b) * 100).toFixed(0)}</b> a year after tax.</p><div class="row">${btn("readok", "Yes, that’s us", "main")}<span class="soft">Click any number to correct it.</span></div></div>`;
 }
@@ -280,7 +280,7 @@ function pageSheet() {
   ${risks.length ? `<h2>Risks we’re accepting</h2><ul>${risks.map(([x, h]) => `<li>${x.say} ${cap(h)}.</li>`).join("")}</ul>` : ""}
   ${S.left.length || r.off.length ? `<h2>What we’re not doing</h2><ul>${S.left.map(i => `<li><b>${label(i)}.</b> We looked and left it alone${verdict(pr(i).ans).kind && !cost(i).worth ? ", because it doesn’t pay back" : ""}.</li>`).join("")}${r.off.map(o => `<li><b>${label(o.id)}.</b> ${o.why === "budget" ? "Worth doing, but not inside this budget." : o.why === "risk" ? "Riskier than we want this year." : "Doesn’t fit in the first year."}</li>`).join("")}</ul>` : ""}
   <h2>What we’re assuming</h2><p>${guess.length ? `The volumes for ${list(guess.map(i => low(label(i.id))))} are estimates and need checking.` : "Every volume has been confirmed by finance or by the team that does the work."} Hours saved only count once we use them. ${done.length ? "" : "No test has run yet."}</p>
-  <p class="soft">Sample company with invented figures. AI costs and savings rates are placeholder assumptions.</p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the steps")}</div></div></div>`;
+  <p class="soft">Sample company, sample figures.</p><div class="row noprint">${btn("print", "Print or save as PDF", "main")}${btn("tab:steps", "Back to the steps")}</div></div></div>`;
 }
 
 /* ---------- drawing the board ---------- */
@@ -425,7 +425,20 @@ bd.addEventListener("pointermove", e => { if (!drag || !touches.has(e.pointerId)
 bd.addEventListener("wheel", e => { if (e.target.closest("textarea")) return; e.preventDefault(); manual = true; if (e.ctrlKey || e.metaKey) { zoom(Math.exp(-e.deltaY * .01), e.clientX, e.clientY); cam = { ...camTo }; } else { cam.x -= e.deltaX; cam.y -= e.deltaY; } manual = true; paint(); }, { passive: false });
 bd.addEventListener("scroll", () => { bd.scrollTop = bd.scrollLeft = 0; });
 document.addEventListener("dragover", e => e.preventDefault());
-document.addEventListener("drop", e => { e.preventDefault(); if (S.stage === "start") { S.input = "st"; draw(); toast("This prototype can’t read your own files yet. Use the sample accounts, or type a few sentences."); } });
+document.addEventListener("drop", e => { e.preventDefault(); if (S.stage === "start") { S.input = "st"; draw(); toast("The prototype uses sample accounts. You can also type a few sentences."); } });
 $("#view").addEventListener("click", e => { const k = e.target.dataset.v; if (k === "all") whole(); else if (k) { zoom(k === "in" ? 1.25 : .8); glide(); } });
 addEventListener("resize", () => draw());
-document.fonts.ready.then(() => draw());
+document.fonts.ready.then(() => { draw(); if (parent !== window) parent.postMessage("ready", "*"); });
+
+/* the brief opens the prototype at a given step */
+const ROUTE = [[], ["input:st", "use:statements", "readok"], ["goal:cash", "open:cash", "say:cash:0", "open:recv"], ["say:recv:0", "open:chase"],
+  ["priced:chase", "t:chase:0:1", "t:chase:1:0", "t:chase:2:0", "t:chase:3:1"],
+  ["take:chase", "open:stock", "say:stock:0", "open:forecast", "priced:forecast", "t:forecast:0:1", "t:forecast:1:1", "take:forecast", "open:over", "say:over:1", "open:fin", "say:fin:0", "open:invoices", "priced:invoices", "t:invoices:0:1", "t:invoices:1:0", "t:invoices:2:0", "t:invoices:3:1", "take:invoices"],
+  ["plan"], ["duel"], ["steps"]];
+addEventListener("message", e => {
+  if (e.source !== parent || !e.data || !(e.data.step >= 1 && e.data.step <= ROUTE.length)) return;
+  S = fresh(); $("#toast").hidden = true;
+  ROUTE.slice(0, e.data.step).flat().forEach(x => { const [k, ...a] = x.split(":"); ACT[k](...a); });
+  if (e.data.step === 6) S.active = null;
+  draw("top");
+});

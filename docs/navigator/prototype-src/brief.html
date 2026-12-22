@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI ROI Navigator</title>
+<style>/*FACES*/
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--go:#ffd60a;--ai:#0a4dff;--soft:#5c5c5c;--tight:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{font:500 18px/1.5 "Barlow",system-ui,sans-serif;color:#000;background:#fff}
+h1,h2,h3{font-family:var(--tight);font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:38px;margin-bottom:22px}h3{font-size:26px}
+main{max-width:1180px;margin:0 auto;padding:64px 28px 90px}
+section{margin-top:84px}
+p,li{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ai);outline-offset:2px}
+.lead{font-size:26px;line-height:1.35;max-width:27em;margin:20px 0 30px}
+button{font:600 18px/1.1 var(--tight);border:2px solid #000;background:#fff;padding:11px 16px;cursor:pointer;color:#000}
+button:hover{background:var(--go)}
+button.main{background:#000;color:#fff;font-size:22px;padding:16px 24px}
+button.main:hover{background:var(--go);color:#000}
+ul{padding-left:20px}li{margin-bottom:7px}
+.goals{max-width:36em;font-size:20px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.25fr);gap:0 26px;padding-bottom:50px;position:relative}
+.step::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:18px;background:var(--go);border:solid #000;border-width:0 2px}
+.step:last-child{padding-bottom:0}.step:last-child::before{bottom:auto;height:30px}
+.n{position:relative;width:52px;height:52px;border:2px solid #000;background:var(--go);font:600 26px/48px var(--tight);text-align:center}
+.step h3{margin:9px 0 8px}.step button{margin-top:14px}
+.work{border:2px solid #000;padding:16px 20px 10px;font-size:17px;line-height:1.42;align-self:start}
+.work b{display:block;font:600 19px/1.2 var(--tight);margin-bottom:7px}
+.work p{margin:12px -20px 0;padding:11px 20px 6px;border-top:2px solid #000}
+.work p b{display:inline;margin-right:5px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.parts h3{font-size:23px;margin-bottom:7px}
+.parts ul{font-size:17px;line-height:1.42}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.38}
+th,td{border:2px solid #000;padding:10px 13px;text-align:left;vertical-align:top}
+th{font:600 18px/1.2 var(--tight);background:var(--go)}
+.two{display:grid;gap:44px}
+ol.order{padding-left:26px;max-width:44em}
+ol.order li{padding-left:6px;margin-bottom:11px}
+#app{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9}
+#app[hidden]{display:none}
+#bar{background:#000;color:#fff;padding:8px 20px;display:flex;gap:18px;align-items:center;font:600 18px/1.2 var(--tight)}
+#bar button{padding:7px 12px;font-size:16px;white-space:nowrap}
+#bar .nav{margin-left:auto;display:flex;gap:8px}
+#bar button:disabled{opacity:.4;cursor:default;background:#fff}
+iframe{border:0;flex:1;width:100%}
+@media(max-width:820px){main{padding:34px 18px 60px}section{margin-top:60px}.step{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.work{grid-column:2;margin-top:18px}.parts{grid-template-columns:1fr}.lead{font-size:22px}h2{font-size:31px}#bar{padding:8px 12px;gap:10px;font-size:16px}#bar .t{display:none}}
+@media print{button,#app{display:none!important}.step,.work,tr{break-inside:avoid}main{padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<main id="brief">
+<header>
+<h1>AI ROI Navigator</h1>
+<p class="lead">An app that helps a CFO find which work in the business AI should take on, what that work costs today, and how to make the change step by step.</p>
+<button class="main" data-step="1">Open the prototype</button>
+</header>
+
+<section><h2>What it has to do</h2>
+<ul class="goals">
+<li>Start from whatever the executive has: financial statements, a product plan or a short summary.</li>
+<li>Ask questions that break the business down into the work people actually do.</li>
+<li>Show what each process costs today, and what it would cost with AI.</li>
+<li>Say which kind of AI fits: a skill, RAG, a workflow or an agent in a harness. Sometimes the answer is none.</li>
+<li>Turn the choices into a game plan with steps, options and trade-offs.</li>
+</ul>
+<p class="goals" style="margin-top:18px">All of it happens on one tree. There are no dashboards, points or badges. The game is choosing where to dig, unlocking moves and defending the plan.</p>
+</section>
+
+<section><h2>How it works, and what to build</h2>
+<p style="max-width:44em;margin:-8px 0 34px">The prototype sets the behavior for each step. It runs on a sample company, Halden Supply, with sample documents, colleague replies and cost factors. The work below replaces those with the real thing.</p>
+<!--STEPS-->
+</section>
+
+<section><h2>What sits underneath</h2>
+<div class="parts">
+<div><h3>The business tree</h3><ul>
+<li>One tree for each company, made of branches, processes and dead ends.</li>
+<li>Every number stores a low, middle and high value, its source, and whether it is confirmed.</li>
+<li>Children add up to their parent. Any gap shows as “other”.</li>
+<li>Changing one number updates everything that depends on it.</li></ul></div>
+<div><h3>The calculation engine</h3><ul>
+<li>Tested code does all the arithmetic. The language model never does.</li>
+<li>The same inputs always give the same result.</li>
+<li>The rules are at the end of this page, and the prototype runs them.</li></ul></div>
+<div><h3>The process library</h3><ul>
+<li>For each process: its steps, usual minutes, common losses, suggested test answers, first 30 days, pass mark and fallback.</li>
+<li>For each kind of AI: setup, running cost and expected saving, each with a named source.</li>
+<li>The prototype holds 18 processes for a distributor. Store them as data, so a new industry needs no new code.</li></ul></div>
+<div><h3>The language model</h3><ul>
+<li>It reads documents, fits questions to the company, and turns typed answers into structured ones.</li>
+<li>Every figure it extracts keeps the file, page and quoted text.</li>
+<li>Keep a set of hand-checked documents, and test every prompt or model change against it.</li></ul></div>
+<div><h3>Accounts and data</h3><ul>
+<li>Sign-in, saved sessions, and separate storage for each company.</li>
+<li>Files and figures encrypted, never used for model training, and deleted on request.</li>
+<li>A log of every changed figure: who, when, old value and new value.</li></ul></div>
+<div><h3>The board itself</h3><ul>
+<li>Pan, zoom, fit the whole tree, and move the view to the active branch.</li>
+<li>Branch thickness shows money. Dashed boxes are estimates and solid boxes are confirmed.</li>
+<li>Yellow marks the path taken, blue marks AI, and red marks a challenge.</li>
+<li>Works by keyboard and on a phone.</li></ul></div>
+</div></section>
+
+<section><h2>Frameworks</h2><div class="scroll"><table>
+<tr><th>Where it’s used</th><th>Framework</th><th>Why</th></tr>
+<tr><td>Overhead, delivery and cash</td><td>ROIC tree</td><td>Every dollar is either profit or tied up in the business, so the branches add up.</td></tr>
+<tr><td>What customers pay for</td><td><a href="https://strategyzer.com/canvas/value-proposition-canvas">Value map</a></td><td>Accounts don’t show why customers leave. This branch starts from what they want.</td></tr>
+<tr><td>Below each branch</td><td>Process map</td><td>Accounts stop at line items. AI changes the work behind them.</td></tr>
+<tr><td>The price of a process</td><td><a href="https://hbswk.hbs.edu/item/rethinking-activity-based-costing">Time-driven costing</a></td><td>It needs only volume, minutes and hourly cost, which an executive can check.</td></tr>
+<tr><td>The AI test</td><td><a href="https://www.anthropic.com/engineering/building-effective-agents">Simplest option first</a></td><td>Agents cost more and fail in more ways, so the test tries simpler answers before them.</td></tr>
+</table></div></section>
+
+<section><h2>Order of work</h2>
+<ol class="order">
+<li>The tree, the board and the calculation engine, running on the sample company.</li>
+<li>Questions, answers and suggestions, with sessions that save.</li>
+<li>Pricing a process, the AI test, and the process library stored as data.</li>
+<li>Reading real documents, with page references and the read-back.</li>
+<li>The plan, the options and the challenge round.</li>
+<li>Steps, results, the board page and questions to colleagues.</li>
+</ol></section>
+
+<section><h2>Calculation rules</h2><div class="two"><div class="scroll"><table>
+<tr><th>Result</th><th>Rule</th></tr>
+<tr><td>Labor cost a year</td><td>Monthly volume × 12 × minutes each ÷ 60 × cost per hour</td></tr>
+<tr><td>Cost today</td><td>Labor cost + yearly losses, such as errors, missed discounts and lost sales</td></tr>
+<tr><td>Minutes with AI</td><td>For each step AI helps with: minutes × (1 − saving rate for that kind of AI). Other steps stay the same.</td></tr>
+<tr><td>When people must approve each item</td><td>Cut the saving rate by 30%</td></tr>
+<tr><td>Running cost</td><td>Yearly volume × cost per item + yearly upkeep</td></tr>
+<tr><td>Yearly saving</td><td>Labor saved + losses avoided − running cost</td></tr>
+<tr><td>Payback in months</td><td>Setup cost ÷ yearly saving × 12. Over 24 months, advise leaving it alone.</td></tr>
+<tr><td>Cash freed once</td><td>Days of payment saved × revenue ÷ 365, or share of stock released × stock</td></tr>
+<tr><td>ROIC</td><td>Profit after tax ÷ (stock + unpaid invoices − owed to suppliers + plant)</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Placing moves in the plan</th><th>Rule</th></tr>
+<tr><td>Order</td><td>The executive’s order. Each move goes to the first free team.</td></tr>
+<tr><td>Groundwork</td><td>Done once, before the first move that needs it, then shared by the others.</td></tr>
+<tr><td>Moves left off</td><td>Any move over the budget, over the risk limit or past 52 weeks. Say which.</td></tr>
+<tr><td>Savings</td><td>Start after the test and build up over six weeks.</td></tr>
+<tr><td>A missed test</td><td>Counts 35% of the saving until it is retested.</td></tr>
+</table></div></div></section>
+</main>
+<div id="app" hidden><div id="bar"><button data-close>Back to the brief</button><span class="t" id="now"></span><span class="nav"><button data-go="-1">Previous step</button><button data-go="1">Next step</button></span></div></div>
+<script type="text/plain" id="proto">/*PROTO*/</script>
+<script>
+const names=/*NAMES*/;
+let frame=null,at=1,ready=false,back=null;
+const app=document.getElementById("app"),brief=document.getElementById("brief");
+const send=()=>frame.contentWindow.postMessage({step:at},"*");
+function show(n){at=n;app.hidden=false;brief.inert=true;document.body.style.overflow="hidden";document.getElementById("now").textContent="Step "+n+": "+names[n-1];
+  document.querySelector("[data-go='-1']").disabled=n===1;document.querySelector("[data-go='1']").disabled=n===names.length;
+  if(!frame){frame=document.createElement("iframe");frame.title="Prototype";frame.srcdoc=document.getElementById("proto").textContent.replaceAll("<\\/","</");app.append(frame)}else if(ready)send()}
+addEventListener("message",e=>{if(frame&&e.source===frame.contentWindow&&e.data==="ready"){ready=true;send()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.step){back=b;show(+b.dataset.step);document.querySelector("[data-close]").focus()}
+  if(b.dataset.go)show(at+ +b.dataset.go);
+  if("close" in b.dataset){app.hidden=true;brief.inert=false;document.body.style.overflow="";if(back)back.focus()}});
+</script></body></html>
