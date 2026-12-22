@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI ROI Navigator: engineering plan</title>
+<style>/*FACES*/
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--go:#ffd60a;--ai:#0a4dff;--soft:#5c5c5c;--tight:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:500 18px/1.5 "Barlow",system-ui,sans-serif;color:#000;background:#fff}
+h1,h2,h3,h4{font-family:var(--tight);font-weight:600;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px)}h2{font-size:38px;margin-bottom:18px}h3{font-size:24px}
+main{max-width:1240px;margin:0 auto;padding:56px 28px 90px}
+main>section{margin-top:84px}
+p,li,td{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}a:hover{background:var(--go)}
+:focus-visible{outline:4px solid var(--ai);outline-offset:2px}
+.lead{font-size:24px;line-height:1.38;max-width:30em;margin:18px 0 0}
+.say{max-width:44em}
+button{font:600 17px/1.1 var(--tight);border:2px solid #000;background:#fff;padding:10px 14px;cursor:pointer;color:#000}
+button:hover{background:var(--go)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.38}
+th,td{border:2px solid #000;padding:9px 13px;text-align:left;vertical-align:top}
+th{font:600 18px/1.2 var(--tight)}thead th{background:var(--go)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#road{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid #000}
+#road ol{list-style:none;display:flex;max-width:1240px;margin:0 auto;padding:0 28px}
+#road li{flex:1;min-width:0;border-right:2px solid #000}#road li:first-child{border-left:2px solid #000}
+#road a{display:block;height:100%;padding:9px 11px;font:600 16px/1.15 var(--tight);text-decoration:none;background:linear-gradient(var(--go),var(--go)) no-repeat 0 0/calc(var(--p,0)*100%) 100%}
+#road a:hover{text-decoration:underline;text-decoration-thickness:2px}
+#road a[aria-current]{box-shadow:inset 0 -6px #000}
+.stairs{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;margin-top:28px;border-bottom:2px solid #000}
+.stairs a{display:block;text-decoration:none}.stairs a:hover{background:none}.stairs a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.stairs b{display:block;font:600 19px/1.15 var(--tight);padding-right:10px}
+.stairs p{font-size:15px;line-height:1.35;padding:6px 10px 10px 0}
+.stairs i{display:block;height:calc(var(--n)*30px + 16px);background:var(--go);border:solid #000;border-width:2px 0 0 2px;font:600 24px/1 var(--tight);padding:9px 10px}
+.stairs li:last-child i{border-right-width:2px}
+.levels{margin:26px 0 34px}
+.rules{padding-left:26px;max-width:46em}.rules li{padding-left:6px;margin-bottom:12px}
+.mile{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 48px}
+.mile>h2{grid-column:1/-1;display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.mile>h2 i{flex:none;width:56px;height:56px;border:2px solid #000;background:var(--go);font:600 28px/52px var(--tight);text-align:center}
+.map{position:sticky;top:84px;align-self:start}
+.map h3{font-size:19px;margin-bottom:10px}
+.row{border:2px solid #000;border-bottom:0;padding:8px 9px 9px}.row:nth-last-child(2){border-bottom:2px solid #000}
+.row p{font:600 15px/1.2 var(--tight);margin-bottom:6px}
+.row div{display:flex;flex-wrap:wrap;gap:5px}
+.row span{font:600 14px/1.15 var(--tight);border:2px solid #000;padding:3px 6px;background:#fff}
+.row .later{border:2px dashed #a8a8a8;color:#6b6b6b}
+.row .now{background:var(--go)}
+.row .more{background:linear-gradient(to top,var(--go) 0 36%,#fff 36%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:15px;line-height:1.3}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:18px;height:14px;border:2px solid #000;background:#fff}
+.key .now{background:var(--go)}.key .more{background:linear-gradient(to top,var(--go) 0 40%,#fff 40%)}.key .later{border:2px dashed #a8a8a8}
+.can{font-size:21px;line-height:1.4;max-width:34em}
+.ask{margin:10px 0 22px;max-width:40em}
+details{border:2px solid #000;margin-top:-2px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;padding:13px 16px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#fff7c4}
+summary b{font:600 22px/1.2 var(--tight)}summary .id{font:600 19px/1.2 var(--tight)}
+summary .b{grid-column:2;font-size:17px;line-height:1.4}
+summary .c{font:600 16px/1.2 var(--tight);white-space:nowrap}
+.in{border-top:2px solid #000}
+.in .cols,.in label{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1.1fr);gap:4px 16px;padding:10px 16px;font-size:17px;line-height:1.38}
+.in .cols{font:600 16px/1.2 var(--tight);padding-bottom:4px}
+.in label{border-bottom:1px solid #000;cursor:pointer}.in label:hover{background:#fff7c4}
+.in label.gate{grid-template-columns:26px minmax(0,1fr);border-bottom:0;border-top:1px solid #000;margin-top:-1px}
+input{appearance:none;width:22px;height:22px;border:2px solid #000;background:#fff;margin:1px 0 0;cursor:pointer;flex:none}
+input:checked{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5l4 4L15 5' fill='none' stroke='%23ffd60a' stroke-width='3'/%3E%3C/svg%3E")}
+.tl{border-top:2px solid #000;padding:10px 16px;font-size:17px}
+.gate b,.accept b,.tl b{font:600 18px/1.25 var(--tight);display:block}
+.tl b{display:inline}
+.accept{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;border:2px solid #000;background:var(--go);padding:16px 18px;margin-top:20px;cursor:pointer}
+.accept b{font-size:21px;margin-bottom:4px}
+.tick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:28px}.tick p{font-size:17px}
+.tool{margin-top:46px}.tool h3{margin-bottom:10px}.tool h3 a{font-size:17px;margin-left:8px}
+.tool td:first-child{width:27%;font-weight:600}.tool p{margin-top:10px;max-width:46em}
+.kit td:first-child{width:32%;font-weight:600}
+.src{padding-left:20px;max-width:46em;font-size:17px}.src li{margin-bottom:6px}
+section>h3.sub{margin:36px 0 12px}
+@media(max-width:940px){.stairs{display:block;border-top:2px solid #000}.stairs a{display:grid;grid-template-columns:44px minmax(0,1fr);border:solid #000;border-width:0 2px}.stairs li+li a{border-top-width:2px}.stairs i,.stairs li:last-child i{grid-row:1/3;grid-column:1;height:auto;border-width:0 2px 0 0;padding:12px 0;text-align:center}.stairs b{padding:11px 12px 0}.stairs p{padding:3px 12px 11px}
+ .mile{grid-template-columns:minmax(0,1fr)}.map{position:static;margin-bottom:26px}
+ #road ol{padding:0}#road li span{display:none}#road a{text-align:center;padding:10px 0;font-size:20px}}
+@media(max-width:620px){main{padding:32px 18px 60px}main>section{margin-top:60px}h2{font-size:30px}.lead{font-size:21px}
+ .in .cols{display:none}.in label{grid-template-columns:26px minmax(0,1fr)}.in label>span:nth-of-type(2){grid-column:2;color:#333}
+ .in label>span:nth-of-type(2)::before{content:"Test: ";font-weight:600}
+ summary{padding:12px 12px;grid-template-columns:38px minmax(0,1fr)}summary .c{grid-column:2}
+ .tool table,.levels table{font-size:16px}th,td{padding:8px 9px}}
+@media print{#road,.tick{display:none}.map{position:static}details,.accept,tr,.map{break-inside:avoid}main{padding:0}.mile{display:block;break-before:page;margin-top:0!important}.map{margin-bottom:20px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav id="road" aria-label="Milestones"><ol><!--ROAD--></ol></nav>
+<main>
+<header><h1>Engineering plan</h1>
+<p class="lead">AI ROI Navigator, built in <!--NM--> milestones. The first puts one question and one number live on the web, running through every layer the app needs. Each one after it adds something an executive can use.</p>
+<p class="say" style="margin-top:16px">The behavior of every screen is in <a href="AI_ROI_Navigator.html">AI_ROI_Navigator.html</a>, which includes a working prototype. Keep both files in the same folder.</p>
+<ol class="stairs"><!--STAIRS--></ol>
+</header>
+
+<section id="how"><h2>How the plan works</h2>
+<div class="scroll levels"><table><thead><tr><th>Level</th><th>What it is</th><th>What proves it</th></tr></thead><tbody>
+<tr><th>Milestone</th><td>Something an executive can do from start to finish</td><td><b>Acceptance test.</b> Real people try it on the live app</td></tr>
+<tr><th>Phase</th><td>A few parts that work together</td><td><b>Integration test.</b> The parts run together with a real database and browser</td></tr>
+<tr><th>Step</th><td>One small change, merged on its own</td><td><b>Unit test.</b> One rule, checked in isolation</td></tr>
+<tr><th>Anything a language model writes or reads</th><td>Can’t be checked with a plain unit test, because the same input can give different output</td><td><b>Scored set.</b> Many examples with known answers, and a pass mark</td></tr>
+</tbody></table></div>
+<ol class="rules">
+<li><b>Write the tests from the outside in.</b> Start a milestone by writing its acceptance test, then the first phase’s test, then each step’s test. Build from the inside out until all of them pass.</li>
+<li><b>Take the biggest unknown first.</b> Each milestone names the question it settles. Document reading is the largest risk, so its trial is in milestone 1 even though the feature arrives in milestone 4.</li>
+<li><b>Finish one milestone before starting the next.</b> Phases inside a milestone can overlap when neither needs the other.</li>
+<li><b>Keep every earlier test running.</b> A new milestone isn’t done if it breaks an old one.</li>
+<li><b>Let steps change.</b> The milestone and its acceptance test stay fixed. Steps are a starting list, so add, split or drop them as the work teaches you.</li>
+<li><b>Set pass marks before the work.</b> The marks here are starting values. Agree any change before a milestone begins, never after seeing the results.</li>
+</ol>
+<div class="tick"><button id="all" aria-pressed="false">Open every phase</button><button id="clear">Clear all ticks</button><p id="count" aria-live="polite"></p></div>
+</section>
+
+<!--MILES-->
+
+<section id="tools"><h2>Tools to consider</h2>
+<p class="say">Each choice is made in the phase shown beside it. Put it on one page: what was chosen, what it was compared with, and what would change the decision. Check license terms again at that point.</p>
+<!--TOOLS-->
+<div class="tool"><h3>Testing tools</h3><div class="scroll"><table class="kit"><tbody><!--KIT--></tbody></table></div></div>
+</section>
+
+<section id="proof"><h2>When each test runs</h2>
+<div class="scroll"><table><thead><tr><th>When</th><th>What runs</th><th>If it fails</th></tr></thead><tbody>
+<tr><td>On every change</td><td>Type checks and all unit tests</td><td>The change can’t be merged</td></tr>
+<tr><td>Before every merge</td><td>Integration tests for every finished phase</td><td>The change can’t be merged</td></tr>
+<tr><td>When a prompt, model or document reader changes</td><td>Every scored set, three times. The worst run counts</td><td>The old version stays live</td></tr>
+<tr><td>Before every release</td><td>The scripted part of every finished milestone’s acceptance test</td><td>The release waits</td></tr>
+<tr><td>At the end of a milestone</td><td>The acceptance test, with people who didn’t build it</td><td>Fix what stopped them, then test with new people</td></tr>
+<tr><td>When a real user finds a mistake</td><td>A new test that shows the mistake, before the fix</td><td>The mistake isn’t closed</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ref"><h2>Reference results</h2>
+<p class="say">The new calculation must match these numbers from the prototype. They use the sample company’s inputs and placeholder AI cost factors, so they check the arithmetic and say nothing about what AI will really cost.</p>
+<div class="tick" style="margin:18px 0 20px"><button id="save">Download inputs and results (JSON)</button></div>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Result of the AI test</th><th class="num">Cost today</th><th class="num">Cost with AI</th><th class="num">Running cost</th><th class="num">Setup</th><th class="num">Payback, months</th><th>Advice</th></tr></thead><tbody><!--REF--></tbody></table></div>
+<p class="say" style="margin-top:16px">The three-move example in milestone 5 uses planning what to stock, chasing late payers and paying supplier invoices, in that order, with a $400,000 limit, two teams and a balanced appetite for risk.</p>
+</section>
+
+<section id="src"><h2>Where the method comes from</h2>
+<ul class="src">
+<li>A thin working version first: <a href="https://oreilly.com/library/view/97-things-every/9780596800611/ch60.html">Start with a walking skeleton</a>, 97 Things Every Software Architect Should Know.</li>
+<li>Milestones cut by what a person can do: <a href="https://www.atlassian.com/agile/product-management/story-mapping">User story mapping</a>, Atlassian.</li>
+<li>Phases finished as whole slices, and unknowns first: <a href="https://basecamp.com/shapeup/3.3-chapter-11">Map the scopes</a> and <a href="https://basecamp.com/shapeup/3.4-chapter-12">Show progress</a>, Shape Up.</li>
+<li>Steps small enough to merge alone: <a href="https://dora.dev/capabilities/working-in-small-batches/">Working in small batches</a>, DORA.</li>
+<li>Many unit tests, fewer integration tests, very few full runs: <a href="https://abseil.io/resources/swe-book/html/ch11.html">Testing overview</a>, Software Engineering at Google.</li>
+<li>Scored sets for language models: <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>, Anthropic.</li>
+</ul></section>
+</main>
+<script type="application/json" id="fixture">/*FIXTURE*/</script>
+<script>
+const $=(q,r=document)=>[...r.querySelectorAll(q)],KEY="navigator-plan";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function paint(){
+  $("input[data-t]").forEach(b=>b.checked=!!done[b.dataset.t]);
+  $("details").forEach(d=>{const b=$("input",d),n=b.filter(x=>x.checked).length,g=b[b.length-1].checked;$(".c",d)[0].textContent=n===b.length?"Done":n?`${n} of ${b.length} ticked`:`${b.length-1} steps`});
+  $(".mile").forEach((m,i)=>{const b=$("input",m);$("#road a")[i].style.setProperty("--p",b.filter(x=>x.checked).length/b.length)});
+  const s=$("details .st"),n=s.filter(x=>x.checked).length;
+  document.getElementById("count").textContent=n?`${n} of ${s.length} steps ticked. Ticks are saved in this browser only.`:"Tick steps and tests as they pass. Ticks are saved in this browser only.";
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()}
+document.addEventListener("change",e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked)done[t]=1;else delete done[t];save()});
+document.getElementById("clear").onclick=()=>{done={};save()};
+const all=document.getElementById("all");
+all.onclick=()=>{const open=all.getAttribute("aria-pressed")!=="true";$("details").forEach(d=>d.open=open);all.setAttribute("aria-pressed",open);all.textContent=open?"Close every phase":"Open every phase"};
+document.getElementById("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([document.getElementById("fixture").textContent],{type:"application/json"}));a.download="reference-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const jump=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",jump);jump();
+let was=[];addEventListener("beforeprint",()=>{was=$("details").map(d=>d.open);$("details").forEach(d=>d.open=true)});addEventListener("afterprint",()=>$("details").forEach((d,i)=>d.open=was[i]));
+const where=()=>{let at=-1;$(".mile").forEach((m,i)=>{const r=m.getBoundingClientRect();if(r.top<innerHeight*.4&&r.bottom>90)at=i});$("#road a").forEach((a,i)=>i===at?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};
+addEventListener("scroll",where,{passive:true});where();paint();
+</script></body></html>
